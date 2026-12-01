@@ -28,7 +28,7 @@ Above all, the system rejects the visual reflexes of the categories Phyla touche
 Resolved in PHY-72 to match the business cards and brochure (PHY-67). The earlier tannin, parchment and ochre palette read as warm cream and terracotta; this one is cooler and greener, pulled from peat, lichen and slate. Tokens live in `styles.css`.
 
 ### Neutral
-- **Paper** `#f1f3eb` (`--paper`): The dominant page surface, a pale green-grey. Ladder: `--paper-pale` `#f8f9f4`, `--paper-mid` `#eef1e5`, `--paper-deep` `#d3dbbd`.
+- **Paper** `#ffffff` (`--paper`): The page surface is white, like the card fronts. Insets and cards shift along a pale green-grey ladder: `--paper-pale` `#f8f9f4`, `--paper-mid` `#f1f3eb`, `--paper-deep` `#d3dbbd`.
 - **Ink** `#2a2420` (`--ink`): Body type and primary text. Secondary text `#5c544c` (`--ink-soft`). Hairlines are ink-soft at 18% and 32%.
 - **Peat** `#3d3129` (`--peat`): The dark ground (the back of the card). Also the output layer of the logo mark.
 
@@ -60,7 +60,7 @@ Resolved in PHY-72 to match the business cards and brochure (PHY-67). The earlie
 - **Headline** (weight 600, ~32 to 40px, line-height ~1.2): Section openers.
 - **Title** (weight 500 to 600, ~17 to 24px, line-height ~1.3): Sub-section openings, card titles, team names.
 - **Body** (weight 400, 16 to 17px, line-height ~1.55, max 65 to 75ch): Long-form prose. Cap line length on every viewport.
-- **Label** (Plex Mono, ~11 to 13px, tracked uppercase): Eyebrows, metadata, citation tags.
+- **Label** (Plex Mono, ~11 to 13px, tracked uppercase): Metadata, form labels, citation tags. No numbered section labels (the old "§ 01" style) and no eyebrow above page titles; the headline opens the section.
 
 ### Named Rules
 
@@ -92,7 +92,7 @@ Backdrop-filter blur is forbidden as a default surface. It is permitted only as 
 
 ### Do:
 - **Do** anchor every surface to the palette: paper (dominant background), ink (body), olive (primary accent), mineral blue (secondary accent), lichen for marks and data, peat for dark grounds.
-- **Do** tint every neutral. No `#fff`, no `#000` on the site. Paper is a pale green-grey; ink is a warm near-black.
+- **Do** keep the page white and the text a warm near-black (never `#000`). Tinted insets come from the paper ladder.
 - **Do** use IBM Plex Sans and IBM Plex Mono only. Weight, size, and tracking do the hierarchy work.
 - **Do** keep body line length at or below 75ch on every viewport.
 - **Do** keep surfaces flat at rest. Ladder paper for depth, never shadow.
