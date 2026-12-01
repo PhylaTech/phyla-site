@@ -160,27 +160,30 @@
       opacity: 0;
       filter: url(#pulseBlur);
     }
-    .phylo-animate .pulse { animation: pulse-travel 3s ease-in-out infinite; }
+    /* One 4s cycle: the first layer travels root -> hidden in the first half (~2s),
+       and the second layer leaves each hidden node only once its pulse has arrived. */
+    .phylo-animate .pulse { animation: pulse-travel 4s ease-in-out infinite; }
     @keyframes pulse-travel {
       0%   { stroke-dashoffset: 100; opacity: 0; }
-      3%   { opacity: 0.8; }
-      55%  { opacity: 0.8; }
-      75%  { stroke-dashoffset: -4; opacity: 0; }
+      4%   { opacity: 0.85; }
+      46%  { opacity: 0.85; }
+      50%  { stroke-dashoffset: -4; opacity: 0; }
       100% { stroke-dashoffset: -4; opacity: 0; }
     }
     /* Scoped under .phylo-animate so the animation shorthand doesn't reset the delays.
-       Root pulses fire first (0 - 0.3s); leaf pulses follow once they arrive (~1.2 - 1.7s). */
+       Root pulses fire at 0 - 0.2s and reach their hidden node ~2s later; each hidden
+       node's outgoing pulses start at its incoming pulse's delay + 2s. */
     .phylo-animate .pulse-r1  { animation-delay: 0s; }
-    .phylo-animate .pulse-r2  { animation-delay: 0.3s; }
-    .phylo-animate .pulse-r3  { animation-delay: 0.15s; }
-    .phylo-animate .pulse-h1a { animation-delay: 1.2s; }
-    .phylo-animate .pulse-h1b { animation-delay: 1.4s; }
-    .phylo-animate .pulse-h2a { animation-delay: 1.5s; }
-    .phylo-animate .pulse-h2b { animation-delay: 1.3s; }
-    .phylo-animate .pulse-h2c { animation-delay: 1.6s; }
-    .phylo-animate .pulse-h2d { animation-delay: 1.7s; }
-    .phylo-animate .pulse-h3a { animation-delay: 1.35s; }
-    .phylo-animate .pulse-h3b { animation-delay: 1.55s; }
+    .phylo-animate .pulse-r2  { animation-delay: 0.2s; }
+    .phylo-animate .pulse-r3  { animation-delay: 0.1s; }
+    .phylo-animate .pulse-h1a { animation-delay: 2.0s; }
+    .phylo-animate .pulse-h1b { animation-delay: 2.06s; }
+    .phylo-animate .pulse-h2a { animation-delay: 2.26s; }
+    .phylo-animate .pulse-h2b { animation-delay: 2.2s; }
+    .phylo-animate .pulse-h2c { animation-delay: 2.32s; }
+    .phylo-animate .pulse-h2d { animation-delay: 2.38s; }
+    .phylo-animate .pulse-h3a { animation-delay: 2.1s; }
+    .phylo-animate .pulse-h3b { animation-delay: 2.16s; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -656,7 +659,7 @@
             </text>
 
             <!-- Root node -->
-            <circle class="phylo-node" cx="80" cy="210" r="4" style="--delay: 0ms;" />
+            <circle class="phylo-node" cx="80" cy="210" r="5.5" style="--delay: 0ms;" />
 
             <!-- Root → three hidden nodes -->
             <path class="phylo-branch" d="M 80 210 C 130 210, 165 96, 210 96"   pathLength="1" style="--len: 1; --delay: 160ms; opacity: 0.5;" />
@@ -664,9 +667,9 @@
             <path class="phylo-branch" d="M 80 210 C 130 210, 165 324, 210 324" pathLength="1" style="--len: 1; --delay: 160ms; opacity: 0.5;" />
 
             <!-- Hidden nodes -->
-            <circle class="phylo-node" cx="210" cy="96"  r="3.2" style="--delay: 360ms;" />
-            <circle class="phylo-node" cx="210" cy="210" r="3.2" style="--delay: 360ms;" />
-            <circle class="phylo-node" cx="210" cy="324" r="3.2" style="--delay: 360ms;" />
+            <circle class="phylo-node" cx="210" cy="96"  r="4.5" style="--delay: 360ms;" />
+            <circle class="phylo-node" cx="210" cy="210" r="4.5" style="--delay: 360ms;" />
+            <circle class="phylo-node" cx="210" cy="324" r="4.5" style="--delay: 360ms;" />
 
             <!-- Hidden → leaves: each leaf is fed by two hidden nodes (the live partial network) -->
             <path class="phylo-branch" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="1" style="--len: 1; --delay: 440ms; opacity: 0.32;" />
@@ -693,20 +696,20 @@
 
             <!-- Leaf nodes (clickable links) -->
             <a href="#capabilities" class="phylo-leaf-link" aria-label="MLOps and Pipelines">
-              <circle class="phylo-node leaf is-olive" cx="340" cy="56" r="5" style="--delay: 1100ms;" />
-              <text class="phylo-label" x="354" y="60" text-anchor="start" style="--delay: 1100ms;">MLOps &amp; Pipelines</text>
+              <circle class="phylo-node leaf is-olive" cx="340" cy="56" r="6.5" style="--delay: 1100ms;" />
+              <text class="phylo-label" x="358" y="60" text-anchor="start" style="--delay: 1100ms;">MLOps &amp; Pipelines</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Bio and Cheminformatics">
-              <circle class="phylo-node leaf" cx="340" cy="162" r="5" style="--delay: 1180ms;" />
-              <text class="phylo-label" x="354" y="166" text-anchor="start" style="--delay: 1180ms;">Bio &amp; Cheminformatics</text>
+              <circle class="phylo-node leaf" cx="340" cy="162" r="6.5" style="--delay: 1180ms;" />
+              <text class="phylo-label" x="358" y="166" text-anchor="start" style="--delay: 1180ms;">Bio &amp; Cheminformatics</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Dashboards and Analytics">
-              <circle class="phylo-node leaf" cx="340" cy="256" r="5" style="--delay: 1260ms;" />
-              <text class="phylo-label" x="354" y="260" text-anchor="start" style="--delay: 1260ms;">Dashboards &amp; Analytics</text>
+              <circle class="phylo-node leaf" cx="340" cy="256" r="6.5" style="--delay: 1260ms;" />
+              <text class="phylo-label" x="358" y="260" text-anchor="start" style="--delay: 1260ms;">Dashboards &amp; Analytics</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Bespoke Software">
-              <circle class="phylo-node leaf" cx="340" cy="364" r="5" style="--delay: 1340ms;" />
-              <text class="phylo-label" x="354" y="368" text-anchor="start" style="--delay: 1340ms;">Bespoke Software</text>
+              <circle class="phylo-node leaf" cx="340" cy="364" r="6.5" style="--delay: 1340ms;" />
+              <text class="phylo-label" x="358" y="368" text-anchor="start" style="--delay: 1340ms;">Bespoke Software</text>
             </a>
           </svg>
         </div>
