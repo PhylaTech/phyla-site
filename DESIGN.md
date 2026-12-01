@@ -11,14 +11,14 @@ description: MLOps and data infrastructure for life sciences, in the lineage of 
 
 Phyla's interface should feel like a contemporary natural-history monograph from a working press (Princeton Architectural Press, MIT Press classics, the Wellcome Collection catalogues, Phaidon's *Living Earth*) crossed with the working pages of a field-naturalist's notebook. Not a biotech AI startup, not a tech consultancy, not a wellness brand. A modern publication that knows it sits inside a centuries-old tradition of cataloguing the living world, and presents its work with the careful weight of that lineage.
 
-The system is built from a small specimen palette (paper, ink, peat, olive, lichen and mineral blue) set in IBM Plex Sans, with Plex Mono for data. There is no serif costume, no display italic, no glass surface. Surfaces are flat as paper. Motion is reserved for one considered moment per page; the rest of the interface holds still on the assumption that good evidence does not need to perform.
+The system is built from a small specimen palette (paper, ink, peat, olive, lichen and mineral blue) set in IBM Plex Sans. There is no serif costume, no display italic, no glass surface. Surfaces are flat as paper. Motion is reserved for one considered moment per page; the rest of the interface holds still on the assumption that good evidence does not need to perform.
 
 Above all, the system rejects the visual reflexes of the categories Phyla touches: AI-startup neon (which the previous version of this site leaned into), SaaS gradient hero, big-consultancy navy and grey, pre-professional academic homepage. Phyla's site lives in the gap between those, where a careful contemporary monograph would.
 
 **Key Characteristics:**
 
 - Peat and lichen palette: paper + ink + a few named roles. No rainbow gradients, no neon accents, no glow.
-- IBM Plex Sans for voice, IBM Plex Mono for data, weight contrast doing the hierarchy work.
+- IBM Plex Sans throughout, weight contrast doing the hierarchy work.
 - Flat surfaces at rest. No glassmorphism, no decorative shadow, no backdrop-filter blur.
 - Restrained motion baseline plus exactly one deliberate page-load or scroll moment.
 - Earth-toned, taxonomic, careful: modern in execution, ancient in lineage.
@@ -51,7 +51,7 @@ Resolved in PHY-72 to match the business cards and brochure (PHY-67). The earlie
 
 ## 3. Typography
 
-**Family:** IBM Plex, as on the cards and brochure. **IBM Plex Sans** (variable, loaded from Google Fonts) carries the wordmark, headlines, body and UI. **IBM Plex Mono** carries data: eyebrows, labels, numbers, IDs, buttons and contact details.
+**Family:** IBM Plex Sans, as in the brochure (variable, loaded from Google Fonts). It carries everything on the site: wordmark, headlines, body, labels, numbers and buttons. Labels and buttons are sentence case, not tracked uppercase. (The business cards also use IBM Plex Mono for contact details; the site does not.)
 
 **Tagline:** "MLOps for Biotech".
 
@@ -60,13 +60,13 @@ Resolved in PHY-72 to match the business cards and brochure (PHY-67). The earlie
 - **Headline** (weight 600, ~32 to 40px, line-height ~1.2): Section openers.
 - **Title** (weight 500 to 600, ~17 to 24px, line-height ~1.3): Sub-section openings, card titles, team names.
 - **Body** (weight 400, 16 to 17px, line-height ~1.55, max 65 to 75ch): Long-form prose. Cap line length on every viewport.
-- **Label** (Plex Mono, ~11 to 13px, tracked uppercase): Metadata, form labels, citation tags. No numbered section labels (the old "§ 01" style) and no eyebrow above page titles; the headline opens the section.
+- **Label** (Plex Sans 500, ~13px, sentence case, ink-soft): Metadata, form labels, citation tags. No numbered section labels (the old "§ 01" style) and no eyebrow above page titles; the headline opens the section.
 
 ### Named Rules
 
-**The Two-Faces Rule.** Plex Sans for voice, Plex Mono for data. If a moment seems to need a third family, the answer is weight, size or tracking.
+**The One-Family Rule.** Plex Sans for everything. If a moment seems to need a second family, the answer is weight, size or color.
 
-**The No-Italic-Display Rule.** Phyla's display is upright; italic is for emphasis in olive and for genuine italic content such as Latin binomials (*Cinchona officinalis*).
+**The No-Italic-Display Rule.** Headlines are upright; emphasis inside them is olive, not italic. Italic is for genuine italic content such as Latin binomials (*Cinchona officinalis*).
 
 **The 75ch Rule.** Body copy never exceeds 75ch line length. Even in wide hero sections. The eye is the limit, not the viewport.
 
@@ -93,7 +93,7 @@ Backdrop-filter blur is forbidden as a default surface. It is permitted only as 
 ### Do:
 - **Do** anchor every surface to the palette: paper (dominant background), ink (body), olive (primary accent), mineral blue (secondary accent), lichen for marks and data, peat for dark grounds.
 - **Do** keep the page white and the text a warm near-black (never `#000`). Tinted insets come from the paper ladder.
-- **Do** use IBM Plex Sans and IBM Plex Mono only. Weight, size, and tracking do the hierarchy work.
+- **Do** use IBM Plex Sans only. Weight, size, and color do the hierarchy work.
 - **Do** keep body line length at or below 75ch on every viewport.
 - **Do** keep surfaces flat at rest. Ladder paper for depth, never shadow.
 - **Do** reserve motion for one deliberate page-load or scroll moment per route. The rest of the page holds still.

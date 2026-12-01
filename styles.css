@@ -43,12 +43,12 @@ a { color: inherit; }
 
   --focus:            #3e5a6c;
 
-  /* Type system: IBM Plex, as on the cards and brochure. Plex Sans carries the wordmark,
-     headlines, body and UI; Plex Mono carries data (eyebrows, labels, numbers, IDs, buttons).
-     Plex Sans loads as a variable font, so the font-variation-settings "wght" throughout keeps working. */
+  /* Type system: IBM Plex Sans throughout, as in the brochure: wordmark, headlines, body, labels,
+     numbers and buttons. Plex Sans loads as a variable font, so the font-variation-settings "wght"
+     throughout keeps working. --f-data is kept as a name for label/number text. */
   --f-wordmark: 'IBM Plex Sans', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
   --f-voice:    'IBM Plex Sans', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
-  --f-data:     'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-data:     'IBM Plex Sans', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
   --sans: var(--f-voice); /* alias: existing var(--sans) usages render in the voice face */
 
   --measure-narrow: 52ch;
@@ -124,9 +124,9 @@ body {
   color: var(--ink);
 }
 .display em {
-  font-style: italic;
-  font-weight: 500;
-  font-variation-settings: "wght" 500;
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: "wght" 700;
   color: var(--olive);
 }
 
@@ -139,9 +139,9 @@ body {
   color: var(--ink);
 }
 .headline em {
-  font-style: italic;
-  font-weight: 500;
-  font-variation-settings: "wght" 500;
+  font-style: normal;
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
   color: var(--olive);
 }
 
@@ -170,10 +170,9 @@ body {
 
 .label {
   font-family: var(--f-data);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variation-settings: "wght" 500;
   color: var(--ink-soft);
 }
 
@@ -273,10 +272,9 @@ section { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
   color: var(--paper-pale);
   padding: 0.85rem 1.6rem;
   font-family: var(--f-data);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
+  font-size: 0.9375rem;
   border: 1px solid var(--olive);
   border-radius: 0;
   text-decoration: none;
@@ -286,7 +284,7 @@ section { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
 .btn-primary:active { transform: translateY(1px); }
 .btn-primary[disabled] { opacity: 0.65; cursor: not-allowed; }
 
-/* Underlined olive text link with a nudging arrow. Mono, per the data/label system. */
+/* Underlined olive text link with a nudging arrow. */
 .link-arrow {
   display: inline-flex;
   align-items: center;
@@ -295,8 +293,9 @@ section { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
   color: var(--olive);
   text-decoration: none;
   font-family: var(--f-data);
-  font-weight: 700;
-  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
+  font-size: 0.9375rem;
   border-bottom: 1px solid var(--olive);
   transition: color 180ms ease-out, border-color 180ms ease-out, gap 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
