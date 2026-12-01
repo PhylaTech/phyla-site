@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,85..100,100..700;1,85..100,100..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -46,7 +46,7 @@
       display: inline-block;
       width: 28px;
       height: 1px;
-      background: var(--tannin);
+      background: var(--olive);
     }
     .impact-hero h1 { margin-bottom: 1.5rem; }
     .impact-hero .lead { max-width: 46ch; }
@@ -89,7 +89,7 @@
     .viz-figure {
       position: relative;
       border: 1px solid var(--ink-hairline);
-      background: var(--parchment-pale);
+      background: var(--paper-pale);
       overflow: hidden;
     }
     .viz-figure svg { width: 100%; height: 100%; display: block; }
@@ -116,9 +116,9 @@
     }
     .net-btn:hover { color: var(--ink); border-color: var(--ink-soft); }
     .net-btn.active {
-      color: var(--parchment-pale);
-      background: var(--tannin);
-      border-color: var(--tannin);
+      color: var(--paper-pale);
+      background: var(--olive);
+      border-color: var(--olive);
     }
     .viz-hint {
       margin-top: 0.9rem;
@@ -131,7 +131,7 @@
     .viz-tooltip {
       position: absolute;
       padding: 0.6rem 0.8rem;
-      background: var(--parchment-pale);
+      background: var(--paper-pale);
       border: 1px solid var(--ink-hairline-strong);
       font-size: 0.8125rem;
       color: var(--ink);
@@ -140,7 +140,7 @@
       transition: opacity 0.15s;
       z-index: 10;
       max-width: 250px;
-      box-shadow: 0 8px 28px oklch(22% 0.02 70 / 0.14);
+      box-shadow: 0 8px 28px rgb(42 36 32 / 0.14);
     }
     .viz-tooltip .tt-title { font-variation-settings: "wdth" 100, "wght" 600; color: var(--ink); margin-bottom: 0.3rem; }
     .viz-tooltip .tt-field { font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.1rem; }
@@ -168,7 +168,7 @@
     }
     .disc-track {
       height: 22px;
-      background: var(--parchment-deep);
+      background: var(--paper-deep);
       position: relative;
       overflow: hidden;
     }
@@ -209,7 +209,7 @@
       right: -8px;
       width: 240px;
       padding: 0.7rem 0.85rem;
-      background: var(--parchment-pale);
+      background: var(--paper-pale);
       border: 1px solid var(--ink-hairline-strong);
       font-size: 0.75rem;
       font-style: normal;
@@ -218,7 +218,7 @@
       line-height: 1.55;
       text-align: left;
       z-index: 20;
-      box-shadow: 0 8px 28px oklch(22% 0.02 70 / 0.14);
+      box-shadow: 0 8px 28px rgb(42 36 32 / 0.14);
     }
     .disc-info:hover .disc-info-tip { display: block; }
 
@@ -247,7 +247,7 @@
     <div class="wrap header-inner">
       <a href="index.html" class="wordmark" aria-label="Phyla Technologies, home">
         <svg class="wordmark-svg" viewBox="0 0 590.41529 267.508" role="img" aria-label="Phyla Technologies">
-          <g transform="translate(20,130)" fill="none" stroke="var(--ink-soft)" stroke-linecap="round">
+          <g transform="translate(20,130)" fill="none" stroke="var(--olive-light)" stroke-linecap="round">
             <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
             <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
             <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
@@ -278,20 +278,20 @@
             <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
           </g>
           <g transform="translate(20,130)">
-            <circle cx="8" cy="-40" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="0" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="40" r="10" fill="var(--tannin)"/>
-            <circle cx="64" cy="-55" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="-18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="55" r="8" fill="var(--moss)"/>
-            <circle cx="122" cy="-68" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="-20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="68" r="11" fill="var(--tannin-deep)"/>
+            <circle cx="8" cy="-40" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="0" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="40" r="10" fill="var(--mineral)"/>
+            <circle cx="64" cy="-55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="-18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="122" cy="-68" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="-20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="68" r="11" fill="var(--peat)"/>
           </g>
           <text x="180" y="138" font-size="115" font-weight="700" letter-spacing="-3" fill="var(--ink)" style="font-family:var(--f-wordmark)">phyla</text>
-          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--ink-soft)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
+          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--olive-light)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
         </svg>
       </a>
       <nav class="primary" aria-label="Primary">
@@ -419,18 +419,18 @@
       // Resolve brand tokens from the shared stylesheet so the viz stays on-palette.
       const css = getComputedStyle(document.documentElement);
       const tok = (name, fallback) => (css.getPropertyValue(name).trim() || fallback);
-      const INK        = tok('--ink', '#302a22');
-      const INK_SOFT   = tok('--ink-soft', '#4f4638');
-      const TANNIN     = tok('--tannin', '#7c4e2b');
-      const TANNIN_DEEP= tok('--tannin-deep', '#5b3a20');
-      const PARCHMENT  = tok('--parchment-pale', '#f8f4ec');
-      const HAIRLINE   = 'oklch(35% 0.025 70 / 0.22)';
-      const HAIRLINE_FAINT = 'oklch(35% 0.025 70 / 0.10)';
+      const INK        = tok('--ink', '#2a2420');
+      const INK_SOFT   = tok('--ink-soft', '#5c544c');
+      const OLIVE     = tok('--olive', '#5e6b43');
+      const OLIVE_DEEP= tok('--olive-deep', '#4a5535');
+      const PAPER  = tok('--paper-pale', '#f8f9f4');
+      const HAIRLINE   = 'rgb(92 84 76 / 0.22)';
+      const HAIRLINE_FAINT = 'rgb(92 84 76 / 0.10)';
 
-      // Earth-tone ramp for disciplines / citation fields (replaces the pipeline's neon hex).
-      const EARTH = [
-        '#6E4B2A', '#5C6E4A', '#B07C39', '#9A553B', '#7A6A3E', '#47603F',
-        '#8E9A6E', '#C39A5C', '#5A4632', '#A06A3C', '#6B7357', '#7E4A2E'
+      // Peat and lichen ramp for disciplines / citation fields (replaces the pipeline's neon hex).
+      const RAMP = [
+        '#5e6b43', '#3e5a6c', '#9aa679', '#3d3129', '#6f7d4f', '#8fb0c4',
+        '#4a5535', '#b5bf9a', '#5c544c', '#56788c', '#7f8a5c', '#2f4553'
       ];
 
       let DATA;
@@ -446,7 +446,7 @@
       const fieldColor = (name) => {
         if (!name) return INK_SOFT;
         const i = FIELD_NAMES.indexOf(name);
-        return i < 0 ? INK_SOFT : EARTH[i % EARTH.length];
+        return i < 0 ? INK_SOFT : RAMP[i % RAMP.length];
       };
 
       const disciplineData = DATA.disciplines || [];
@@ -510,9 +510,9 @@
         const node = g.append('g').selectAll('circle')
           .data(data.nodes).join('circle')
           .attr('r', d => d.type === 'core' ? 12 : 4 + Math.sqrt(d.citations) * 0.5)
-          .attr('fill', d => d.type === 'core' ? TANNIN : fieldColor(d.field))
+          .attr('fill', d => d.type === 'core' ? OLIVE : fieldColor(d.field))
           .attr('fill-opacity', d => d.type === 'core' ? 0.95 : 0.7)
-          .attr('stroke', d => d.type === 'core' ? INK : PARCHMENT)
+          .attr('stroke', d => d.type === 'core' ? INK : PAPER)
           .attr('stroke-width', d => d.type === 'core' ? 1.5 : 0.75)
           .style('cursor', 'pointer')
           .call(d3.drag()
@@ -552,7 +552,7 @@
               (l.target.id === d.id && l.source.id === n.id));
             return connected ? 0.85 : 0.12;
           });
-          link.attr('stroke', l => (l.source.id === d.id || l.target.id === d.id) ? TANNIN : HAIRLINE_FAINT);
+          link.attr('stroke', l => (l.source.id === d.id || l.target.id === d.id) ? OLIVE : HAIRLINE_FAINT);
         })
         .on('mousemove', (event) => {
           const rect = container.getBoundingClientRect();
@@ -680,7 +680,7 @@
           const line = lineG.append('line')
             .attr('x1', madison[0]).attr('y1', madison[1])
             .attr('x2', p[0]).attr('y2', p[1])
-            .attr('stroke', TANNIN).attr('stroke-opacity', 0.18)
+            .attr('stroke', OLIVE).attr('stroke-opacity', 0.18)
             .attr('stroke-width', 0.7).attr('stroke-dasharray', '3,6');
           if (!REDUCE) {
             line.append('animate').attr('attributeName', 'stroke-dashoffset')
@@ -697,7 +697,7 @@
             if (!p) return;
             const r = rScale(d.citations);
             const c = pulseG.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', r)
-              .attr('fill', 'none').attr('stroke', TANNIN).attr('stroke-width', 1).attr('stroke-opacity', 0.5);
+              .attr('fill', 'none').attr('stroke', OLIVE).attr('stroke-width', 1).attr('stroke-opacity', 0.5);
             c.append('animate').attr('attributeName', 'r').attr('from', r).attr('to', r + 8)
               .attr('dur', '2.6s').attr('begin', (i * 0.3 % 2.6) + 's').attr('repeatCount', 'indefinite');
             c.append('animate').attr('attributeName', 'stroke-opacity').attr('from', '0.5').attr('to', '0')
@@ -711,8 +711,8 @@
           const p = projection([d.lon, d.lat]);
           if (!p) return;
           dotsG.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', rScale(d.citations))
-            .attr('fill', TANNIN).attr('fill-opacity', 0.55)
-            .attr('stroke', TANNIN).attr('stroke-width', 0.8)
+            .attr('fill', OLIVE).attr('fill-opacity', 0.55)
+            .attr('stroke', OLIVE).attr('stroke-width', 0.8)
             .style('cursor', 'pointer')
             .on('mouseenter', (event) => {
               tooltip.style.opacity = '1';

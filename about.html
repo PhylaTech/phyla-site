@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,85..100,100..700;1,85..100,100..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -43,7 +43,7 @@
       display: inline-block;
       width: 28px;
       height: 1px;
-      background: var(--tannin);
+      background: var(--olive);
     }
     .about-hero h1 { max-width: 17ch; margin-bottom: 1.5rem; }
     .about-hero .lead { max-width: 48ch; }
@@ -57,7 +57,7 @@
     }
     .name-prose p { margin-bottom: 1rem; }
     .name-prose p:last-child { margin-bottom: 0; }
-    .name-prose em { font-style: italic; color: var(--tannin); font-variation-settings: "wdth" 95, "wght" 500; }
+    .name-prose em { font-style: italic; color: var(--olive); font-variation-settings: "wdth" 95, "wght" 500; }
 
     .rank-ladder {
       border-top: 1px solid var(--ink-hairline);
@@ -86,14 +86,14 @@
       opacity: 0.7;
     }
     .rank-ladder .rank.is-phylum {
-      color: var(--tannin);
+      color: var(--olive);
     }
     .rank-ladder .rank.is-phylum .rank-name {
       font-style: italic;
       font-variation-settings: "wdth" 95, "wght" 600;
       font-size: 1.25rem;
     }
-    .rank-ladder .rank.is-phylum .rank-num { color: var(--tannin); opacity: 0.85; }
+    .rank-ladder .rank.is-phylum .rank-num { color: var(--olive); opacity: 0.85; }
 
     /* === Lineage === */
     .lineage-prose { max-width: var(--measure); }
@@ -118,9 +118,9 @@
     @media (max-width: 760px) { .people .person { flex-basis: calc((100% - var(--people-gap)) / 2); } }
     @media (max-width: 460px) { .people .person { flex-basis: 100%; } .person-figure { max-width: 148px; } }
     .person { display: flex; flex-direction: column; }
-    /* Circular specimen-plate mount: parchment matte, hairline frame */
+    /* Circular specimen-plate mount: pale paper matte, hairline frame */
     .person-figure {
-      background: var(--parchment-pale);
+      background: var(--paper-pale);
       border: 1px solid var(--ink-hairline-strong);
       border-radius: 50%;
       padding: 6px;
@@ -176,10 +176,10 @@
     .person-socials a {
       display: inline-flex;
       align-items: center;
-      color: var(--tannin);
+      color: var(--olive);
       transition: color 180ms ease-out;
     }
-    .person-socials a:hover { color: var(--tannin-deep); }
+    .person-socials a:hover { color: var(--olive-deep); }
     .person-socials svg { width: 18px; height: 18px; fill: currentColor; }
     /* Fill-in placeholder text, easy to spot and replace */
     .person-body .tbd { font-style: italic; color: var(--ink-soft); opacity: 0.72; }
@@ -200,7 +200,7 @@
     <div class="wrap header-inner">
       <a href="index.html" class="wordmark" aria-label="Phyla Technologies, home">
         <svg class="wordmark-svg" viewBox="0 0 590.41529 267.508" role="img" aria-label="Phyla Technologies">
-          <g transform="translate(20,130)" fill="none" stroke="var(--ink-soft)" stroke-linecap="round">
+          <g transform="translate(20,130)" fill="none" stroke="var(--olive-light)" stroke-linecap="round">
             <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
             <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
             <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
@@ -231,20 +231,20 @@
             <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
           </g>
           <g transform="translate(20,130)">
-            <circle cx="8" cy="-40" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="0" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="40" r="10" fill="var(--tannin)"/>
-            <circle cx="64" cy="-55" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="-18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="55" r="8" fill="var(--moss)"/>
-            <circle cx="122" cy="-68" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="-20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="68" r="11" fill="var(--tannin-deep)"/>
+            <circle cx="8" cy="-40" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="0" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="40" r="10" fill="var(--mineral)"/>
+            <circle cx="64" cy="-55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="-18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="122" cy="-68" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="-20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="68" r="11" fill="var(--peat)"/>
           </g>
           <text x="180" y="138" font-size="115" font-weight="700" letter-spacing="-3" fill="var(--ink)" style="font-family:var(--f-wordmark)">phyla</text>
-          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--ink-soft)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
+          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--olive-light)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
         </svg>
       </a>
       <nav class="primary" aria-label="Primary">
@@ -361,10 +361,10 @@
           <article class="person">
             <figure class="person-figure">
               <svg class="diatom-avatar" viewBox="0 0 240 240" role="img" aria-label="Centric diatom illustration standing in for a portrait of Craig Wenger">
-                <circle cx="120" cy="120" r="98" fill="var(--parchment-mid)"/>
-                <circle cx="120" cy="120" r="98" stroke="var(--tannin)" stroke-width="3.5" fill="none"/>
+                <circle cx="120" cy="120" r="98" fill="var(--paper-mid)"/>
+                <circle cx="120" cy="120" r="98" stroke="var(--olive)" stroke-width="3.5" fill="none"/>
                 <circle cx="120" cy="120" r="84" stroke="var(--ink-hairline-strong)" stroke-width="1.4" fill="none"/>
-                <g stroke="var(--tannin)" stroke-width="1.6" stroke-linecap="round" opacity="0.45">
+                <g stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round" opacity="0.45">
                   <line x1="120.00" y1="68.00" x2="120.00" y2="38.00"/>
                   <line x1="129.03" y1="68.79" x2="134.24" y2="39.25"/>
                   <line x1="137.79" y1="71.14" x2="148.05" y2="42.95"/>
@@ -402,7 +402,7 @@
                   <line x1="102.21" y1="71.14" x2="91.95" y2="42.95"/>
                   <line x1="110.97" y1="68.79" x2="105.76" y2="39.25"/>
                 </g>
-                <g fill="var(--tannin-deep)" opacity="0.75">
+                <g fill="var(--olive-deep)" opacity="0.75">
                   <circle cx="127.93" cy="29.35" r="2.8"/>
                   <circle cx="143.55" cy="32.10" r="2.8"/>
                   <circle cx="158.46" cy="37.53" r="2.8"/>
@@ -440,15 +440,15 @@
                   <circle cx="96.45" cy="32.10" r="2.8"/>
                   <circle cx="112.07" cy="29.35" r="2.8"/>
                 </g>
-                <circle cx="120" cy="120" r="47" fill="var(--parchment-pale)"/>
-                <circle cx="120" cy="120" r="47" stroke="var(--tannin)" stroke-width="2.5" fill="none"/>
+                <circle cx="120" cy="120" r="47" fill="var(--paper-pale)"/>
+                <circle cx="120" cy="120" r="47" stroke="var(--olive)" stroke-width="2.5" fill="none"/>
                 <g>
                   <path d="M76 101 L88 105 M164 101 L152 105" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
                   <path d="M118 108 L122 108" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
                   <rect x="86" y="102" width="32" height="21" rx="7" fill="var(--ink)"/>
                   <rect x="122" y="102" width="32" height="21" rx="7" fill="var(--ink)"/>
-                  <path d="M92 107 L98 118 M100 107 L106 118" stroke="var(--parchment-pale)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
-                  <path d="M128 107 L134 118 M136 107 L142 118" stroke="var(--parchment-pale)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+                  <path d="M92 107 L98 118 M100 107 L106 118" stroke="var(--paper-pale)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+                  <path d="M128 107 L134 118 M136 107 L142 118" stroke="var(--paper-pale)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
                 </g>
                 <path d="M105 131 Q120 144 135 131" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
               </svg>
