@@ -73,7 +73,8 @@ html {
 body {
   font-family: var(--sans);
   font-feature-settings: "kern";
-  font-variation-settings: "wdth" 100, "wght" 400;
+  /* No font-variation-settings here: an inherited "wght" would override font-weight on every
+     child (the logo wordmark rendered regular instead of bold). Set weight with font-weight. */
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
