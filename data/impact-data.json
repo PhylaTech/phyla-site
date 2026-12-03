@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-02T01:59:57.499096+00:00",
+  "generated_at": "2026-12-03T06:57:04.780583+00:00",
   "summary": {
-    "total_citations": 6168,
+    "total_citations": 6175,
     "countries_reached": 79,
-    "citing_institutions": 4472,
+    "citing_institutions": 4475,
     "disciplines_impacted": 25,
     "total_publications": 54
   },
@@ -26,7 +26,7 @@
       "title": "Artificial intelligence for natural product drug discovery",
       "journal": "Nature Reviews Drug Discovery",
       "year": 2023,
-      "cited_by_count": 623,
+      "cited_by_count": 626,
       "field": "Pharmacology, Toxicology and Pharmaceutics",
       "authors": [
         "Evan Roy Rees"
@@ -39,7 +39,7 @@
       "title": "Value of Using Multiple Proteases for Large-Scale Mass Spectrometry-Based Proteomics",
       "journal": "Journal of Proteome Research",
       "year": 2010,
-      "cited_by_count": 565,
+      "cited_by_count": 567,
       "field": "Chemistry",
       "authors": [
         "Craig Wenger"
@@ -508,7 +508,7 @@
       "title": "Argonaut: A Web Platform for Collaborative Multi-omic Data Visualization and Exploration",
       "journal": "Patterns",
       "year": 2020,
-      "cited_by_count": 37,
+      "cited_by_count": 38,
       "field": "Biochemistry, Genetics and Molecular Biology",
       "authors": [
         "Ian J. Miller"
@@ -521,7 +521,7 @@
       "title": "Single sample resolution of rare microbial dark matter in a marine invertebrate metagenome",
       "journal": "Scientific Reports",
       "year": 2016,
-      "cited_by_count": 36,
+      "cited_by_count": 37,
       "field": "Biochemistry, Genetics and Molecular Biology",
       "authors": [
         "Ian J. Miller"
@@ -719,16 +719,16 @@
       "country_code": "US",
       "lat": 39.8,
       "lon": -98.5,
-      "citations": 2421,
-      "institutions": 746
+      "citations": 2423,
+      "institutions": 747
     },
     {
       "country": "China",
       "country_code": "CN",
       "lat": 35.9,
       "lon": 104.2,
-      "citations": 896,
-      "institutions": 736
+      "citations": 899,
+      "institutions": 739
     },
     {
       "country": "Germany",
@@ -831,7 +831,7 @@
       "country_code": "KR",
       "lat": 35.9,
       "lon": 127.8,
-      "citations": 124,
+      "citations": 125,
       "institutions": 81
     },
     {
@@ -848,7 +848,7 @@
       "lat": 60.1,
       "lon": 18.6,
       "citations": 102,
-      "institutions": 33
+      "institutions": 32
     },
     {
       "country": "Belgium",
@@ -967,7 +967,7 @@
       "country_code": "TR",
       "lat": 39.0,
       "lon": 35.2,
-      "citations": 35,
+      "citations": 36,
       "institutions": 36
     },
     {
@@ -1023,7 +1023,7 @@
       "country_code": "MY",
       "lat": 4.2,
       "lon": 101.9,
-      "citations": 23,
+      "citations": 24,
       "institutions": 18
     },
     {
@@ -1099,6 +1099,14 @@
       "institutions": 11
     },
     {
+      "country": "Bangladesh",
+      "country_code": "BD",
+      "lat": 23.7,
+      "lon": 90.4,
+      "citations": 10,
+      "institutions": 10
+    },
+    {
       "country": "Vietnam",
       "country_code": "VN",
       "lat": 14.1,
@@ -1113,14 +1121,6 @@
       "lon": 24.9,
       "citations": 10,
       "institutions": 11
-    },
-    {
-      "country": "Bangladesh",
-      "country_code": "BD",
-      "lat": 23.7,
-      "lon": 90.4,
-      "citations": 9,
-      "institutions": 10
     },
     {
       "country": "Iraq",
@@ -1360,14 +1360,14 @@
       "lat": 42.3751,
       "lon": -71.10561,
       "country_code": "US",
-      "citations": 155
+      "citations": 156
     },
     {
       "name": "Chinese Academy of Sciences",
       "lat": 39.9075,
       "lon": 116.39723,
       "country_code": "CN",
-      "citations": 155
+      "citations": 156
     },
     {
       "name": "Morgridge Institute for Research",
@@ -1468,18 +1468,18 @@
       "citations": 56
     },
     {
+      "name": "Fudan University",
+      "lat": 31.22222,
+      "lon": 121.45806,
+      "country_code": "CN",
+      "citations": 55
+    },
+    {
       "name": "Technical University of Munich",
       "lat": 48.13743,
       "lon": 11.57549,
       "country_code": "DE",
       "citations": 55
-    },
-    {
-      "name": "Fudan University",
-      "lat": 31.22222,
-      "lon": 121.45806,
-      "country_code": "CN",
-      "citations": 54
     },
     {
       "name": "Washington University in St. Louis",
@@ -1944,13 +1944,6 @@
       "citations": 27
     },
     {
-      "name": "European Molecular Biology Laboratory",
-      "lat": 42.05159,
-      "lon": 12.61969,
-      "country_code": "IT",
-      "citations": 27
-    },
-    {
       "name": "University of Helsinki",
       "lat": 60.16952,
       "lon": 24.93545,
@@ -2021,6 +2014,13 @@
       "citations": 26
     },
     {
+      "name": "European Molecular Biology Laboratory",
+      "lat": 42.05159,
+      "lon": 12.61969,
+      "country_code": "IT",
+      "citations": 26
+    },
+    {
       "name": "Baylor College of Medicine",
       "lat": 29.76328,
       "lon": -95.36327,
@@ -2077,6 +2077,13 @@
       "citations": 24
     },
     {
+      "name": "Tsinghua University",
+      "lat": 39.9075,
+      "lon": 116.39723,
+      "country_code": "CN",
+      "citations": 24
+    },
+    {
       "name": "University of Hong Kong",
       "lat": 22.26861,
       "lon": 114.12924,
@@ -2120,13 +2127,6 @@
     },
     {
       "name": "Chinese Academy of Agricultural Sciences",
-      "lat": 39.9075,
-      "lon": 116.39723,
-      "country_code": "CN",
-      "citations": 23
-    },
-    {
-      "name": "Tsinghua University",
       "lat": 39.9075,
       "lon": 116.39723,
       "country_code": "CN",
@@ -2402,17 +2402,17 @@
   "disciplines": [
     {
       "name": "Chemistry",
-      "count": 1899,
+      "count": 1901,
       "color": "#6E4B2A"
     },
     {
       "name": "Biochemistry, Genetics and Molecular Biology",
-      "count": 1790,
+      "count": 1791,
       "color": "#5C6E4A"
     },
     {
       "name": "Medicine",
-      "count": 673,
+      "count": 674,
       "color": "#B07C39"
     },
     {
@@ -2427,7 +2427,7 @@
     },
     {
       "name": "Pharmacology, Toxicology and Pharmaceutics",
-      "count": 310,
+      "count": 311,
       "color": "#47603F"
     },
     {
@@ -2437,7 +2437,7 @@
     },
     {
       "name": "Materials Science",
-      "count": 50,
+      "count": 51,
       "color": "#C39A5C"
     },
     {
@@ -2508,7 +2508,7 @@
         "label": "Artificial intelligence for natural product drug discovery",
         "field": "Pharmacology, Toxicology and Pharmaceutics",
         "type": "core",
-        "citations": 623,
+        "citations": 626,
         "year": 2023
       },
       {
@@ -2516,7 +2516,7 @@
         "label": "Value of Using Multiple Proteases for Large-Scale Mass Spectrometry-Based Proteomics",
         "field": "Chemistry",
         "type": "core",
-        "citations": 565,
+        "citations": 567,
         "year": 2010
       },
       {
@@ -2804,7 +2804,7 @@
         "label": "Argonaut: A Web Platform for Collaborative Multi-omic Data Visualization and Exploration",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "core",
-        "citations": 37,
+        "citations": 38,
         "year": 2020
       },
       {
@@ -2812,7 +2812,7 @@
         "label": "Single sample resolution of rare microbial dark matter in a marine invertebrate metagenome",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "core",
-        "citations": 36,
+        "citations": 37,
         "year": 2016
       },
       {
@@ -2932,7 +2932,7 @@
         "label": "Using machine learning approaches for multi-omics data analysis: A review",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 1061,
+        "citations": 1062,
         "year": 2021
       },
       {
@@ -2940,7 +2940,7 @@
         "label": "ZBP1-dependent inflammatory cell death, PANoptosis, and cytokine storm disrupt IFN therapeutic efficacy during coronavirus infection",
         "field": "Immunology and Microbiology",
         "type": "citing",
-        "citations": 373,
+        "citations": 374,
         "year": 2022
       },
       {
@@ -2948,7 +2948,7 @@
         "label": "Ultra-fast proteomics with Scanning SWATH",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 341,
+        "citations": 342,
         "year": 2021
       },
       {
@@ -2972,7 +2972,7 @@
         "label": "Comprehensive Overview of Bottom-Up Proteomics Using Mass Spectrometry",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 257,
+        "citations": 258,
         "year": 2024
       },
       {
@@ -2996,7 +2996,7 @@
         "label": "Antimicrobial resistance: Impacts, challenges, and future prospects",
         "field": "Medicine",
         "type": "citing",
-        "citations": 1772,
+        "citations": 1777,
         "year": 2024
       },
       {
@@ -3004,7 +3004,7 @@
         "label": "Artificial intelligence in drug development",
         "field": "Pharmacology, Toxicology and Pharmaceutics",
         "type": "citing",
-        "citations": 678,
+        "citations": 682,
         "year": 2025
       },
       {
@@ -3012,7 +3012,7 @@
         "label": "Machine learning in preclinical drug discovery",
         "field": "Pharmacology, Toxicology and Pharmaceutics",
         "type": "citing",
-        "citations": 263,
+        "citations": 264,
         "year": 2024
       },
       {
@@ -3032,20 +3032,20 @@
         "year": 2024
       },
       {
+        "id": "W4402465580",
+        "label": "Emerging and reemerging infectious diseases: global trends and new strategies for their prevention and control",
+        "field": "Medicine",
+        "type": "citing",
+        "citations": 152,
+        "year": 2024
+      },
+      {
         "id": "W4407096622",
         "label": "Machine Learning\u2010Enabled Drug\u2010Induced Toxicity Prediction",
         "field": "Pharmacology, Toxicology and Pharmaceutics",
         "type": "citing",
         "citations": 152,
         "year": 2025
-      },
-      {
-        "id": "W4402465580",
-        "label": "Emerging and reemerging infectious diseases: global trends and new strategies for their prevention and control",
-        "field": "Medicine",
-        "type": "citing",
-        "citations": 151,
-        "year": 2024
       },
       {
         "id": "W4406572846",
@@ -3060,7 +3060,7 @@
         "label": "Protein Analysis by Shotgun/Bottom-up Proteomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 1844,
+        "citations": 1845,
         "year": 2013
       },
       {
@@ -3108,7 +3108,7 @@
         "label": "Six alternative proteases for mass spectrometry\u2013based proteomics beyond trypsin",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 557,
+        "citations": 558,
         "year": 2016
       },
       {
@@ -3132,7 +3132,7 @@
         "label": "Biosynthetic potential of the global ocean microbiome",
         "field": "Immunology and Microbiology",
         "type": "citing",
-        "citations": 450,
+        "citations": 451,
         "year": 2022
       },
       {
@@ -3140,7 +3140,7 @@
         "label": "Genomic surveillance for antimicrobial resistance \u2014 a One Health perspective",
         "field": "Medicine",
         "type": "citing",
-        "citations": 445,
+        "citations": 446,
         "year": 2023
       },
       {
@@ -3172,7 +3172,7 @@
         "label": "A deep siamese neural network improves metagenome-assembled genomes in microbiome datasets across different environments",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 247,
+        "citations": 248,
         "year": 2022
       },
       {
@@ -3180,7 +3180,7 @@
         "label": "Comprehensive taxonomic identification of microbial species in metagenomic data using SingleM and Sandpiper",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 244,
+        "citations": 245,
         "year": 2025
       },
       {
@@ -3188,7 +3188,7 @@
         "label": "Insights into the regulation of protein abundance from proteomic and transcriptomic analyses",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 5014,
+        "citations": 5019,
         "year": 2012
       },
       {
@@ -3196,7 +3196,7 @@
         "label": "On the Dependency of Cellular Protein Levels on mRNA Abundance",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 3806,
+        "citations": 3810,
         "year": 2016
       },
       {
@@ -3204,7 +3204,7 @@
         "label": "Parallel Reaction Monitoring for High Resolution and High Mass Accuracy Quantitative, Targeted Proteomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 1440,
+        "citations": 1441,
         "year": 2012
       },
       {
@@ -3212,7 +3212,7 @@
         "label": "The quantitative and condition-dependent Escherichia coli proteome",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 837,
+        "citations": 838,
         "year": 2016
       },
       {
@@ -3220,7 +3220,7 @@
         "label": "Relationship between differentially expressed mRNA and mRNA-protein correlations in a xenograft model system",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 795,
+        "citations": 796,
         "year": 2015
       },
       {
@@ -3252,7 +3252,7 @@
         "label": "EBSeq: an empirical Bayes hierarchical model for inference in RNA-seq experiments",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 1445,
+        "citations": 1446,
         "year": 2013
       },
       {
@@ -3260,7 +3260,7 @@
         "label": "PINK1 phosphorylates ubiquitin to activate Parkin E3 ubiquitin ligase activity",
         "field": "Medicine",
         "type": "citing",
-        "citations": 1432,
+        "citations": 1433,
         "year": 2014
       },
       {
@@ -3268,7 +3268,7 @@
         "label": "Next-generation proteomics: towards an integrative view of proteome dynamics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 904,
+        "citations": 907,
         "year": 2012
       },
       {
@@ -3308,7 +3308,7 @@
         "label": "MultiNotch MS3 Enables Accurate, Sensitive, and Multiplexed Detection of Differential Expression across Cancer Cell Line Proteomes",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 1299,
+        "citations": 1300,
         "year": 2014
       },
       {
@@ -3316,7 +3316,7 @@
         "label": "Quantitative mass spectrometry in proteomics: critical review update from 2007 to the present",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 961,
+        "citations": 962,
         "year": 2012
       },
       {
@@ -3340,7 +3340,7 @@
         "label": "Decoding signalling networks by mass spectrometry-based proteomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 663,
+        "citations": 664,
         "year": 2010
       },
       {
@@ -3356,7 +3356,7 @@
         "label": "Protein post-translational modifications and regulation of pluripotency in human stem cells",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 505,
+        "citations": 506,
         "year": 2013
       },
       {
@@ -3372,7 +3372,7 @@
         "label": "Modification\u2010specific proteomics: Strategies for characterization of post\u2010translational modifications using enrichment techniques",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 446,
+        "citations": 447,
         "year": 2009
       },
       {
@@ -3388,7 +3388,7 @@
         "label": "The Skyline ecosystem: Informatics for quantitative mass spectrometry proteomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 878,
+        "citations": 879,
         "year": 2017
       },
       {
@@ -3464,16 +3464,16 @@
         "year": 2023
       },
       {
-        "id": "W4392505571",
-        "label": "Dissection of a CTCF topological boundary uncovers principles of enhancer-oncogene regulation",
+        "id": "W4401393004",
+        "label": "Disparate Pathways for Extrachromosomal DNA Biogenesis and Genomic DNA Repair",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 46,
+        "citations": 47,
         "year": 2024
       },
       {
-        "id": "W4401393004",
-        "label": "Disparate Pathways for Extrachromosomal DNA Biogenesis and Genomic DNA Repair",
+        "id": "W4392505571",
+        "label": "Dissection of a CTCF topological boundary uncovers principles of enhancer-oncogene regulation",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
         "citations": 46,
@@ -3508,7 +3508,7 @@
         "label": "Multidimensional proteomics for cell biology",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 473,
+        "citations": 474,
         "year": 2015
       },
       {
@@ -3532,7 +3532,7 @@
         "label": "Systems analysis of RhoGEF and RhoGAP regulatory proteins reveals spatially organized RAC1 signalling from integrin adhesions",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 282,
+        "citations": 283,
         "year": 2020
       },
       {
@@ -3564,7 +3564,7 @@
         "label": "Systems biology-based approaches toward understanding drought tolerance in food crops",
         "field": "Agricultural and Biological Sciences",
         "type": "citing",
-        "citations": 227,
+        "citations": 228,
         "year": 2012
       },
       {
@@ -3588,7 +3588,7 @@
         "label": "Proteomics and Metabolomics: Two Emerging Areas for Legume Improvement",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 192,
+        "citations": 193,
         "year": 2015
       },
       {
@@ -3636,7 +3636,7 @@
         "label": "Versatile and Dynamic Symbioses Between Insects and Burkholderia Bacteria",
         "field": "Agricultural and Biological Sciences",
         "type": "citing",
-        "citations": 117,
+        "citations": 118,
         "year": 2019
       },
       {
@@ -3660,7 +3660,7 @@
         "label": "Mass spectrometry for proteomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 1006,
+        "citations": 1007,
         "year": 2008
       },
       {
@@ -3684,7 +3684,7 @@
         "label": "Top Down proteomics: Facts and perspectives",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 634,
+        "citations": 636,
         "year": 2014
       },
       {
@@ -3692,7 +3692,7 @@
         "label": "Precision proteomics: The case for high resolution and high mass accuracy",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 514,
+        "citations": 515,
         "year": 2008
       },
       {
@@ -3732,7 +3732,7 @@
         "label": "Mass spectrometry\u2010based high\u2010throughput proteomics and its role in biomedical studies and systems biology",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 154,
+        "citations": 155,
         "year": 2022
       },
       {
@@ -3748,7 +3748,7 @@
         "label": "Determinants, maintenance, and function of organellar pH",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 141,
+        "citations": 142,
         "year": 2022
       },
       {
@@ -3764,7 +3764,7 @@
         "label": "The NLRX1-SLC39A7 complex orchestrates mitochondrial dynamics and mitophagy to rejuvenate intervertebral disc by modulating mitochondrial Zn 2+ trafficking",
         "field": "Medicine",
         "type": "citing",
-        "citations": 96,
+        "citations": 97,
         "year": 2023
       },
       {
@@ -3844,7 +3844,7 @@
         "label": "An optimized streptavidin-binding RNA aptamer for purification of ribonucleoprotein complexes identifies novel ARE-binding proteins",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 175,
+        "citations": 176,
         "year": 2013
       },
       {
@@ -3860,7 +3860,15 @@
         "label": "Multi-omics microsampling for the profiling of lifestyle-associated changes in health",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 143,
+        "citations": 144,
+        "year": 2023
+      },
+      {
+        "id": "W4361297378",
+        "label": "Urinary Biomarkers and Point-of-Care Urinalysis Devices for Early Diagnosis and Management of Disease: A Review",
+        "field": "Engineering",
+        "type": "citing",
+        "citations": 113,
         "year": 2023
       },
       {
@@ -3870,14 +3878,6 @@
         "type": "citing",
         "citations": 113,
         "year": 2020
-      },
-      {
-        "id": "W4361297378",
-        "label": "Urinary Biomarkers and Point-of-Care Urinalysis Devices for Early Diagnosis and Management of Disease: A Review",
-        "field": "Engineering",
-        "type": "citing",
-        "citations": 112,
-        "year": 2023
       },
       {
         "id": "W4405185870",
@@ -3892,7 +3892,7 @@
         "label": "Toilet-based continuous health monitoring using urine",
         "field": "Engineering",
         "type": "citing",
-        "citations": 87,
+        "citations": 88,
         "year": 2022
       },
       {
@@ -3900,7 +3900,7 @@
         "label": "Psychobiotics and the Microbiota\u2013Gut\u2013Brain Axis: Where Do We Go from Here?",
         "field": "Agricultural and Biological Sciences",
         "type": "citing",
-        "citations": 73,
+        "citations": 74,
         "year": 2024
       },
       {
@@ -3916,7 +3916,7 @@
         "label": "Artificial intelligence in COVID-19 drug repurposing",
         "field": "Pharmacology, Toxicology and Pharmaceutics",
         "type": "citing",
-        "citations": 708,
+        "citations": 709,
         "year": 2020
       },
       {
@@ -3924,7 +3924,7 @@
         "label": "ChatGPT Chemistry Assistant for Text Mining and the Prediction of MOF Synthesis",
         "field": "Materials Science",
         "type": "citing",
-        "citations": 652,
+        "citations": 657,
         "year": 2023
       },
       {
@@ -3932,7 +3932,7 @@
         "label": "Machine Learning Methods for Small Data Challenges in Molecular Science",
         "field": "Materials Science",
         "type": "citing",
-        "citations": 623,
+        "citations": 624,
         "year": 2023
       },
       {
@@ -3964,7 +3964,7 @@
         "label": "Concepts and applications of chemical fingerprint for hit and lead screening",
         "field": "Pharmacology, Toxicology and Pharmaceutics",
         "type": "citing",
-        "citations": 173,
+        "citations": 174,
         "year": 2022
       },
       {
@@ -3988,7 +3988,7 @@
         "label": "Hydrodynamic disturbance controls microbial community assembly and biogeochemical processes in coastal sediments",
         "field": "Environmental Science",
         "type": "citing",
-        "citations": 174,
+        "citations": 175,
         "year": 2021
       },
       {
@@ -4020,7 +4020,7 @@
         "label": "Horizontal gene transfer and adaptive evolution in bacteria",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 1045,
+        "citations": 1046,
         "year": 2021
       },
       {
@@ -4028,7 +4028,7 @@
         "label": "Microbial evolution and transitions along the parasite\u2013mutualist continuum",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 421,
+        "citations": 422,
         "year": 2021
       },
       {
@@ -4108,7 +4108,7 @@
         "label": "Spatiotemporal dissection of the cell cycle with single-cell proteogenomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 229,
+        "citations": 230,
         "year": 2021
       },
       {
@@ -4180,7 +4180,7 @@
         "label": "Akkermansia muciniphila: biology, microbial ecology, host interactions and therapeutic potential",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 288,
+        "citations": 290,
         "year": 2024
       },
       {
@@ -4212,7 +4212,7 @@
         "label": "Diet-driven differential response of Akkermansia muciniphila modulates pathogen susceptibility",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 88,
+        "citations": 89,
         "year": 2024
       },
       {
@@ -4228,7 +4228,7 @@
         "label": "Microbiome mismatches from microbiota transplants lead to persistent off-target metabolic and immunomodulatory effects",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 75,
+        "citations": 76,
         "year": 2025
       },
       {
@@ -4316,7 +4316,7 @@
         "label": "Biomarker discovery in mass spectrometry\u2010based urinary proteomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 153,
+        "citations": 154,
         "year": 2016
       },
       {
@@ -4324,7 +4324,7 @@
         "label": "What Can Proteomics Tell Us About Platelets?",
         "field": "Medicine",
         "type": "citing",
-        "citations": 145,
+        "citations": 144,
         "year": 2014
       },
       {
@@ -4340,7 +4340,7 @@
         "label": "MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry\u2013based proteomics",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 2691,
+        "citations": 2696,
         "year": 2017
       },
       {
@@ -4508,7 +4508,7 @@
         "label": "Screening of functional genes for hypoxia adaptation in Tibetan pigs by combined genome resequencing and transcriptome analysis",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 25,
+        "citations": 26,
         "year": 2024
       },
       {
@@ -4556,7 +4556,7 @@
         "label": "Towards Higher Sensitivity of Mass Spectrometry: A Perspective From the Mass Analyzers",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 204,
+        "citations": 205,
         "year": 2021
       },
       {
@@ -4636,7 +4636,7 @@
         "label": "Natural product-derived compounds in clinical trials and drug approvals",
         "field": "Immunology and Microbiology",
         "type": "citing",
-        "citations": 107,
+        "citations": 108,
         "year": 2026
       },
       {
@@ -4716,7 +4716,7 @@
         "label": "Marine natural products",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 607,
+        "citations": 609,
         "year": 2019
       },
       {
@@ -4740,7 +4740,7 @@
         "label": "A multiproducer microbiome generates chemical diversity in the marine sponge Mycale hentscheli",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 103,
+        "citations": 104,
         "year": 2020
       },
       {
@@ -4772,7 +4772,7 @@
         "label": "Endophytic Fungi: A Source of Potential Antifungal Compounds",
         "field": "Immunology and Microbiology",
         "type": "citing",
-        "citations": 190,
+        "citations": 191,
         "year": 2018
       },
       {
@@ -4780,7 +4780,7 @@
         "label": "Fungal\u2013fungal co-culture: a primer for generating chemical diversity",
         "field": "Immunology and Microbiology",
         "type": "citing",
-        "citations": 143,
+        "citations": 144,
         "year": 2022
       },
       {
@@ -5004,7 +5004,7 @@
         "label": "RNA sequestration in P-bodies sustains myeloid leukaemia",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 49,
+        "citations": 50,
         "year": 2024
       },
       {
@@ -5028,7 +5028,7 @@
         "label": "metaSPAdes: a new versatile metagenomic assembler",
         "field": "Biochemistry, Genetics and Molecular Biology",
         "type": "citing",
-        "citations": 5081,
+        "citations": 5083,
         "year": 2017
       },
       {
@@ -5060,7 +5060,7 @@
         "label": "Hyperactive nanobacteria with host-dependent traits pervade Omnitrophota",
         "field": "Environmental Science",
         "type": "citing",
-        "citations": 63,
+        "citations": 64,
         "year": 2023
       },
       {
@@ -5092,7 +5092,7 @@
         "label": "Interactive Peptide Spectral Annotator: A Versatile Web-based Tool for Proteomic Applications",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 178,
+        "citations": 179,
         "year": 2019
       },
       {
@@ -5164,7 +5164,7 @@
         "label": "Middle-down approach: a choice to sequence and characterize proteins/proteomes by mass spectrometry",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 106,
+        "citations": 107,
         "year": 2019
       },
       {
@@ -5300,7 +5300,7 @@
         "label": "Expanding Antarctic biogeography: microbial ecology of Antarctic island soils",
         "field": "Environmental Science",
         "type": "citing",
-        "citations": 17,
+        "citations": 18,
         "year": 2023
       },
       {
@@ -5388,7 +5388,7 @@
         "label": "Natural products in drug discovery: advances and opportunities",
         "field": "Immunology and Microbiology",
         "type": "citing",
-        "citations": 6759,
+        "citations": 6768,
         "year": 2021
       },
       {
@@ -5524,7 +5524,7 @@
         "label": "Peptide Property Prediction for Mass Spectrometry Using AI: An Introduction to State of the Art Models",
         "field": "Chemistry",
         "type": "citing",
-        "citations": 15,
+        "citations": 16,
         "year": 2025
       },
       {
@@ -5652,12 +5652,12 @@
       },
       {
         "source": "W4386607677",
-        "target": "W4407096622",
+        "target": "W4402465580",
         "strength": 0.5
       },
       {
         "source": "W4386607677",
-        "target": "W4402465580",
+        "target": "W4407096622",
         "strength": 0.5
       },
       {
@@ -5967,12 +5967,12 @@
       },
       {
         "source": "W4210458810",
-        "target": "W4392505571",
+        "target": "W4401393004",
         "strength": 0.5
       },
       {
         "source": "W4210458810",
-        "target": "W4401393004",
+        "target": "W4392505571",
         "strength": 0.5
       },
       {
@@ -6237,12 +6237,12 @@
       },
       {
         "source": "W2989537165",
-        "target": "W3114702865",
+        "target": "W4361297378",
         "strength": 0.5
       },
       {
         "source": "W2989537165",
-        "target": "W4361297378",
+        "target": "W3114702865",
         "strength": 0.5
       },
       {
