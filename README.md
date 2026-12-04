@@ -8,6 +8,7 @@ This repo uses [pixi](https://pixi.sh) to manage its Python toolchain and common
 | Task | Command | What it does |
 |------|---------|--------------|
 | Fetch impact data | `pixi run fetch-impact` | Query OpenAlex and write `data/impact-data.json` |
+| Sync citation figures | `pixi run sync-counts` | Write the current figures from `data/impact-data.json` into every page's static HTML and meta descriptions |
 | Serve locally | `pixi run serve` | Static preview at http://localhost:4173 |
 | One SVG → PNG | `pixi run svg2png <file.svg> [-d dpi]` | Convert a single SVG (args pass through) |
 | All brand SVGs → PNG | `pixi run assets-png` | Render the logos + favicon into `build/png/` |
@@ -38,7 +39,7 @@ This re-queries OpenAlex for the latest citation counts, citing institutions, ge
 
 ### Automated daily refresh
 
-A GitHub Actions workflow (`.github/workflows/refresh-impact-data.yml`) runs the data pipeline daily at ~6:07 AM UTC. If citation counts or new citing works have changed, it auto-commits the updated `data/impact-data.json`.
+A GitHub Actions workflow (`.github/workflows/refresh-impact-data.yml`) runs the data pipeline daily at ~6:07 AM UTC. If citation counts or new citing works have changed, it runs `pixi run sync-counts` and auto-commits the updated `data/impact-data.json` and pages, so the figures crawlers and link previews see match the live counters.
 
 - **Schedule:** Daily cron
 - **Manual trigger:** Go to Actions > "Refresh Impact Data" > Run workflow

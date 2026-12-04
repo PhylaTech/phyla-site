@@ -17,6 +17,7 @@ uharfbuzz = ">=0.56.1,<0.57"
 [tasks]
 # --- Impact data ---
 fetch-impact = { cmd = "python scripts/fetch_impact_data.py", description = "Fetch live citation data from OpenAlex into data/impact-data.json (~5 min)." }
+sync-counts = { cmd = "python scripts/sync_impact_counts.py", description = "Write the current citation figures from data/impact-data.json into every page's static HTML and meta descriptions." }
 
 # --- SVG -> PNG ---
 svg2png = { cmd = "python svg_to_png.py", description = "Convert one SVG to PNG; args pass through, e.g. `pixi run svg2png favicon.svg -d 512`." }
