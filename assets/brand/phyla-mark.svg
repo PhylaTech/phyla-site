@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -91 159 182" width="159" height="182" role="img" aria-label="Phyla">
+  <g transform="translate(0,0)" fill="none" stroke="#6f7d4f" stroke-linecap="round">
+    <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
+    <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
+    <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
+    <path d="M 12,-40 C 34,-40 44,55 58,55" stroke-width="1.4" opacity="0.25"/>
+    <path d="M 12,0 C 34,0 44,-55 58,-55" stroke-width="1.8" opacity="0.46"/>
+    <path d="M 12,0 C 34,0 44,-18 58,-18" stroke-width="2.2" opacity="0.66"/>
+    <path d="M 12,0 C 34,0 44,18 58,18" stroke-width="2.2" opacity="0.66"/>
+    <path d="M 12,0 C 34,0 44,55 58,55" stroke-width="1.8" opacity="0.46"/>
+    <path d="M 12,40 C 34,40 44,-55 58,-55" stroke-width="1.4" opacity="0.25"/>
+    <path d="M 12,40 C 34,40 44,-18 58,-18" stroke-width="1.8" opacity="0.44"/>
+    <path d="M 12,40 C 34,40 44,18 58,18" stroke-width="2.2" opacity="0.63"/>
+    <path d="M 12,40 C 34,40 44,55 58,55" stroke-width="2.2" opacity="0.67"/>
+    <path d="M 70,-55 C 90,-55 102,-68 118,-68" stroke-width="2.4" opacity="0.74"/>
+    <path d="M 70,-55 C 90,-55 102,-20 118,-20" stroke-width="2.2" opacity="0.64"/>
+    <path d="M 70,-55 C 90,-55 102,20 118,20" stroke-width="1.8" opacity="0.46"/>
+    <path d="M 70,-55 C 90,-55 102,68 118,68" stroke-width="1.4" opacity="0.25"/>
+    <path d="M 70,-18 C 90,-18 102,-68 118,-68" stroke-width="2.1" opacity="0.58"/>
+    <path d="M 70,-18 C 90,-18 102,-20 118,-20" stroke-width="2.5" opacity="0.79"/>
+    <path d="M 70,-18 C 90,-18 102,20 118,20" stroke-width="2.2" opacity="0.63"/>
+    <path d="M 70,-18 C 90,-18 102,68 118,68" stroke-width="1.7" opacity="0.42"/>
+    <path d="M 70,18 C 90,18 102,-68 118,-68" stroke-width="1.7" opacity="0.42"/>
+    <path d="M 70,18 C 90,18 102,-20 118,-20" stroke-width="2.2" opacity="0.63"/>
+    <path d="M 70,18 C 90,18 102,20 118,20" stroke-width="2.5" opacity="0.79"/>
+    <path d="M 70,18 C 90,18 102,68 118,68" stroke-width="2.1" opacity="0.58"/>
+    <path d="M 70,55 C 90,55 102,-68 118,-68" stroke-width="1.4" opacity="0.25"/>
+    <path d="M 70,55 C 90,55 102,-20 118,-20" stroke-width="1.8" opacity="0.46"/>
+    <path d="M 70,55 C 90,55 102,20 118,20" stroke-width="2.2" opacity="0.64"/>
+    <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
+  </g>
+  <g transform="translate(0,0)">
+    <circle cx="8" cy="-40" r="10" fill="#3e5a6c"/>
+    <circle cx="8" cy="0" r="10" fill="#3e5a6c"/>
+    <circle cx="8" cy="40" r="10" fill="#3e5a6c"/>
+    <circle cx="64" cy="-55" r="8" fill="#b5bf9a"/>
+    <circle cx="64" cy="-18" r="8" fill="#b5bf9a"/>
+    <circle cx="64" cy="18" r="8" fill="#b5bf9a"/>
+    <circle cx="64" cy="55" r="8" fill="#b5bf9a"/>
+    <circle cx="122" cy="-68" r="11" fill="#3d3129"/>
+    <circle cx="122" cy="-20" r="11" fill="#3d3129"/>
+    <circle cx="122" cy="20" r="11" fill="#3d3129"/>
+    <circle cx="122" cy="68" r="11" fill="#3d3129"/>
+  </g>
+</svg>
