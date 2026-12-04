@@ -204,7 +204,7 @@
       </div>
 
       <div class="nf-figure">
-        <svg class="nf-tree" viewBox="0 0 470 370" role="img" aria-labelledby="nf-tree-desc">
+        <svg class="nf-tree" viewBox="0 0 500 370" role="img" aria-labelledby="nf-tree-desc">
           <desc id="nf-tree-desc">A branching tree of the site's pages: Home, Services, Open source, Impact and About. The address you followed hangs off it as a dashed branch marked extinct.</desc>
           <path class="br" d="M36,190 C93,190 93,105 150,105"/>
           <path class="br" d="M36,190 C93,190 93,275 150,275"/>
@@ -368,15 +368,31 @@
     const $ = k => document.querySelector('[data-nf="' + k + '"]');
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+    // Keep the extinct branch's label inside the drawing, whatever the font.
+    const TREE_LABEL_ROOM = 500 - 322 - 10;
+    let lastShort = '';
+    function fitTreeLabel(path, short) {
+      const t = $('tree-path');
+      let s = short;
+      t.textContent = '† ' + s;
+      try {
+        while (s.length > 4 && t.getComputedTextLength() > TREE_LABEL_ROOM) {
+          s = s.replace(/…$/, '').slice(0, -1) + '…';
+          t.textContent = '† ' + s;
+        }
+      } catch (e) {}
+    }
+
     function render(rawPath) {
       let path = rawPath || '/';
       try { path = decodeURIComponent(path); } catch (e) {}
-      const short = path.length > 16 ? path.slice(0, 15) + '…' : path;
+      const short = path.length > 13 ? path.slice(0, 12) + '…' : path;
       const rels = match(path);
       const top = rels[0];
 
       $('path').textContent = path;
-      $('tree-path').textContent = '† ' + short;
+      lastShort = short;
+      fitTreeLabel(path, short);
       $('label-path').textContent = 'phylatech.com' + path;
       $('label-date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
       $('label-near').textContent = top ? top.name + ', ' + Math.round(top.score * 100) + '% identity' : 'None described';
@@ -404,6 +420,8 @@
 
     window.phyla404 = { render, match };
     render(window.PHYLA_PREVIEW_PATH || location.pathname);
+    // The brand font can arrive after first paint and run wider, so fit again once it has.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitTreeLabel('', lastShort));
   }
   </script>
 
