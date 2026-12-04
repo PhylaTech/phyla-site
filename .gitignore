@@ -10,3 +10,6 @@
 
 # generated assets
 build/
+
+# python bytecode
+__pycache__/

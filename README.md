@@ -11,6 +11,7 @@ This repo uses [pixi](https://pixi.sh) to manage its Python toolchain and common
 | Serve locally | `pixi run serve` | Static preview at http://localhost:4173 |
 | One SVG → PNG | `pixi run svg2png <file.svg> [-d dpi]` | Convert a single SVG (args pass through) |
 | All brand SVGs → PNG | `pixi run assets-png` | Render the logos + favicon into `build/png/` |
+| Brand kit | `pixi run brand-assets` | Rebuild the `/brand` page downloads (logo SVG, PNG, PDF and zip) in `assets/brand/` |
 | Clean | `pixi run clean` | Remove `build/` |
 
 ## Impact Page — Citation Data

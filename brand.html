@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand resources, Phyla Technologies</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Phyla Technologies brand guidelines: logo files in SVG, PNG and PDF, clear space and sizing, the color palette, and typography.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brand resources, Phyla Technologies">
+  <meta property="og:description" content="Logo files, color palette and typography for Phyla Technologies.">
+  <meta property="og:url" content="https://phylatech.com/brand">
+  <meta property="og:site_name" content="Phyla Technologies">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brand resources, Phyla Technologies">
+  <meta name="twitter:description" content="Logo files, color palette and typography for Phyla Technologies.">
+
+  <meta name="view-transition" content="same-origin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,85..100,100..700;1,85..100,100..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Page-specific styles. Shared design system lives in styles.css */
+
+    /* === Hero === */
+    .brand-hero { padding-block: clamp(3.25rem, 8vw, 6rem) clamp(2.5rem, 5vw, 3.5rem); }
+    .brand-hero h1 { max-width: 16ch; margin-bottom: 1.5rem; }
+    .brand-hero .lead { max-width: 52ch; margin-bottom: 2rem; }
+    .brand-hero .meta { margin-top: 0.875rem; }
+
+    /* Section nav: a plain table of contents under the hero */
+    .brand-hero nav { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.75rem;
+      list-style: none;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--ink-hairline);
+    }
+    .toc a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: color 180ms ease-out;
+    }
+    .toc a:hover { color: var(--ink); }
+
+    section[id] { scroll-margin-top: 6rem; }
+
+    /* === Logo tiles === */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.25rem, 3vw, 2rem);
+    }
+    .logo-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(1.25rem, 3vw, 2rem); }
+    .asset { display: flex; flex-direction: column; }
+    .asset-preview {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      background: var(--paper-pale);
+      border: 1px solid var(--ink-hairline);
+    }
+    .asset-preview.on-peat { background: var(--peat); border-color: var(--peat); }
+    button.asset-preview { position: relative; width: 100%; cursor: copy; transition: border-color 180ms ease-out, box-shadow 180ms ease-out; }
+    button.asset-preview:hover { border-color: var(--ink-hairline-strong); box-shadow: 0 2px 10px rgb(42 36 32 / 0.08); }
+    button.asset-preview.on-peat:hover { border-color: var(--peat); }
+    .copied {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 180ms ease-out;
+      pointer-events: none;
+    }
+    .on-peat .copied { background: var(--paper); color: var(--ink); }
+    .asset-preview.is-copied .copied { opacity: 1; }
+    .logo-hint { margin-top: 1.5rem; }
+    .asset-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-grid.three .asset-preview { aspect-ratio: 4 / 3; }
+    .logo-grid.three .asset-preview img { width: auto; max-height: 7.5rem; }
+    .asset-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-top: 1rem;
+    }
+    .asset-info p { flex-basis: 100%; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.5; }
+    .downloads { display: flex; gap: 1rem; list-style: none; }
+    .downloads a {
+      color: var(--olive);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 0.1rem;
+      transition: color 180ms ease-out;
+    }
+    .downloads a:hover { color: var(--olive-deep); }
+
+    /* === Usage === */
+    .usage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+    .clearspace {
+      background: var(--paper-pale);
+      border: 1px solid var(--ink-hairline);
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+    .clearspace svg { display: block; width: 100%; height: auto; }
+    .clearspace figcaption { margin-top: 1rem; font-size: 0.875rem; color: var(--ink-soft); }
+    .rules h3 { margin-bottom: 0.5rem; }
+    .rules h3 + p { margin-bottom: 2rem; }
+    .rules ul { margin-top: 0.75rem; list-style: none; border-top: 1px solid var(--ink-hairline); }
+    .rules li {
+      padding-block: 0.7rem;
+      border-bottom: 1px solid var(--ink-hairline);
+      font-size: 0.9375rem;
+      color: var(--ink-soft);
+    }
+    .sizes { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.5rem; margin-bottom: 2rem; font-size: 0.9375rem; }
+    .sizes dt { color: var(--ink); font-weight: 600; }
+    .sizes dd { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+    /* === Color === */
+    .palette-group + .palette-group { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+    .palette-group > h3 { margin-bottom: 0.35rem; }
+    .palette-group > p { font-size: 0.9375rem; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.25rem; }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem;
+      list-style: none;
+    }
+    .swatches li { display: flex; }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      text-align: left;
+      border: 1px solid var(--ink-hairline);
+      background: var(--paper);
+      transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+    }
+    .swatch:hover { border-color: var(--ink-hairline-strong); box-shadow: 0 2px 10px rgb(42 36 32 / 0.08); }
+    .chip { display: block; height: 5.5rem; border-bottom: 1px solid var(--ink-hairline); }
+    .swatch-data { display: grid; gap: 0.15rem; padding: 0.85rem 1rem 1rem; font-size: 0.8125rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .swatch-data .name { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+    .swatch-data .hex { color: var(--ink); font-weight: 500; }
+    .swatch-data .contrast { margin-top: 0.35rem; }
+    .copy-hint { margin-top: 1.25rem; font-size: 0.8125rem; color: var(--ink-soft); }
+
+    /* === Typography === */
+    .type-specimen {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+    .aa {
+      font-size: clamp(6rem, 16vw, 11rem);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .glyphs { margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.5; color: var(--ink-soft); word-break: break-all; }
+    .weights { list-style: none; border-top: 1px solid var(--ink-hairline); }
+    .weights li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.8rem;
+      border-bottom: 1px solid var(--ink-hairline);
+      font-size: 1.375rem;
+      color: var(--ink);
+    }
+    .weights li span:last-child { font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+    .type-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+    .scale { margin-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--ink-hairline); }
+    .scale-row {
+      display: grid;
+      grid-template-columns: minmax(9rem, 0.3fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: baseline;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--ink-hairline);
+    }
+    .scale-row .label { line-height: 1.5; }
+    .scale-row .display { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+
+    /* === Name === */
+    .name-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--ink-hairline); padding-top: clamp(2rem, 4vw, 3rem); }
+    .name-list h3 { margin-bottom: 0.35rem; }
+    .name-list p { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.6; }
+    .name-list .say { font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.6rem; }
+
+    /* === Page-specific responsive === */
+    @media (max-width: 900px) {
+      .logo-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .usage, .type-specimen { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .logo-grid, .logo-grid.three, .name-list { grid-template-columns: 1fr; }
+      .scale-row { grid-template-columns: 1fr; gap: 0.35rem; }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="wordmark" aria-label="Phyla Technologies, home">
+        <svg class="wordmark-svg" viewBox="0 0 590.41529 267.508" role="img" aria-label="Phyla Technologies">
+          <g transform="translate(20,130)" fill="none" stroke="var(--olive-light)" stroke-linecap="round">
+            <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
+            <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
+            <path d="M 12,-40 C 34,-40 44,55 58,55" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 12,0 C 34,0 44,-55 58,-55" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 12,0 C 34,0 44,-18 58,-18" stroke-width="2.2" opacity="0.66"/>
+            <path d="M 12,0 C 34,0 44,18 58,18" stroke-width="2.2" opacity="0.66"/>
+            <path d="M 12,0 C 34,0 44,55 58,55" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 12,40 C 34,40 44,-55 58,-55" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 12,40 C 34,40 44,-18 58,-18" stroke-width="1.8" opacity="0.44"/>
+            <path d="M 12,40 C 34,40 44,18 58,18" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 12,40 C 34,40 44,55 58,55" stroke-width="2.2" opacity="0.67"/>
+            <path d="M 70,-55 C 90,-55 102,-68 118,-68" stroke-width="2.4" opacity="0.74"/>
+            <path d="M 70,-55 C 90,-55 102,-20 118,-20" stroke-width="2.2" opacity="0.64"/>
+            <path d="M 70,-55 C 90,-55 102,20 118,20" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 70,-55 C 90,-55 102,68 118,68" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 70,-18 C 90,-18 102,-68 118,-68" stroke-width="2.1" opacity="0.58"/>
+            <path d="M 70,-18 C 90,-18 102,-20 118,-20" stroke-width="2.5" opacity="0.79"/>
+            <path d="M 70,-18 C 90,-18 102,20 118,20" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 70,-18 C 90,-18 102,68 118,68" stroke-width="1.7" opacity="0.42"/>
+            <path d="M 70,18 C 90,18 102,-68 118,-68" stroke-width="1.7" opacity="0.42"/>
+            <path d="M 70,18 C 90,18 102,-20 118,-20" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 70,18 C 90,18 102,20 118,20" stroke-width="2.5" opacity="0.79"/>
+            <path d="M 70,18 C 90,18 102,68 118,68" stroke-width="2.1" opacity="0.58"/>
+            <path d="M 70,55 C 90,55 102,-68 118,-68" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 70,55 C 90,55 102,-20 118,-20" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 70,55 C 90,55 102,20 118,20" stroke-width="2.2" opacity="0.64"/>
+            <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
+          </g>
+          <g transform="translate(20,130)">
+            <circle cx="8" cy="-40" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="0" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="40" r="10" fill="var(--mineral)"/>
+            <circle cx="64" cy="-55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="-18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="122" cy="-68" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="-20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="68" r="11" fill="var(--peat)"/>
+          </g>
+          <text x="180" y="138" font-size="115" font-weight="700" letter-spacing="-3" fill="var(--ink)" style="font-family:var(--f-wordmark)">phyla</text>
+          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--olive-light)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
+        </svg>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <a href="services.html">Services</a>
+        <a href="work.html">Open source</a>
+        <a href="impact.html">Impact</a>
+        <a href="about.html">About</a>
+        <a href="index.html#contact" class="cta">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="brand-hero">
+      <div class="wrap">
+        <h1 class="display">Brand resources.</h1>
+        <p class="lead body-large">Our logo, colors and type in one place. Use them when you write about Phyla Technologies, list us as a partner, or put our name on a slide.</p>
+        <a href="assets/brand/phyla-brand-kit.zip" class="btn-primary" download>Download the brand kit</a>
+        <p class="meta label">Every logo below in SVG, PNG and PDF, zipped (0.9 MB).</p>
+        <nav aria-label="On this page">
+          <ul class="toc">
+            <li><a href="#logo">Logo</a></li>
+            <li><a href="#usage">Using the logo</a></li>
+            <li><a href="#color">Color</a></li>
+            <li><a href="#type">Typography</a></li>
+            <li><a href="#name">Name</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- LOGO -->
+    <section id="logo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="headline">The logo.</h2>
+          <p class="body">The lockup pairs a phylogenetic-network mark with the <em>phyla</em> wordmark. Use the full lockup wherever it fits. Use the mark alone only where space is square or tight, and where our name already appears nearby.</p>
+        </div>
+
+        <div class="logo-grid">
+          <div class="asset">
+            <button type="button" class="asset-preview" data-copy-image="assets/brand/phyla-logo.png" aria-label="Copy the logo as a PNG image"><img src="assets/brand/phyla-logo.svg" alt="Phyla Technologies logo, full color" width="559" height="182"><span class="copied" aria-hidden="true">Copied</span></button>
+            <div class="asset-info">
+              <h3 class="title">Logo</h3>
+              <ul class="downloads" aria-label="Download the logo">
+                <li><a href="assets/brand/phyla-logo.svg" download>SVG</a></li>
+                <li><a href="assets/brand/phyla-logo.png" download>PNG</a></li>
+                <li><a href="assets/brand/phyla-logo.pdf" download>PDF</a></li>
+              </ul>
+              <p>The default. For white and light backgrounds.</p>
+            </div>
+          </div>
+          <div class="asset">
+            <button type="button" class="asset-preview on-peat" data-copy-image="assets/brand/phyla-logo-reversed.png" aria-label="Copy the reversed logo as a PNG image"><img src="assets/brand/phyla-logo-reversed.svg" alt="Phyla Technologies logo, reversed for dark backgrounds" width="559" height="182"><span class="copied" aria-hidden="true">Copied</span></button>
+            <div class="asset-info">
+              <h3 class="title">Logo, reversed</h3>
+              <ul class="downloads" aria-label="Download the reversed logo">
+                <li><a href="assets/brand/phyla-logo-reversed.svg" download>SVG</a></li>
+                <li><a href="assets/brand/phyla-logo-reversed.png" download>PNG</a></li>
+                <li><a href="assets/brand/phyla-logo-reversed.pdf" download>PDF</a></li>
+              </ul>
+              <p>For peat and other dark backgrounds. Transparent, so it disappears on white.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="logo-grid three">
+          <div class="asset">
+            <button type="button" class="asset-preview" data-copy-image="assets/brand/phyla-mark.png" aria-label="Copy the mark as a PNG image"><img src="assets/brand/phyla-mark.svg" alt="Phyla mark, full color" width="159" height="182"><span class="copied" aria-hidden="true">Copied</span></button>
+            <div class="asset-info">
+              <h3 class="title">Mark</h3>
+              <ul class="downloads" aria-label="Download the mark">
+                <li><a href="assets/brand/phyla-mark.svg" download>SVG</a></li>
+                <li><a href="assets/brand/phyla-mark.png" download>PNG</a></li>
+                <li><a href="assets/brand/phyla-mark.pdf" download>PDF</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="asset">
+            <button type="button" class="asset-preview on-peat" data-copy-image="assets/brand/phyla-mark-reversed.png" aria-label="Copy the reversed mark as a PNG image"><img src="assets/brand/phyla-mark-reversed.svg" alt="Phyla mark, reversed for dark backgrounds" width="159" height="182"><span class="copied" aria-hidden="true">Copied</span></button>
+            <div class="asset-info">
+              <h3 class="title">Mark, reversed</h3>
+              <ul class="downloads" aria-label="Download the reversed mark">
+                <li><a href="assets/brand/phyla-mark-reversed.svg" download>SVG</a></li>
+                <li><a href="assets/brand/phyla-mark-reversed.png" download>PNG</a></li>
+                <li><a href="assets/brand/phyla-mark-reversed.pdf" download>PDF</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="asset">
+            <button type="button" class="asset-preview" data-copy-image="assets/brand/phyla-app-icon.png" aria-label="Copy the app icon as a PNG image"><img src="assets/brand/phyla-app-icon.svg" alt="Phyla app icon: the mark on a rounded pale tile" width="100" height="100"><span class="copied" aria-hidden="true">Copied</span></button>
+            <div class="asset-info">
+              <h3 class="title">App icon</h3>
+              <ul class="downloads" aria-label="Download the app icon">
+                <li><a href="assets/brand/phyla-app-icon.svg" download>SVG</a></li>
+                <li><a href="assets/brand/phyla-app-icon.png" download>PNG</a></li>
+                <li><a href="assets/brand/phyla-app-icon.pdf" download>PDF</a></li>
+              </ul>
+              <p>Avatars, favicons and profile images.</p>
+            </div>
+          </div>
+        </div>
+        <p class="copy-hint logo-hint" id="logo-copy-status" role="status" aria-live="polite">Click a logo to copy it as a PNG, ready to paste into a slide or document.</p>
+      </div>
+    </section>
+
+    <!-- USAGE -->
+    <section id="usage">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="headline">Using the logo.</h2>
+          <p class="body">Give it room, keep it legible, and leave the artwork as it is.</p>
+        </div>
+        <div class="usage">
+          <figure class="clearspace">
+            <svg viewBox="-14 19 598.6 222" role="img" aria-labelledby="clearspace-cap">
+              <rect x="-4" y="29" width="578.6" height="202" fill="#d3dbbd" fill-opacity="0.45" stroke="#6f7d4f" stroke-dasharray="4 4"/>
+              <rect x="18" y="51" width="534.6" height="158" fill="#ffffff"/>
+              <image href="assets/brand/phyla-logo.svg" x="6" y="39" width="558.6" height="182"/>
+              <g fill="#3d3129" fill-opacity="0.35">
+                <circle cx="285.3" cy="40" r="11"/>
+                <circle cx="285.3" cy="220" r="11"/>
+                <circle cx="7" cy="130" r="11"/>
+                <circle cx="563.6" cy="130" r="11"/>
+              </g>
+            </svg>
+            <figcaption id="clearspace-cap">Clear space: on every side, keep at least the width of one dark output node (the large circles on the right of the mark) free of text and other graphics.</figcaption>
+          </figure>
+          <div class="rules">
+            <h3 class="title">Minimum size</h3>
+            <p class="body">Below these sizes the network lines blur. Switch to the mark if you need to go smaller.</p>
+            <dl class="sizes">
+              <dt>Logo</dt><dd>120 px wide on screen, 30 mm in print</dd>
+              <dt>Mark</dt><dd>24 px wide on screen, 8 mm in print</dd>
+            </dl>
+            <h3 class="title">Please don't</h3>
+            <ul>
+              <li>Recolor the logo, or use colors outside the palette below.</li>
+              <li>Stretch, rotate, skew or crop it.</li>
+              <li>Rearrange the mark and wordmark, or retype the wordmark in another font.</li>
+              <li>Add shadows, glows, outlines or gradients.</li>
+              <li>Place it on busy photos or on backgrounds with low contrast.</li>
+              <li>Use the full-color logo on dark backgrounds; use the reversed version instead.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section id="color">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="headline">Color.</h2>
+          <p class="body">The peat and lichen palette, pulled from slate, moss and peat bog. Every color has a job. Pages are mostly white, with olive as the one committed accent. Click a swatch to copy its hex value.</p>
+        </div>
+
+        <div class="palette-group">
+          <h3 class="title">Neutrals</h3>
+          <p>White pages, warm near-black text, and peat for dark grounds. The pale greens are for insets and cards.</p>
+          <ul class="swatches">
+            <li><button class="swatch" type="button" data-copy="#FFFFFF"><span class="chip" style="background:#ffffff"></span><span class="swatch-data"><span class="name">Paper</span><span class="hex">#FFFFFF</span><span>RGB 255 255 255</span><span>--paper</span><span class="contrast">Page background</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#F8F9F4"><span class="chip" style="background:#f8f9f4"></span><span class="swatch-data"><span class="name">Paper pale</span><span class="hex">#F8F9F4</span><span>RGB 248 249 244</span><span>--paper-pale</span><span class="contrast">Insets and cards</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#F1F3EB"><span class="chip" style="background:#f1f3eb"></span><span class="swatch-data"><span class="name">Paper mid</span><span class="hex">#F1F3EB</span><span>RGB 241 243 235</span><span>--paper-mid</span><span class="contrast">Insets and cards</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#2A2420"><span class="chip" style="background:#2a2420"></span><span class="swatch-data"><span class="name">Ink</span><span class="hex">#2A2420</span><span>RGB 42 36 32</span><span>--ink</span><span class="contrast">Text on white: 15.3:1, AA</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#5C544C"><span class="chip" style="background:#5c544c"></span><span class="swatch-data"><span class="name">Ink soft</span><span class="hex">#5C544C</span><span>RGB 92 84 76</span><span>--ink-soft</span><span class="contrast">Text on white: 7.4:1, AA</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#3D3129"><span class="chip" style="background:#3d3129"></span><span class="swatch-data"><span class="name">Peat</span><span class="hex">#3D3129</span><span>RGB 61 49 41</span><span>--peat</span><span class="contrast">White on peat: 12.6:1, AA</span></span></button></li>
+          </ul>
+        </div>
+
+        <div class="palette-group">
+          <h3 class="title">Olive</h3>
+          <p>The primary accent: links, buttons, calls to action and emphasis inside headlines. Olive light is for the logo only; it is too light for small text.</p>
+          <ul class="swatches">
+            <li><button class="swatch" type="button" data-copy="#5E6B43"><span class="chip" style="background:#5e6b43"></span><span class="swatch-data"><span class="name">Olive</span><span class="hex">#5E6B43</span><span>RGB 94 107 67</span><span>--olive</span><span class="contrast">Text on white: 5.7:1, AA</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#4A5535"><span class="chip" style="background:#4a5535"></span><span class="swatch-data"><span class="name">Olive deep</span><span class="hex">#4A5535</span><span>RGB 74 85 53</span><span>--olive-deep</span><span class="contrast">Text on white: 8.0:1, AA</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#6F7D4F"><span class="chip" style="background:#6f7d4f"></span><span class="swatch-data"><span class="name">Olive light</span><span class="hex">#6F7D4F</span><span>RGB 111 125 79</span><span>--olive-light</span><span class="contrast">Text on white: 4.4:1, large text only</span></span></button></li>
+          </ul>
+        </div>
+
+        <div class="palette-group">
+          <h3 class="title">Mineral blue</h3>
+          <p>The secondary accent: state, focus rings and success messages. Also the input layer of the mark.</p>
+          <ul class="swatches">
+            <li><button class="swatch" type="button" data-copy="#3E5A6C"><span class="chip" style="background:#3e5a6c"></span><span class="swatch-data"><span class="name">Mineral</span><span class="hex">#3E5A6C</span><span>RGB 62 90 108</span><span>--mineral</span><span class="contrast">Text on white: 7.3:1, AA</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#8FB0C4"><span class="chip" style="background:#8fb0c4"></span><span class="swatch-data"><span class="name">Mineral light</span><span class="hex">#8FB0C4</span><span>RGB 143 176 196</span><span>--mineral-light</span><span class="contrast">Text on peat: 5.5:1, AA</span></span></button></li>
+          </ul>
+        </div>
+
+        <div class="palette-group">
+          <h3 class="title">Lichen</h3>
+          <p>Soft greens for the hidden layer of the mark and for data fills. Too light for text on white; fine for text on peat.</p>
+          <ul class="swatches">
+            <li><button class="swatch" type="button" data-copy="#9AA679"><span class="chip" style="background:#9aa679"></span><span class="swatch-data"><span class="name">Lichen</span><span class="hex">#9AA679</span><span>RGB 154 166 121</span><span>--lichen</span><span class="contrast">Text on peat: 4.9:1, AA</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#B5BF9A"><span class="chip" style="background:#b5bf9a"></span><span class="swatch-data"><span class="name">Lichen light</span><span class="hex">#B5BF9A</span><span>RGB 181 191 154</span><span>--lichen-light</span><span class="contrast">Text on peat: 6.5:1, AA</span></span></button></li>
+            <li><button class="swatch" type="button" data-copy="#D3DBBD"><span class="chip" style="background:#d3dbbd"></span><span class="swatch-data"><span class="name">Lichen soft</span><span class="hex">#D3DBBD</span><span>RGB 211 219 189</span><span>--lichen-soft</span><span class="contrast">Text on peat: 8.8:1, AA</span></span></button></li>
+          </ul>
+        </div>
+        <p class="copy-hint" id="copy-status" role="status" aria-live="polite">Contrast ratios follow WCAG 2.2. AA needs 4.5:1 for body text and 3:1 for large text.</p>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section id="type">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="headline">Typography.</h2>
+          <p class="body">One family carries everything: IBM Plex Sans, for headlines, body, labels and numbers alike. Hierarchy comes from weight and size, not from a second typeface. It is free and open source under the SIL Open Font License.</p>
+        </div>
+        <div class="type-specimen">
+          <div>
+            <p class="aa" aria-hidden="true">Aa</p>
+            <p class="glyphs" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; ( ) . , : ; ? !</p>
+          </div>
+          <div>
+            <ul class="weights">
+              <li style="font-weight: 400;"><span>Regular</span><span>400, body</span></li>
+              <li style="font-weight: 500;"><span>Medium</span><span>500, labels</span></li>
+              <li style="font-weight: 600;"><span>SemiBold</span><span>600, headlines</span></li>
+              <li style="font-weight: 700;"><span>Bold</span><span>700, display and wordmark</span></li>
+            </ul>
+            <div class="type-links">
+              <a href="https://fonts.google.com/specimen/IBM+Plex+Sans" class="link-arrow" target="_blank" rel="noopener noreferrer"><span>Get it on Google Fonts</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="https://github.com/IBM/plex" class="link-arrow" target="_blank" rel="noopener noreferrer"><span>IBM Plex on GitHub</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="scale">
+          <div class="scale-row"><span class="label">Display<br>Bold 700, tight tracking</span><p class="display">MLOps for <em>Biotech</em></p></div>
+          <div class="scale-row"><span class="label">Headline<br>SemiBold 600</span><p class="headline">The whole stack, from data to production.</p></div>
+          <div class="scale-row"><span class="label">Title<br>SemiBold 600, 17 px</span><p class="title">Reproducible training pipelines</p></div>
+          <div class="scale-row"><span class="label">Body<br>Regular 400, 17 px, 65ch max</span><p class="body">Custom models, trained, evaluated and deployed on infrastructure you can actually operate. Keep lines under 75 characters, and set Latin binomials such as <span class="latin">Cinchona officinalis</span> in italic.</p></div>
+          <div class="scale-row"><span class="label">Label<br>Medium 500, 13 px</span><p class="label">Citation data updated 4 December 2026</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAME -->
+    <section id="name">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="headline">Our name.</h2>
+          <p class="body">Write our name as text, not as the logo, when it appears in a sentence.</p>
+        </div>
+        <div class="name-list">
+          <div>
+            <h3 class="label">Full name</h3>
+            <p class="say">Phyla Technologies</p>
+            <p>Use it the first time we are mentioned, and in partner lists and credits.</p>
+          </div>
+          <div>
+            <h3 class="label">Short name</h3>
+            <p class="say">Phyla Tech</p>
+            <p>Fine after the first mention, written as two words. The lowercase <em>phyla</em> belongs to the logo only.</p>
+          </div>
+          <div>
+            <h3 class="label">Tagline</h3>
+            <p class="say">MLOps for Biotech</p>
+            <p>Pairs with the full name in titles and introductions, as in <em>Phyla Technologies, MLOps for Biotech</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing" id="closing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="headline">Need something else?</h2>
+          <p class="body">A different format, a co-branded lockup, or a sanity check before something goes to print. Ask and we'll help.</p>
+        </div>
+        <a href="index.html#contact" class="link-arrow">
+          <span>Get in touch</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-etymology">
+        <em>Phyla</em>, plural of <em>phylum</em>. Kingdom, phylum, class, order, family, genus, species: the Linnaean ladder for naming the living world. Every model we ship is, underneath, a way of sorting it.
+      </div>
+      <div class="footer-meta">&copy; 2026 Phyla Technologies</div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/company/phylatech" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/orgs/phylatech" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="brand.html" aria-current="page">Brand</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP (vendored locally, no CDN dependency) drives the shared header shrink -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="header-scroll.js"></script>
+  <script>
+    // Click a swatch to copy its hex value, or a logo tile to copy its PNG.
+    // Each section's status line announces the result.
+    (function () {
+      var colorStatus = document.getElementById('copy-status');
+      var logoStatus = document.getElementById('logo-copy-status');
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var value = btn.dataset.copy;
+          navigator.clipboard.writeText(value).then(
+            function () { colorStatus.textContent = 'Copied ' + value + ' to the clipboard.'; },
+            function () { colorStatus.textContent = 'Could not copy. The value is ' + value + '.'; }
+          );
+        });
+      });
+
+      document.querySelectorAll('[data-copy-image]').forEach(function (btn) {
+        var timer;
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('aria-label').replace(/^Copy | as a PNG image$/g, '');
+          // The ClipboardItem must be built synchronously inside the click (Safari),
+          // so it gets the fetch promise rather than an awaited blob.
+          var png = fetch(btn.dataset.copyImage).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.blob();
+          });
+          var copy = window.ClipboardItem && navigator.clipboard.write
+            ? navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+            : Promise.reject(new Error('unsupported'));
+          copy.then(
+            function () {
+              logoStatus.textContent = 'Copied ' + name + ' to the clipboard as a PNG.';
+              btn.classList.add('is-copied');
+              clearTimeout(timer);
+              timer = setTimeout(function () { btn.classList.remove('is-copied'); }, 1600);
+            },
+            function () { logoStatus.textContent = 'This browser could not copy the image. Use the PNG download link instead.'; }
+          );
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

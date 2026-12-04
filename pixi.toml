@@ -11,6 +11,8 @@ platforms = ["osx-arm64", "linux-64"]
 python = ">=3.12"
 cairosvg = ">=2.7"
 pillow = ">=10"
+fonttools = ">=4.69.1,<5"
+uharfbuzz = ">=0.56.1,<0.57"
 
 [tasks]
 # --- Impact data ---
@@ -19,6 +21,9 @@ fetch-impact = { cmd = "python scripts/fetch_impact_data.py", description = "Fet
 # --- SVG -> PNG ---
 svg2png = { cmd = "python svg_to_png.py", description = "Convert one SVG to PNG; args pass through, e.g. `pixi run svg2png favicon.svg -d 512`." }
 assets-png = { cmd = "python svg_to_png.py favicon.svg -o build/png/favicon.png -d 512 && python svg_to_png.py phyla_technologies_logo.svg -o build/png/phyla_technologies_logo.png -d 300 && python svg_to_png.py phyla_technologies_logo_dark.svg -o build/png/phyla_technologies_logo_dark.png -d 300 && python svg_to_png.py phyla_technologies_graphic.svg -o build/png/phyla_technologies_graphic.png -d 600 && python svg_to_png.py phyla_linkedin_cover.svg -o build/png/phyla_linkedin_cover.png -d 96", description = "Render every brand SVG to PNG under build/png/." }
+
+# --- Brand kit ---
+brand-assets = { cmd = "python scripts/build_brand_assets.py", description = "Rebuild the downloadable logo files (SVG, PNG, PDF, zip) in assets/brand/ for the /brand page." }
 
 # --- Local preview ---
 serve = { cmd = "python -m http.server 4173", description = "Serve the static site locally at http://localhost:4173." }
