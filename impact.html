@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Impact &amp; Influence, Phyla Technologies</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Where the Phyla Tech team's published research travels: live citation data from OpenAlex, cited across 76 countries and 23 disciplines.">
+  <meta name="description" content="Where the Phyla Tech team's published research travels: live citation data from OpenAlex, cited across 79 countries and 25 disciplines.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Impact & Influence, Phyla Technologies">
-  <meta property="og:description" content="Live citation data from OpenAlex: cited across 76 countries and 23 disciplines.">
+  <meta property="og:description" content="Live citation data from OpenAlex: cited across 79 countries and 25 disciplines.">
   <meta property="og:url" content="https://phylatech.com/impact.html">
   <meta property="og:site_name" content="Phyla Technologies">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Impact & Influence, Phyla Technologies">
-  <meta name="twitter:description" content="Live citation data from OpenAlex: cited across 76 countries and 23 disciplines.">
+  <meta name="twitter:description" content="Live citation data from OpenAlex: cited across 79 countries and 25 disciplines.">
 
   <meta name="view-transition" content="same-origin">
 
@@ -301,19 +301,19 @@
 
         <dl class="metrics">
           <div class="metric">
-            <dd class="value" data-impact="total_citations">2,460</dd>
+            <dd class="value" data-impact="total_citations">6,187</dd>
             <dt class="label">Citations</dt>
           </div>
           <div class="metric">
-            <dd class="value" data-impact="countries_reached">76</dd>
+            <dd class="value" data-impact="countries_reached">79</dd>
             <dt class="label">Countries</dt>
           </div>
           <div class="metric">
-            <dd class="value" data-impact="citing_institutions">3,428</dd>
+            <dd class="value" data-impact="citing_institutions">4,491</dd>
             <dt class="label">Institutions</dt>
           </div>
           <div class="metric">
-            <dd class="value" data-impact="disciplines_impacted">23</dd>
+            <dd class="value" data-impact="disciplines_impacted">25</dd>
             <dt class="label">Disciplines</dt>
           </div>
         </dl>
@@ -328,7 +328,8 @@
           <p class="body">When a method holds up, other groups reach for it, wherever they are. Every thread on this map leads back to Madison, Wisconsin, where most of ours started.</p>
         </div>
         <figure class="viz-figure map-figure" id="mapViz">
-          <div class="viz-tooltip" id="mapTooltip"></div>
+          <figcaption class="sr-only" id="mapCaption">World map of the institutions that cite the Phyla Tech team's published research, with a line tracing each one back to Madison, Wisconsin.</figcaption>
+          <div class="viz-tooltip" id="mapTooltip" aria-hidden="true"></div>
         </figure>
       </div>
     </section>
@@ -347,7 +348,8 @@
         </div>
         <p class="viz-hint">Drag any node to pull it loose, or re-arrange the whole graph.</p>
         <figure class="viz-figure network-figure" id="networkViz">
-          <div class="viz-tooltip" id="netTooltip"></div>
+          <figcaption class="sr-only" id="networkCaption">Citation network: each Phyla Tech publication sits at the center of a cluster of the works that cite it, colored by research field.</figcaption>
+          <div class="viz-tooltip" id="netTooltip" aria-hidden="true"></div>
         </figure>
         <div class="legend" id="networkLegend"></div>
       </div>
@@ -360,7 +362,7 @@
           <h2 class="headline">in new fields it will stick,</h2>
           <p class="body">The same methods that resolve a microbial genome turn up in chemistry, medicine, and computer science. That range is the difference between a specialist and a team you can hand an unfamiliar problem.</p>
         </div>
-        <div class="disc-chart" id="discChart"></div>
+        <div class="disc-chart" id="discChart" role="group" aria-label="Citing works by research field"></div>
       </div>
     </section>
 
@@ -460,6 +462,41 @@
           'Citation data updated ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.';
       }
 
+      // ── Text alternatives for the map and network ────
+      // Screen readers get the gist of each figure, written from the same data.
+      (function describeFigures() {
+        const n = (v) => Number(v || 0).toLocaleString();
+        // Field names and titles contain commas and "and", so list them with semicolons.
+        const list = (items) => items.length < 2 ? items.join('')
+          : items.slice(0, -1).join('; ') + '; and ' + items[items.length - 1];
+
+        const countries = (DATA.geographic || []).slice().sort((a, b) => b.citations - a.citations);
+        const top = countries.slice(0, 5).map(c => `${c.country} (${n(c.citations)} citations)`);
+        const mapCap = document.getElementById('mapCaption');
+        if (mapCap && countries.length) {
+          mapCap.textContent =
+            `World map of the institutions that cite the Phyla Tech team's published research, ` +
+            `with a line tracing each one back to Madison, Wisconsin. ` +
+            `${n(summary.citing_institutions)} institutions in ${n(summary.countries_reached)} countries have cited the work. ` +
+            `The most citations come from ${list(top)}.`;
+        }
+
+        const nodes = networkData.nodes || [];
+        const core = nodes.filter(d => d.type === 'core').sort((a, b) => b.citations - a.citations);
+        const citing = nodes.filter(d => d.type !== 'core');
+        const fieldCounts = {};
+        citing.forEach(d => { if (d.field) fieldCounts[d.field] = (fieldCounts[d.field] || 0) + 1; });
+        const topFields = Object.entries(fieldCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f]) => f);
+        const topPubs = core.slice(0, 3).map(d => `${(d.label || '').replace(/<[^>]+>/g, '')} (${n(d.citations)} citations)`);
+        const netCap = document.getElementById('networkCaption');
+        if (netCap && core.length) {
+          netCap.textContent =
+            `Citation network of ${n(core.length)} Phyla Tech publications and ${n(citing.length)} of the works that cite them, ` +
+            `colored by research field. Most of the citing works shown are in ${list(topFields)}. ` +
+            `The most-cited publications are ${list(topPubs)}.`;
+        }
+      })();
+
       // ── Citation network ─────────────────────────────
       (function buildNetwork() {
         const container = document.getElementById('networkViz');
@@ -468,6 +505,7 @@
         const width = 900, height = 700;
 
         const svg = d3.select('#networkViz').append('svg')
+          .attr('role', 'img').attr('aria-labelledby', 'networkCaption')
           .attr('viewBox', `0 0 ${width} ${height}`)
           .attr('preserveAspectRatio', 'xMidYMid meet');
         const g = svg.append('g');
@@ -623,6 +661,7 @@
         if (width < 100) { width = 1120; height = 480; }
 
         const svg = d3.select('#mapViz').append('svg')
+          .attr('role', 'img').attr('aria-labelledby', 'mapCaption')
           .attr('viewBox', `0 0 ${width} ${height}`)
           .attr('preserveAspectRatio', 'xMidYMid meet');
 

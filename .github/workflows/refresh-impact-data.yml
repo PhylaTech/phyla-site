@@ -24,16 +24,19 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
 
+      - name: Write the new figures into the pages
+        run: pixi run sync-counts
+
       - name: Check for changes
         id: diff
         run: |
-          git diff --quiet data/impact-data.json && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
+          git diff --quiet -- data/impact-data.json '*.html' && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push updated data
         if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/impact-data.json
+          git add -- data/impact-data.json '*.html'
           git commit -m "chore: refresh impact data from OpenAlex [automated]"
           git push

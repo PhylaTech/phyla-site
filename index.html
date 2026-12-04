@@ -624,7 +624,7 @@
             </div>
             <div class="hero-meta-item">
               <dt class="label">Cited</dt>
-              <dd class="value">In <em>76 countries</em>, 23 disciplines</dd>
+              <dd class="value">In <em><span data-impact="countries_reached">79</span> countries</em>, <span data-impact="disciplines_impacted">25</span> disciplines</dd>
             </div>
             <div class="hero-meta-item">
               <dt class="label">Roots</dt>
@@ -811,15 +811,15 @@
           </p>
           <dl class="impact-numbers">
             <div class="impact-number">
-              <dd class="value" data-impact="citations">2,460</dd>
+              <dd class="value" data-impact="total_citations">6,187</dd>
               <dt class="label">Citations</dt>
             </div>
             <div class="impact-number">
-              <dd class="value" data-impact="countries">76</dd>
+              <dd class="value" data-impact="countries_reached">79</dd>
               <dt class="label">Countries</dt>
             </div>
             <div class="impact-number">
-              <dd class="value" data-impact="disciplines">23</dd>
+              <dd class="value" data-impact="disciplines_impacted">25</dd>
               <dt class="label">Disciplines</dt>
             </div>
           </dl>
@@ -997,13 +997,8 @@
       try {
         const resp = await fetch('data/impact-data.json', { cache: 'no-store' });
         const s = (await resp.json()).summary || {};
-        const map = {
-          citations: s.total_citations,
-          countries: s.countries_reached,
-          disciplines: s.disciplines_impacted,
-        };
-        document.querySelectorAll('.impact-numbers .value[data-impact]').forEach(el => {
-          const v = map[el.dataset.impact];
+        document.querySelectorAll('[data-impact]').forEach(el => {
+          const v = s[el.dataset.impact];
           if (v != null) el.textContent = v.toLocaleString();
         });
       } catch (e) { /* static fallbacks remain */ }
