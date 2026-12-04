@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,85..100,100..700;1,85..100,100..700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -31,19 +31,6 @@
     /* === Hero === */
     .about-hero {
       padding-block: clamp(3.25rem, 8vw, 6rem) clamp(2.5rem, 5vw, 3.5rem);
-    }
-    .about-hero .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.625rem;
-      margin-bottom: 1.5rem;
-    }
-    .about-hero .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 28px;
-      height: 1px;
-      background: var(--tannin);
     }
     .about-hero h1 { max-width: 17ch; margin-bottom: 1.5rem; }
     .about-hero .lead { max-width: 48ch; }
@@ -57,7 +44,7 @@
     }
     .name-prose p { margin-bottom: 1rem; }
     .name-prose p:last-child { margin-bottom: 0; }
-    .name-prose em { font-style: italic; color: var(--tannin); font-variation-settings: "wdth" 95, "wght" 500; }
+    .name-prose em { font-style: italic; color: var(--olive); font-variation-settings: "wdth" 95, "wght" 500; }
 
     .rank-ladder {
       border-top: 1px solid var(--ink-hairline);
@@ -80,20 +67,18 @@
     }
     .rank-ladder .rank .rank-num {
       font-size: 0.6875rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       color: var(--ink-soft);
       opacity: 0.7;
     }
     .rank-ladder .rank.is-phylum {
-      color: var(--tannin);
+      color: var(--olive);
     }
     .rank-ladder .rank.is-phylum .rank-name {
       font-style: italic;
       font-variation-settings: "wdth" 95, "wght" 600;
       font-size: 1.25rem;
     }
-    .rank-ladder .rank.is-phylum .rank-num { color: var(--tannin); opacity: 0.85; }
+    .rank-ladder .rank.is-phylum .rank-num { color: var(--olive); opacity: 0.85; }
 
     /* === Lineage === */
     .lineage-prose { max-width: var(--measure); }
@@ -106,37 +91,45 @@
        (Maister, "Managing the Professional Service Firm": internal hierarchy stays
        internal.) Every card is identical in weight and size. */
     .people {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(2.25rem, 4vw, 3.25rem) clamp(1.75rem, 3vw, 2.5rem);
+      --people-gap: clamp(1.75rem, 3vw, 2.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-evenly;
+      gap: clamp(2.25rem, 4vw, 3.25rem) var(--people-gap);
       border-top: 1px solid var(--ink-hairline);
       padding-top: clamp(2.5rem, 5vw, 3.5rem);
     }
-    @media (max-width: 760px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 460px) { .people { grid-template-columns: 1fr; } .person-figure { max-width: 148px; } }
+    .people .person { flex: 0 1 calc((100% - 2 * var(--people-gap)) / 3); }
+    @media (max-width: 760px) { .people .person { flex-basis: calc((100% - var(--people-gap)) / 2); } }
+    @media (max-width: 460px) { .people .person { flex-basis: 100%; } .person-figure { max-width: 148px; } }
     .person { display: flex; flex-direction: column; }
-    /* Arched specimen-plate mount: domed top, parchment matte, hairline frame */
+    /* Circular specimen-plate mount: pale paper matte, hairline frame */
     .person-figure {
-      background: var(--parchment-pale);
+      background: var(--paper-pale);
       border: 1px solid var(--ink-hairline-strong);
-      border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
+      border-radius: 50%;
       padding: 6px;
       width: 100%;
       max-width: 168px;
-      margin-bottom: 1.1rem;
+      margin: 0 auto 1.1rem;
     }
     .person-figure img {
       width: 100%;
       height: auto;
       display: block;
       filter: grayscale(0.18) sepia(0.12) contrast(0.96);
-      border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px;
+      border-radius: 50%;
+    }
+    .person-figure svg.diatom-avatar {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     /* Initials plate, until a portrait arrives. Same footprint as a photo. */
     .person-figure.is-placeholder {
       display: grid;
       place-items: center;
-      aspect-ratio: 1 / 1.12;
+      aspect-ratio: 1 / 1;
     }
     .person-mono {
       font-variation-settings: "wdth" 95, "wght" 600;
@@ -166,15 +159,13 @@
       padding: 0;
     }
     .person-socials a {
-      font-size: 0.8125rem;
-      font-variation-settings: "wdth" 100, "wght" 600;
-      color: var(--tannin);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink-hairline-strong);
-      padding-bottom: 1px;
-      transition: border-color 180ms ease-out, color 180ms ease-out;
+      display: inline-flex;
+      align-items: center;
+      color: var(--olive);
+      transition: color 180ms ease-out;
     }
-    .person-socials a:hover { color: var(--tannin-deep); border-color: var(--tannin); }
+    .person-socials a:hover { color: var(--olive-deep); }
+    .person-socials svg { width: 18px; height: 18px; fill: currentColor; }
     /* Fill-in placeholder text, easy to spot and replace */
     .person-body .tbd { font-style: italic; color: var(--ink-soft); opacity: 0.72; }
 
@@ -194,7 +185,7 @@
     <div class="wrap header-inner">
       <a href="index.html" class="wordmark" aria-label="Phyla Technologies, home">
         <svg class="wordmark-svg" viewBox="0 0 590.41529 267.508" role="img" aria-label="Phyla Technologies">
-          <g transform="translate(20,130)" fill="none" stroke="var(--ink-soft)" stroke-linecap="round">
+          <g transform="translate(20,130)" fill="none" stroke="var(--olive-light)" stroke-linecap="round">
             <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
             <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
             <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
@@ -225,20 +216,20 @@
             <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
           </g>
           <g transform="translate(20,130)">
-            <circle cx="8" cy="-40" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="0" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="40" r="10" fill="var(--tannin)"/>
-            <circle cx="64" cy="-55" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="-18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="55" r="8" fill="var(--moss)"/>
-            <circle cx="122" cy="-68" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="-20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="68" r="11" fill="var(--tannin-deep)"/>
+            <circle cx="8" cy="-40" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="0" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="40" r="10" fill="var(--mineral)"/>
+            <circle cx="64" cy="-55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="-18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="122" cy="-68" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="-20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="68" r="11" fill="var(--peat)"/>
           </g>
           <text x="180" y="138" font-size="115" font-weight="700" letter-spacing="-3" fill="var(--ink)" style="font-family:var(--f-wordmark)">phyla</text>
-          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--ink-soft)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
+          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--olive-light)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
         </svg>
       </a>
       <nav class="primary" aria-label="Primary">
@@ -256,7 +247,6 @@
     <!-- HERO -->
     <section class="about-hero">
       <div class="wrap">
-        <span class="eyebrow label">About</span>
         <h1 class="display">We named it for the way we think.</h1>
         <p class="lead body-large">Phyla Tech is a founder-led team that builds and operates machine learning infrastructure for biotech. Our roots are in natural-products science, and the way we work still shows it.</p>
       </div>
@@ -266,7 +256,6 @@
     <section id="name">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">&sect; 01 &nbsp; The name</span>
           <h2 class="headline">Phyla, plural of phylum.</h2>
         </div>
         <div class="name-grid">
@@ -291,13 +280,12 @@
     <section id="lineage">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">&sect; 02 &nbsp; The lineage</span>
           <h2 class="headline" style="max-width: none;">Scientists who learned to ship.</h2>
         </div>
         <div class="lineage-prose body">
           <p>Between us we came up through computational drug discovery, metagenomics, multi-omics, and the software engineering that holds those together. We spent years building the pipelines, models, and tools that research actually runs on, then watched too much of that work stall because the infrastructure around it was an afterthought.</p>
-          <p>Phyla Tech exists to be that infrastructure, done properly. We take the parts of a biotech's data and ML stack that need to be reproducible, observable, and fast, and we build and operate them like the production systems they are. The science is the point; the engineering is how it survives contact with reality.</p>
-          <p>We work as one team, end to end. The people who scope an engagement are the people who build it. There are no layered handoffs and no junior delivery, and there is no version of us that hands you a slide deck instead of a working system.</p>
+          <p>Phyla Tech exists to be that infrastructure, done properly. We take the parts of a biotech's data and ML stack that need to be reproducible, observable, and fast, and we build and operate them like production systems, not one-off scripts.</p>
+          <p>We work as one team, end to end. The people who scope an engagement are the same people who build it, so nothing gets lost in translation. You get a working system, not a slide deck.</p>
         </div>
       </div>
     </section>
@@ -306,7 +294,6 @@
     <section id="people">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">&sect; 03 &nbsp; The people</span>
           <h2 class="headline">The people you'll work with.</h2>
           <p class="body">Chemistry, biology, mathematics, and the engineering that connects them. These are the people you'll work with, and everyone here does the work.</p>
         </div>
@@ -323,6 +310,9 @@
             <div class="person-body">
               <h3>Ian Miller</h3>
               <p>Background in biochemistry and computational drug discovery. Builds the model training and deployment infrastructure at the spine of Phyla Tech's engagements, the systems that take a model from a notebook to something a team can rely on in production.</p>
+              <ul class="person-socials">
+                <li><a href="https://www.linkedin.com/in/ijmiller2/" target="_blank" rel="noopener noreferrer" aria-label="Ian Miller on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a></li>
+              </ul>
             </div>
           </article>
           <article class="person">
@@ -332,6 +322,9 @@
             <div class="person-body">
               <h3>Evan Rees</h3>
               <p>Background in chemistry, bioinformatics, and computational drug discovery. Owns the bio- and cheminformatics side of the work, from molecule to genome: the pipelines and analysis that turn raw scientific data into something you can build on.</p>
+              <ul class="person-socials">
+                <li><a href="https://www.linkedin.com/in/evanroyrees/" target="_blank" rel="noopener noreferrer" aria-label="Evan Rees on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a></li>
+              </ul>
             </div>
           </article>
           <article class="person">
@@ -341,6 +334,124 @@
             <div class="person-body">
               <h3>Erik Miller-Galow</h3>
               <p>Background in mathematics and software engineering. Builds the applications, dashboards, and tooling that turn scientific systems into something a team can actually use day to day.</p>
+              <ul class="person-socials">
+                <li><a href="https://www.linkedin.com/in/erikmillergalow/" target="_blank" rel="noopener noreferrer" aria-label="Erik Miller-Galow on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="person">
+            <figure class="person-figure">
+              <svg class="diatom-avatar" viewBox="0 0 240 240" role="img" aria-label="Centric diatom illustration standing in for a portrait of Craig Wenger">
+                <circle cx="120" cy="120" r="98" fill="var(--paper-mid)"/>
+                <circle cx="120" cy="120" r="98" stroke="var(--olive)" stroke-width="3.5" fill="none"/>
+                <circle cx="120" cy="120" r="84" stroke="var(--ink-hairline-strong)" stroke-width="1.4" fill="none"/>
+                <g stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round" opacity="0.45">
+                  <line x1="120.00" y1="68.00" x2="120.00" y2="38.00"/>
+                  <line x1="129.03" y1="68.79" x2="134.24" y2="39.25"/>
+                  <line x1="137.79" y1="71.14" x2="148.05" y2="42.95"/>
+                  <line x1="146.00" y1="74.97" x2="161.00" y2="48.99"/>
+                  <line x1="153.42" y1="80.17" x2="172.71" y2="57.18"/>
+                  <line x1="159.83" y1="86.58" x2="182.82" y2="67.29"/>
+                  <line x1="165.03" y1="94.00" x2="191.01" y2="79.00"/>
+                  <line x1="168.86" y1="102.21" x2="197.05" y2="91.95"/>
+                  <line x1="171.21" y1="110.97" x2="200.75" y2="105.76"/>
+                  <line x1="172.00" y1="120.00" x2="202.00" y2="120.00"/>
+                  <line x1="171.21" y1="129.03" x2="200.75" y2="134.24"/>
+                  <line x1="168.86" y1="137.79" x2="197.05" y2="148.05"/>
+                  <line x1="165.03" y1="146.00" x2="191.01" y2="161.00"/>
+                  <line x1="159.83" y1="153.42" x2="182.82" y2="172.71"/>
+                  <line x1="153.42" y1="159.83" x2="172.71" y2="182.82"/>
+                  <line x1="146.00" y1="165.03" x2="161.00" y2="191.01"/>
+                  <line x1="137.79" y1="168.86" x2="148.05" y2="197.05"/>
+                  <line x1="129.03" y1="171.21" x2="134.24" y2="200.75"/>
+                  <line x1="120.00" y1="172.00" x2="120.00" y2="202.00"/>
+                  <line x1="110.97" y1="171.21" x2="105.76" y2="200.75"/>
+                  <line x1="102.21" y1="168.86" x2="91.95" y2="197.05"/>
+                  <line x1="94.00" y1="165.03" x2="79.00" y2="191.01"/>
+                  <line x1="86.58" y1="159.83" x2="67.29" y2="182.82"/>
+                  <line x1="80.17" y1="153.42" x2="57.18" y2="172.71"/>
+                  <line x1="74.97" y1="146.00" x2="48.99" y2="161.00"/>
+                  <line x1="71.14" y1="137.79" x2="42.95" y2="148.05"/>
+                  <line x1="68.79" y1="129.03" x2="39.25" y2="134.24"/>
+                  <line x1="68.00" y1="120.00" x2="38.00" y2="120.00"/>
+                  <line x1="68.79" y1="110.97" x2="39.25" y2="105.76"/>
+                  <line x1="71.14" y1="102.21" x2="42.95" y2="91.95"/>
+                  <line x1="74.97" y1="94.00" x2="48.99" y2="79.00"/>
+                  <line x1="80.17" y1="86.58" x2="57.18" y2="67.29"/>
+                  <line x1="86.58" y1="80.17" x2="67.29" y2="57.18"/>
+                  <line x1="94.00" y1="74.97" x2="79.00" y2="48.99"/>
+                  <line x1="102.21" y1="71.14" x2="91.95" y2="42.95"/>
+                  <line x1="110.97" y1="68.79" x2="105.76" y2="39.25"/>
+                </g>
+                <g fill="var(--olive-deep)" opacity="0.75">
+                  <circle cx="127.93" cy="29.35" r="2.8"/>
+                  <circle cx="143.55" cy="32.10" r="2.8"/>
+                  <circle cx="158.46" cy="37.53" r="2.8"/>
+                  <circle cx="172.20" cy="45.46" r="2.8"/>
+                  <circle cx="184.35" cy="55.65" r="2.8"/>
+                  <circle cx="194.54" cy="67.80" r="2.8"/>
+                  <circle cx="202.47" cy="81.54" r="2.8"/>
+                  <circle cx="207.90" cy="96.45" r="2.8"/>
+                  <circle cx="210.65" cy="112.07" r="2.8"/>
+                  <circle cx="210.65" cy="127.93" r="2.8"/>
+                  <circle cx="207.90" cy="143.55" r="2.8"/>
+                  <circle cx="202.47" cy="158.46" r="2.8"/>
+                  <circle cx="194.54" cy="172.20" r="2.8"/>
+                  <circle cx="184.35" cy="184.35" r="2.8"/>
+                  <circle cx="172.20" cy="194.54" r="2.8"/>
+                  <circle cx="158.46" cy="202.47" r="2.8"/>
+                  <circle cx="143.55" cy="207.90" r="2.8"/>
+                  <circle cx="127.93" cy="210.65" r="2.8"/>
+                  <circle cx="112.07" cy="210.65" r="2.8"/>
+                  <circle cx="96.45" cy="207.90" r="2.8"/>
+                  <circle cx="81.54" cy="202.47" r="2.8"/>
+                  <circle cx="67.80" cy="194.54" r="2.8"/>
+                  <circle cx="55.65" cy="184.35" r="2.8"/>
+                  <circle cx="45.46" cy="172.20" r="2.8"/>
+                  <circle cx="37.53" cy="158.46" r="2.8"/>
+                  <circle cx="32.10" cy="143.55" r="2.8"/>
+                  <circle cx="29.35" cy="127.93" r="2.8"/>
+                  <circle cx="29.35" cy="112.07" r="2.8"/>
+                  <circle cx="32.10" cy="96.45" r="2.8"/>
+                  <circle cx="37.53" cy="81.54" r="2.8"/>
+                  <circle cx="45.46" cy="67.80" r="2.8"/>
+                  <circle cx="55.65" cy="55.65" r="2.8"/>
+                  <circle cx="67.80" cy="45.46" r="2.8"/>
+                  <circle cx="81.54" cy="37.53" r="2.8"/>
+                  <circle cx="96.45" cy="32.10" r="2.8"/>
+                  <circle cx="112.07" cy="29.35" r="2.8"/>
+                </g>
+                <circle cx="120" cy="120" r="47" fill="var(--paper-pale)"/>
+                <circle cx="120" cy="120" r="47" stroke="var(--olive)" stroke-width="2.5" fill="none"/>
+                <g>
+                  <path d="M76 101 L88 105 M164 101 L152 105" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M118 108 L122 108" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="86" y="102" width="32" height="21" rx="7" fill="var(--ink)"/>
+                  <rect x="122" y="102" width="32" height="21" rx="7" fill="var(--ink)"/>
+                  <path d="M92 107 L98 118 M100 107 L106 118" stroke="var(--paper-pale)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+                  <path d="M128 107 L134 118 M136 107 L142 118" stroke="var(--paper-pale)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+                </g>
+                <path d="M105 131 Q120 144 135 131" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </figure>
+            <div class="person-body">
+              <h3>Craig Wenger</h3>
+              <p>Background in chemistry with deep expertise in mass spectrometry and proteomics. Specializes in data acquisition, analysis, and building robust, user-friendly interfaces for complex scientific instruments.</p>
+              <ul class="person-socials">
+                <li><a href="https://www.linkedin.com/in/craigwenger/" target="_blank" rel="noopener noreferrer" aria-label="Craig Wenger on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="person">
+            <figure class="person-figure">
+              <img src="grant.jpg" alt="Portrait of Grant Gordon">
+            </figure>
+            <div class="person-body">
+              <h3>Grant Gordon</h3>
+              <p>Background in computer science with a focus on biotechnology. Builds the software behind the team's engagements, with research experience in evolutionary computation and machine learning.</p>
+              <ul class="person-socials">
+                <li><a href="https://www.linkedin.com/in/grant-m-gordon/" target="_blank" rel="noopener noreferrer" aria-label="Grant Gordon on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a></li>
+              </ul>
             </div>
           </article>
         </div>
@@ -351,7 +462,6 @@
     <section class="closing" id="closing">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">&sect; 04 &nbsp; Work with us</span>
           <h2 class="headline">Let's build something that lasts.</h2>
           <p class="body">A pipeline that needs to be reproducible. A model that needs to ship. A dataset nobody can see clearly yet. That's the work we want.</p>
         </div>

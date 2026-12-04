@@ -1,6 +1,6 @@
 /* ============================================================
    Phyla Technologies, shared design system
-   "The Naturalist's Press" — see DESIGN.md for the prose spec.
+   Peat and lichen palette, IBM Plex. See DESIGN.md for the prose spec.
    Every page links this file. Page-specific styles live inline
    in each page's <style> block; anything that must stay
    consistent across pages belongs here.
@@ -13,35 +13,43 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 input, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
 
-/* === Tokens, the Specimen Palette === */
+/* === Tokens, the peat and lichen palette ===
+   Matches the business cards and brochure (PHY-67, PHY-72). Every color is a role:
+   paper (white page, pale green-grey insets), ink (text), olive (primary accent), mineral blue (secondary
+   accent), lichen (soft greens for marks and data), peat (the dark ground). */
 :root {
-  --parchment:        oklch(95.5% 0.012 80);
-  --parchment-pale:   oklch(97.2% 0.008 80);
-  --parchment-mid:    oklch(92% 0.014 78);
-  --parchment-deep:   oklch(88% 0.018 75);
+  --paper:            #ffffff;
+  --paper-pale:       #f8f9f4;
+  --paper-mid:        #f1f3eb;
+  --paper-deep:       #d3dbbd;
 
-  --ink:              oklch(22% 0.02 70);
-  --ink-soft:         oklch(35% 0.025 70);
-  --ink-hairline:     oklch(35% 0.025 70 / 0.18);
-  --ink-hairline-strong: oklch(35% 0.025 70 / 0.32);
+  --ink:              #2a2420;
+  --ink-soft:         #5c544c;
+  --ink-hairline:     rgb(92 84 76 / 0.18);
+  --ink-hairline-strong: rgb(92 84 76 / 0.32);
 
-  --tannin:           oklch(42% 0.10 55);
-  --tannin-deep:      oklch(32% 0.09 55);
+  --peat:             #3d3129;
 
-  --moss:             oklch(50% 0.08 140);
-  --moss-deep:        oklch(38% 0.08 140);
+  --olive:            #5e6b43;
+  --olive-deep:       #4a5535;
+  --olive-light:      #6f7d4f;
 
-  --ochre:            oklch(62% 0.12 70);
+  --lichen:           #9aa679;
+  --lichen-light:     #b5bf9a;
+  --lichen-soft:      #d3dbbd;
 
-  --focus:            oklch(42% 0.10 55);
+  --mineral:          #3e5a6c;
+  --mineral-light:    #8fb0c4;
 
-  /* Type system, "Field Data": Familjen Grotesk = logo only; Schibsted Grotesk = voice
-     (headlines, body, UI); Space Mono = data (eyebrows, labels, numbers, IDs, buttons).
-     Loaded as variable fonts so the font-variation-settings "wght" throughout keeps working. */
-  --f-wordmark: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
-  --f-voice:    'Schibsted Grotesk', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
-  --f-data:     'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --sans: var(--f-voice); /* alias: existing var(--sans) usages now render in the voice face */
+  --focus:            #3e5a6c;
+
+  /* Type system: IBM Plex Sans throughout, as in the brochure: wordmark, headlines, body, labels,
+     numbers and buttons. Plex Sans loads as a variable font, so the font-variation-settings "wght"
+     throughout keeps working. --f-data is kept as a name for label/number text. */
+  --f-wordmark: 'IBM Plex Sans', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+  --f-voice:    'IBM Plex Sans', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+  --f-data:     'IBM Plex Sans', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+  --sans: var(--f-voice); /* alias: existing var(--sans) usages render in the voice face */
 
   --measure-narrow: 52ch;
   --measure: 65ch;
@@ -64,9 +72,10 @@ html {
 
 body {
   font-family: var(--sans);
-  font-feature-settings: "ss01", "ss02", "kern";
-  font-variation-settings: "wdth" 100, "wght" 400;
-  background: var(--parchment);
+  font-feature-settings: "kern";
+  /* No font-variation-settings here: an inherited "wght" would override font-weight on every
+     child (the logo wordmark rendered regular instead of bold). Set weight with font-weight. */
+  background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -75,7 +84,7 @@ body {
   overflow-x: hidden;
 }
 
-::selection { background: var(--tannin); color: var(--parchment); }
+::selection { background: var(--olive); color: var(--paper); }
 
 :focus-visible {
   outline: 2px solid var(--focus);
@@ -100,7 +109,7 @@ body {
   height: auto;
   padding: 0.6rem 1rem;
   background: var(--ink);
-  color: var(--parchment);
+  color: var(--paper);
   z-index: 100;
   border-radius: 2px;
 }
@@ -116,10 +125,10 @@ body {
   color: var(--ink);
 }
 .display em {
-  font-style: italic;
-  font-weight: 500;
-  font-variation-settings: "wght" 500;
-  color: var(--tannin);
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: "wght" 700;
+  color: var(--olive);
 }
 
 .headline {
@@ -131,10 +140,10 @@ body {
   color: var(--ink);
 }
 .headline em {
-  font-style: italic;
-  font-weight: 500;
-  font-variation-settings: "wght" 500;
-  color: var(--tannin);
+  font-style: normal;
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
+  color: var(--olive);
 }
 
 .title {
@@ -162,10 +171,9 @@ body {
 
 .label {
   font-family: var(--f-data);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variation-settings: "wght" 500;
   color: var(--ink-soft);
 }
 
@@ -198,7 +206,7 @@ header.site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--parchment);
+  background: var(--paper);
   border-bottom: 1px solid var(--ink-hairline);
 }
 .header-inner {
@@ -215,7 +223,7 @@ header.site-header {
   color: var(--ink);
   line-height: 1;
 }
-/* Inline logo lockup (mark + wordmark), so the page's Familjen renders the wordmark.
+/* Inline logo lockup (mark + wordmark), so the page's IBM Plex renders the wordmark.
    ~3x the original 40px on desktop for presence; scales down on narrow screens. */
 .wordmark-svg {
   display: block;
@@ -241,10 +249,10 @@ nav.primary a[aria-current="page"] {
   font-variation-settings: "wdth" 100, "wght" 600;
 }
 nav.primary a.cta {
-  color: var(--tannin);
+  color: var(--olive);
   font-variation-settings: "wdth" 100, "wght" 600;
 }
-nav.primary a.cta:hover { color: var(--tannin-deep); }
+nav.primary a.cta:hover { color: var(--olive-deep); }
 
 /* === Section rhythm === */
 section + section { padding-top: clamp(4.5rem, 9vw, 8rem); }
@@ -255,44 +263,44 @@ section { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
 .section-head p { margin-top: 1.25rem; max-width: var(--measure); }
 
 /* === Shared controls === */
-/* Solid tannin button (contact submit, closing CTAs) */
+/* Solid olive button (contact submit, closing CTAs) */
 .btn-primary {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--tannin);
-  color: var(--parchment-pale);
+  background: var(--olive);
+  color: var(--paper-pale);
   padding: 0.85rem 1.6rem;
   font-family: var(--f-data);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 1px solid var(--tannin);
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
+  font-size: 0.9375rem;
+  border: 1px solid var(--olive);
   border-radius: 0;
   text-decoration: none;
   transition: background 180ms ease-out, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.btn-primary:hover { background: var(--tannin-deep); border-color: var(--tannin-deep); }
+.btn-primary:hover { background: var(--olive-deep); border-color: var(--olive-deep); }
 .btn-primary:active { transform: translateY(1px); }
 .btn-primary[disabled] { opacity: 0.65; cursor: not-allowed; }
 
-/* Underlined tannin text link with a nudging arrow. Mono, per the data/label system. */
+/* Underlined olive text link with a nudging arrow. */
 .link-arrow {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 0.25rem;
-  color: var(--tannin);
+  color: var(--olive);
   text-decoration: none;
   font-family: var(--f-data);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  border-bottom: 1px solid var(--tannin);
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
+  font-size: 0.9375rem;
+  border-bottom: 1px solid var(--olive);
   transition: color 180ms ease-out, border-color 180ms ease-out, gap 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.link-arrow:hover { color: var(--tannin-deep); border-color: var(--tannin-deep); gap: 0.75rem; }
+.link-arrow:hover { color: var(--olive-deep); border-color: var(--olive-deep); gap: 0.75rem; }
 .link-arrow .arrow { display: inline-block; line-height: 1; }
 
 /* === Footer === */
@@ -312,7 +320,7 @@ footer.site-footer {
   max-width: 60ch;
   line-height: 1.6;
 }
-.footer-etymology em { color: var(--tannin); font-style: italic; font-variation-settings: "wdth" 95, "wght" 500; }
+.footer-etymology em { color: var(--olive); font-style: italic; font-variation-settings: "wdth" 95, "wght" 500; }
 .footer-meta { font-variant-numeric: tabular-nums; }
 .footer-links { display: flex; gap: 1.75rem; justify-content: flex-end; }
 .footer-links a {
