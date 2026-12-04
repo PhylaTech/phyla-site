@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,85..100,100..700;1,85..100,100..700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -31,19 +31,6 @@
     /* === Hero === */
     .work-hero {
       padding-block: clamp(3.25rem, 8vw, 6rem) clamp(2.5rem, 5vw, 3.5rem);
-    }
-    .work-hero .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.625rem;
-      margin-bottom: 1.5rem;
-    }
-    .work-hero .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 28px;
-      height: 1px;
-      background: var(--tannin);
     }
     .work-hero h1 { max-width: 15ch; margin-bottom: 1.5rem; }
     .work-hero .lead { max-width: 54ch; }
@@ -66,13 +53,13 @@
       font-variation-settings: "wdth" 100, "wght" 600;
       letter-spacing: -0.005em;
       color: var(--ink);
-      background-image: linear-gradient(var(--tannin), var(--tannin));
+      background-image: linear-gradient(var(--olive), var(--olive));
       background-size: 0% 1px;
       background-repeat: no-repeat;
       background-position: 0 100%;
       transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .oss:hover .oss-name, .oss:focus-visible .oss-name { background-size: 100% 1px; color: var(--tannin); }
+    .oss:hover .oss-name, .oss:focus-visible .oss-name { background-size: 100% 1px; color: var(--olive); }
     .oss-desc {
       display: block;
       margin-top: 0.5rem;
@@ -84,8 +71,6 @@
     .oss-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
     .oss-tags span {
       font-size: 0.6875rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       color: var(--ink-soft);
       padding: 0.25rem 0.6rem;
       border: 1px solid var(--ink-hairline-strong);
@@ -96,13 +81,13 @@
       gap: 0.5rem;
       font-size: 0.8125rem;
       font-variation-settings: "wdth" 100, "wght" 600;
-      color: var(--tannin);
+      color: var(--olive);
       white-space: nowrap;
     }
     .oss-link img, .oss-link svg { width: 18px; height: 18px; display: block; }
     .oss-link img { border-radius: 4px; }
     .oss-link svg { fill: currentColor; }
-    .oss:hover .oss-link { color: var(--tannin-deep); }
+    .oss:hover .oss-link { color: var(--olive-deep); }
     .oss-note {
       margin-top: 1.5rem;
       font-size: 0.8125rem;
@@ -123,7 +108,7 @@
     <div class="wrap header-inner">
       <a href="index.html" class="wordmark" aria-label="Phyla Technologies, home">
         <svg class="wordmark-svg" viewBox="0 0 590.41529 267.508" role="img" aria-label="Phyla Technologies">
-          <g transform="translate(20,130)" fill="none" stroke="var(--ink-soft)" stroke-linecap="round">
+          <g transform="translate(20,130)" fill="none" stroke="var(--olive-light)" stroke-linecap="round">
             <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
             <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
             <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
@@ -154,20 +139,20 @@
             <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
           </g>
           <g transform="translate(20,130)">
-            <circle cx="8" cy="-40" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="0" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="40" r="10" fill="var(--tannin)"/>
-            <circle cx="64" cy="-55" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="-18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="55" r="8" fill="var(--moss)"/>
-            <circle cx="122" cy="-68" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="-20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="68" r="11" fill="var(--tannin-deep)"/>
+            <circle cx="8" cy="-40" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="0" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="40" r="10" fill="var(--mineral)"/>
+            <circle cx="64" cy="-55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="-18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="122" cy="-68" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="-20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="68" r="11" fill="var(--peat)"/>
           </g>
           <text x="180" y="138" font-size="115" font-weight="700" letter-spacing="-3" fill="var(--ink)" style="font-family:var(--f-wordmark)">phyla</text>
-          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--ink-soft)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
+          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--olive-light)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
         </svg>
       </a>
       <nav class="primary" aria-label="Primary">
@@ -185,7 +170,6 @@
     <!-- HERO -->
     <section class="work-hero">
       <div class="wrap">
-        <span class="eyebrow label">Open source</span>
         <h1 class="display">Built in the open.</h1>
         <p class="lead body-large">We build in the open where we see an unmet need in the tools our field relies on. Phyla Tech maintains open-source software for the community we came up in and sends fixes and features upstream to the projects scientists depend on, contributing where we can add real value.</p>
       </div>
@@ -195,7 +179,6 @@
     <section id="contributions">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">&sect; &nbsp; What we maintain, and where we contribute</span>
         </div>
         <div class="oss-list">
           <a class="oss" href="https://github.com/Full-Spectrum-Analytics/nf-notion" target="_blank" rel="noopener noreferrer">
@@ -247,7 +230,7 @@
             <span class="oss-link"><img src="assets/oss-pymoo.png" alt="pymoo.org"> &rarr;</span>
           </a>
         </div>
-        <p class="oss-note">Peer-reviewed research from the team lives on the <a href="impact.html" style="color: var(--tannin); text-decoration: underline; text-decoration-color: var(--ink-hairline-strong); text-underline-offset: 3px;">impact map</a>.</p>
+        <p class="oss-note">Peer-reviewed research from the team lives on the <a href="impact.html" style="color: var(--olive); text-decoration: underline; text-decoration-color: var(--ink-hairline-strong); text-underline-offset: 3px;">impact map</a>.</p>
       </div>
     </section>
 
@@ -255,7 +238,6 @@
     <section class="closing" id="closing">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">&sect; &nbsp; Work with us</span>
           <h2 class="headline">Your project, next on the list.</h2>
           <p class="body">The same care that goes into the tools above goes into the systems we build for biotech teams. Yours could be one of them.</p>
         </div>

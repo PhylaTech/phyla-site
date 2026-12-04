@@ -6,25 +6,25 @@
   <!-- Arrive at an in-page anchor (e.g. #contact from another page) without an animated scroll,
        so a cross-page link fades straight to the target instead of landing at top and scrolling. -->
   <script>if(location.hash){var de=document.documentElement;de.style.scrollBehavior='auto';addEventListener('load',function(){requestAnimationFrame(function(){de.style.scrollBehavior='';});});}</script>
-  <title>Phyla Technologies, MLOps for Life Sciences</title>
+  <title>Phyla Technologies, MLOps for Biotech</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Phyla Technologies builds and operates machine learning infrastructure for life sciences companies, from data pipelines to production model deployment.">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Phyla Technologies, MLOps for Life Sciences">
+  <meta property="og:title" content="Phyla Technologies, MLOps for Biotech">
   <meta property="og:description" content="Phyla Technologies builds and operates machine learning infrastructure for life sciences companies, from data pipelines to production model deployment.">
   <meta property="og:url" content="https://phylatech.com">
   <meta property="og:site_name" content="Phyla Technologies">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Phyla Technologies, MLOps for Life Sciences">
+  <meta name="twitter:title" content="Phyla Technologies, MLOps for Biotech">
   <meta name="twitter:description" content="Phyla Technologies builds and operates machine learning infrastructure for life sciences companies, from data pipelines to production model deployment.">
 
   <meta name="view-transition" content="same-origin">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,85..100,100..700;1,85..100,100..700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -43,19 +43,6 @@
       align-items: center;
     }
     .hero-text { max-width: 32rem; }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.625rem;
-      margin-bottom: 1.75rem;
-    }
-    .hero-eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 28px;
-      height: 1px;
-      background: var(--tannin);
-    }
     h1.display {
       margin-bottom: 1.5rem;
     }
@@ -81,8 +68,8 @@
       font-variation-settings: "wdth" 100, "wght" 500;
     }
     .hero-meta-item .value em {
-      font-style: italic;
-      color: var(--tannin);
+      font-style: normal;
+      color: var(--olive);
     }
 
     /* === Phylogenetic tree (hero right column) === */
@@ -105,13 +92,13 @@
       fill: var(--ink);
     }
     .phylo-node.leaf {
-      fill: var(--parchment);
+      fill: var(--paper);
       stroke: var(--ink);
       stroke-width: 1.4;
     }
-    .phylo-node.leaf.is-tannin {
-      fill: var(--tannin);
-      stroke: var(--tannin);
+    .phylo-node.leaf.is-olive {
+      fill: var(--olive);
+      stroke: var(--olive);
     }
     .phylo-label {
       font-family: var(--sans);
@@ -125,18 +112,18 @@
       font-style: italic;
       font-size: 16px;
       font-variation-settings: "wdth" 95, "wght" 500;
-      fill: var(--tannin);
+      fill: var(--olive);
     }
     .phylo-leaf-link {
       cursor: pointer;
       transition: opacity 180ms ease-out;
     }
-    .phylo-leaf-link:hover .phylo-node.leaf { fill: var(--tannin); stroke: var(--tannin); }
+    .phylo-leaf-link:hover .phylo-node.leaf { fill: var(--olive); stroke: var(--olive); }
     .phylo-leaf-link:hover .phylo-label { fill: var(--ink); font-variation-settings: "wdth" 100, "wght" 600; }
     .phylo-leaf-link:focus-visible { outline: none; }
     .phylo-leaf-link:focus-visible .phylo-node.leaf {
-      fill: var(--tannin);
-      stroke: var(--tannin);
+      fill: var(--olive);
+      stroke: var(--olive);
     }
 
     /* phylo animation */
@@ -165,7 +152,7 @@
        so a single bead sweeps it regardless of the path's real length. */
     .pulse {
       fill: none;
-      stroke: var(--tannin);
+      stroke: var(--olive);
       stroke-width: 2.8;
       stroke-linecap: round;
       stroke-dasharray: 3.5 96.5;
@@ -173,27 +160,30 @@
       opacity: 0;
       filter: url(#pulseBlur);
     }
-    .phylo-animate .pulse { animation: pulse-travel 3s ease-in-out infinite; }
+    /* One 4s cycle: the first layer travels root -> hidden in the first half (~2s),
+       and the second layer leaves each hidden node only once its pulse has arrived. */
+    .phylo-animate .pulse { animation: pulse-travel 4s ease-in-out infinite; }
     @keyframes pulse-travel {
       0%   { stroke-dashoffset: 100; opacity: 0; }
-      3%   { opacity: 0.8; }
-      55%  { opacity: 0.8; }
-      75%  { stroke-dashoffset: -4; opacity: 0; }
+      4%   { opacity: 0.85; }
+      46%  { opacity: 0.85; }
+      50%  { stroke-dashoffset: -4; opacity: 0; }
       100% { stroke-dashoffset: -4; opacity: 0; }
     }
     /* Scoped under .phylo-animate so the animation shorthand doesn't reset the delays.
-       Root pulses fire first (0 - 0.3s); leaf pulses follow once they arrive (~1.2 - 1.7s). */
+       Root pulses fire at 0 - 0.2s and reach their hidden node ~2s later; each hidden
+       node's outgoing pulses start at its incoming pulse's delay + 2s. */
     .phylo-animate .pulse-r1  { animation-delay: 0s; }
-    .phylo-animate .pulse-r2  { animation-delay: 0.3s; }
-    .phylo-animate .pulse-r3  { animation-delay: 0.15s; }
-    .phylo-animate .pulse-h1a { animation-delay: 1.2s; }
-    .phylo-animate .pulse-h1b { animation-delay: 1.4s; }
-    .phylo-animate .pulse-h2a { animation-delay: 1.5s; }
-    .phylo-animate .pulse-h2b { animation-delay: 1.3s; }
-    .phylo-animate .pulse-h2c { animation-delay: 1.6s; }
-    .phylo-animate .pulse-h2d { animation-delay: 1.7s; }
-    .phylo-animate .pulse-h3a { animation-delay: 1.35s; }
-    .phylo-animate .pulse-h3b { animation-delay: 1.55s; }
+    .phylo-animate .pulse-r2  { animation-delay: 0.2s; }
+    .phylo-animate .pulse-r3  { animation-delay: 0.1s; }
+    .phylo-animate .pulse-h1a { animation-delay: 2.0s; }
+    .phylo-animate .pulse-h1b { animation-delay: 2.06s; }
+    .phylo-animate .pulse-h2a { animation-delay: 2.26s; }
+    .phylo-animate .pulse-h2b { animation-delay: 2.2s; }
+    .phylo-animate .pulse-h2c { animation-delay: 2.32s; }
+    .phylo-animate .pulse-h2d { animation-delay: 2.38s; }
+    .phylo-animate .pulse-h3a { animation-delay: 2.1s; }
+    .phylo-animate .pulse-h3b { animation-delay: 2.16s; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -296,7 +286,7 @@
     }
     .petri-caption .latin {
       font-size: 1rem;
-      color: var(--tannin);
+      color: var(--olive);
       display: block;
       font-style: italic;
       font-variation-settings: "wdth" 95, "wght" 500;
@@ -304,8 +294,6 @@
     .petri-hint {
       text-align: center;
       font-size: 0.6875rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--ink-soft);
       opacity: 0.7;
     }
@@ -317,7 +305,7 @@
 
     /* === Impact === */
     .impact {
-      background: var(--parchment-mid);
+      background: var(--paper-mid);
       border-block: 1px solid var(--ink-hairline);
     }
     .impact-content {
@@ -395,15 +383,15 @@
       align-items: baseline;
       gap: 0.6rem;
       margin-bottom: 0.9rem;
-      color: var(--moss-deep);
+      color: var(--mineral);
     }
-    .team-text .team-eyebrow .label { color: var(--moss-deep); }
+    .team-text .team-eyebrow .label { color: var(--mineral); }
     .team-text .team-eyebrow::before {
       content: "";
       display: inline-block;
       width: 18px;
       height: 1px;
-      background: var(--moss-deep);
+      background: var(--mineral);
       transform: translateY(-3px);
     }
     .team-text h3 {
@@ -452,13 +440,11 @@
     .field label {
       font-size: 0.75rem;
       font-variation-settings: "wdth" 100, "wght" 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--ink-soft);
     }
     .field input,
     .field textarea {
-      background: var(--parchment-pale);
+      background: var(--paper-pale);
       border: 1px solid var(--ink-hairline-strong);
       padding: 0.75rem 0.9rem;
       font-size: 1rem;
@@ -468,22 +454,22 @@
       border-radius: 0;
     }
     .field input::placeholder,
-    .field textarea::placeholder { color: oklch(55% 0.025 70 / 0.7); }
+    .field textarea::placeholder { color: rgb(92 84 76 / 0.7); }
     .field input:hover,
     .field textarea:hover { border-color: var(--ink-soft); }
     .field input:focus,
     .field textarea:focus {
       outline: none;
-      border-color: var(--tannin);
-      background: var(--parchment-pale);
-      box-shadow: 0 0 0 3px oklch(42% 0.10 55 / 0.15);
+      border-color: var(--olive);
+      background: var(--paper-pale);
+      box-shadow: 0 0 0 3px rgb(62 90 108 / 0.18);
     }
     .field textarea { min-height: 140px; resize: vertical; }
     .field.invalid input,
-    .field.invalid textarea { border-color: var(--tannin); }
+    .field.invalid textarea { border-color: var(--olive); }
     .field-error {
       font-size: 0.8125rem;
-      color: var(--tannin);
+      color: var(--olive);
       display: none;
     }
     .field.invalid .field-error { display: block; }
@@ -495,18 +481,18 @@
       font-size: 0.9375rem;
       line-height: 1.5;
       border: 1px solid var(--ink-hairline-strong);
-      background: var(--parchment-pale);
+      background: var(--paper-pale);
       display: none;
     }
     .form-success.is-shown,
     .form-error.is-shown { display: block; }
     .form-success {
-      border-color: var(--moss-deep);
-      color: var(--moss-deep);
+      border-color: var(--mineral);
+      color: var(--mineral);
     }
     .form-error {
-      border-color: var(--tannin);
-      color: var(--tannin);
+      border-color: var(--olive);
+      color: var(--olive);
     }
 
     /* === Page-specific responsive === */
@@ -549,7 +535,7 @@
   <!-- First-visit intro: draws the network into the logo, then fades to reveal the page.
        Once per session, skipped under reduced-motion, and self-removing via a safety timer. -->
   <style>
-    #intro { display: none; position: fixed; inset: 0; z-index: 9999; background: var(--parchment); place-items: center; }
+    #intro { display: none; position: fixed; inset: 0; z-index: 9999; background: var(--paper); place-items: center; }
     #intro.run { display: grid; }
     #intro #introLogo { width: clamp(300px, 62vw, 640px); height: auto; }
     #introLogo circle { transform-box: fill-box; transform-origin: center; }
@@ -564,7 +550,7 @@
     <div class="wrap header-inner">
       <a href="index.html" class="wordmark" aria-label="Phyla Technologies, home">
         <svg class="wordmark-svg" viewBox="0 0 590.41529 267.508" role="img" aria-label="Phyla Technologies">
-          <g transform="translate(20,130)" fill="none" stroke="var(--ink-soft)" stroke-linecap="round">
+          <g transform="translate(20,130)" fill="none" stroke="var(--olive-light)" stroke-linecap="round">
             <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
             <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
             <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
@@ -595,20 +581,20 @@
             <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
           </g>
           <g transform="translate(20,130)">
-            <circle cx="8" cy="-40" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="0" r="10" fill="var(--tannin)"/>
-            <circle cx="8" cy="40" r="10" fill="var(--tannin)"/>
-            <circle cx="64" cy="-55" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="-18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="18" r="8" fill="var(--moss)"/>
-            <circle cx="64" cy="55" r="8" fill="var(--moss)"/>
-            <circle cx="122" cy="-68" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="-20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="20" r="11" fill="var(--tannin-deep)"/>
-            <circle cx="122" cy="68" r="11" fill="var(--tannin-deep)"/>
+            <circle cx="8" cy="-40" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="0" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="40" r="10" fill="var(--mineral)"/>
+            <circle cx="64" cy="-55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="-18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="122" cy="-68" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="-20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="68" r="11" fill="var(--peat)"/>
           </g>
           <text x="180" y="138" font-size="115" font-weight="700" letter-spacing="-3" fill="var(--ink)" style="font-family:var(--f-wordmark)">phyla</text>
-          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--ink-soft)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
+          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--olive-light)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
         </svg>
       </a>
       <nav class="primary" aria-label="Primary">
@@ -627,8 +613,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <span class="hero-eyebrow label">Est. 2026</span>
-          <h1 class="display">MLOps for<br><em style="white-space: nowrap;">life sciences.</em></h1>
+          <h1 class="display">MLOps for<br><em style="white-space: nowrap;">biotech.</em></h1>
           <p class="hero-subhead">
             We build and operate the machine learning infrastructure behind life-sciences R&amp;D: data and model pipelines, training and deployment, bio- and cheminformatics, and the dashboards and tools that make the science usable, the whole stack from data to production.
           </p>
@@ -674,7 +659,7 @@
             </text>
 
             <!-- Root node -->
-            <circle class="phylo-node" cx="80" cy="210" r="4" style="--delay: 0ms;" />
+            <circle class="phylo-node" cx="80" cy="210" r="5.5" style="--delay: 0ms;" />
 
             <!-- Root → three hidden nodes -->
             <path class="phylo-branch" d="M 80 210 C 130 210, 165 96, 210 96"   pathLength="1" style="--len: 1; --delay: 160ms; opacity: 0.5;" />
@@ -682,9 +667,9 @@
             <path class="phylo-branch" d="M 80 210 C 130 210, 165 324, 210 324" pathLength="1" style="--len: 1; --delay: 160ms; opacity: 0.5;" />
 
             <!-- Hidden nodes -->
-            <circle class="phylo-node" cx="210" cy="96"  r="3.2" style="--delay: 360ms;" />
-            <circle class="phylo-node" cx="210" cy="210" r="3.2" style="--delay: 360ms;" />
-            <circle class="phylo-node" cx="210" cy="324" r="3.2" style="--delay: 360ms;" />
+            <circle class="phylo-node" cx="210" cy="96"  r="4.5" style="--delay: 360ms;" />
+            <circle class="phylo-node" cx="210" cy="210" r="4.5" style="--delay: 360ms;" />
+            <circle class="phylo-node" cx="210" cy="324" r="4.5" style="--delay: 360ms;" />
 
             <!-- Hidden → leaves: each leaf is fed by two hidden nodes (the live partial network) -->
             <path class="phylo-branch" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="1" style="--len: 1; --delay: 440ms; opacity: 0.32;" />
@@ -711,20 +696,20 @@
 
             <!-- Leaf nodes (clickable links) -->
             <a href="#capabilities" class="phylo-leaf-link" aria-label="MLOps and Pipelines">
-              <circle class="phylo-node leaf is-tannin" cx="340" cy="56" r="5" style="--delay: 1100ms;" />
-              <text class="phylo-label" x="354" y="60" text-anchor="start" style="--delay: 1100ms;">MLOps &amp; Pipelines</text>
+              <circle class="phylo-node leaf is-olive" cx="340" cy="56" r="6.5" style="--delay: 1100ms;" />
+              <text class="phylo-label" x="358" y="60" text-anchor="start" style="--delay: 1100ms;">MLOps &amp; Pipelines</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Bio and Cheminformatics">
-              <circle class="phylo-node leaf" cx="340" cy="162" r="5" style="--delay: 1180ms;" />
-              <text class="phylo-label" x="354" y="166" text-anchor="start" style="--delay: 1180ms;">Bio &amp; Cheminformatics</text>
+              <circle class="phylo-node leaf" cx="340" cy="162" r="6.5" style="--delay: 1180ms;" />
+              <text class="phylo-label" x="358" y="166" text-anchor="start" style="--delay: 1180ms;">Bio &amp; Cheminformatics</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Dashboards and Analytics">
-              <circle class="phylo-node leaf" cx="340" cy="256" r="5" style="--delay: 1260ms;" />
-              <text class="phylo-label" x="354" y="260" text-anchor="start" style="--delay: 1260ms;">Dashboards &amp; Analytics</text>
+              <circle class="phylo-node leaf" cx="340" cy="256" r="6.5" style="--delay: 1260ms;" />
+              <text class="phylo-label" x="358" y="260" text-anchor="start" style="--delay: 1260ms;">Dashboards &amp; Analytics</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Bespoke Software">
-              <circle class="phylo-node leaf" cx="340" cy="364" r="5" style="--delay: 1340ms;" />
-              <text class="phylo-label" x="354" y="368" text-anchor="start" style="--delay: 1340ms;">Bespoke Software</text>
+              <circle class="phylo-node leaf" cx="340" cy="364" r="6.5" style="--delay: 1340ms;" />
+              <text class="phylo-label" x="358" y="368" text-anchor="start" style="--delay: 1340ms;">Bespoke Software</text>
             </a>
           </svg>
         </div>
@@ -735,7 +720,6 @@
     <section class="services" id="capabilities">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">§ 01 &nbsp; Capabilities</span>
           <h2 class="headline">What we build, end to end.</h2>
           <p class="body">
             Four practices, one team. We tailor to the project, but the core of our work is the four below.
@@ -782,19 +766,19 @@
 
                 <defs>
                   <radialGradient id="agarGrad" cx="50%" cy="45%" r="60%">
-                    <stop offset="0%" stop-color="oklch(96% 0.012 80)" />
-                    <stop offset="100%" stop-color="oklch(91% 0.018 78)" />
+                    <stop offset="0%" stop-color="#f8f9f4" />
+                    <stop offset="100%" stop-color="#e6eadb" />
                   </radialGradient>
                   <clipPath id="agarClip"><circle cx="160" cy="160" r="140" /></clipPath>
                 </defs>
 
                 <!-- Dish rim and agar -->
-                <circle cx="160" cy="160" r="150" fill="var(--parchment-pale)" stroke="var(--ink)" stroke-width="1.2" />
+                <circle cx="160" cy="160" r="150" fill="var(--paper-pale)" stroke="var(--ink)" stroke-width="1.2" />
                 <circle cx="160" cy="160" r="143" fill="url(#agarGrad)" stroke="var(--ink-hairline)" stroke-width="0.5" />
                 <circle cx="160" cy="160" r="138" fill="none" stroke="var(--ink-hairline)" stroke-width="0.4" opacity="0.5" />
 
                 <!-- Plate ID -->
-                <text x="160" y="30" text-anchor="middle" font-family="var(--sans)" font-size="9" letter-spacing="0.22em" fill="var(--ink-soft)" style="text-transform: uppercase; font-variation-settings: 'wght' 600;">Phyla &middot; iii</text>
+                <text x="160" y="30" text-anchor="middle" font-family="var(--sans)" font-size="9" fill="var(--ink-soft)" style="font-variation-settings: 'wght' 600;">Phyla &middot; iii</text>
 
                 <!-- Agar texture: faint scattered dust -->
                 <g fill="var(--ink-soft)" opacity="0.16" clip-path="url(#agarClip)">
@@ -821,8 +805,7 @@
     <section class="impact" id="impact">
       <div class="wrap">
         <div class="impact-content">
-          <span class="label">§ 02 &nbsp; Impact</span>
-          <h2 class="headline" style="margin-top: 0.875rem;">The science travels.</h2>
+          <h2 class="headline">The science travels.</h2>
           <p class="body" style="margin-top: 1.25rem;">
             Work the Phyla Tech team has shipped, in academia and at biotech companies, has been read and built on around the world. Live citation counts, fetched from OpenAlex.
           </p>
@@ -852,7 +835,6 @@
     <section class="team-brief" id="team">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">§ 03 &nbsp; Team</span>
           <h2 class="headline">Scientists who ship software.</h2>
           <p class="body">The same people who scope the work do the work, so nothing gets lost in translation. Between us we cover chemistry, biology, mathematics, and the software engineering that holds them together.</p>
         </div>
@@ -868,10 +850,9 @@
       <div class="wrap">
         <div class="contact-grid">
           <div class="contact-text">
-            <span class="label">§ 04 &nbsp; Get in touch</span>
-            <h2 class="headline" style="margin-top: 0.875rem;">A pipeline that needs ML. A dataset that needs a dashboard. A model that needs to ship.</h2>
+            <h2 class="headline">A pipeline that needs ML. A dataset that needs a dashboard. A model that needs to ship.</h2>
             <p class="body">If any of those describe a project on your desk, write to us. Real engagements, scoped together, with the people who will do the work.</p>
-            <p class="body" style="margin-top: 1.5rem; font-size: 0.875rem;">Or by email: <a href="mailto:hello@phylatech.com" style="color: var(--tannin); text-decoration: underline; text-decoration-color: var(--ink-hairline-strong); text-underline-offset: 3px;">hello@phylatech.com</a></p>
+            <p class="body" style="margin-top: 1.5rem; font-size: 0.875rem;">Or by email: <a href="mailto:hello@phylatech.com" style="color: var(--olive); text-decoration: underline; text-decoration-color: var(--ink-hairline-strong); text-underline-offset: 3px;">hello@phylatech.com</a></p>
           </div>
 
           <form class="contact-form" id="contactForm" action="https://formspree.io/f/mnpqlvnw" method="POST" novalidate>
@@ -900,7 +881,7 @@
               Got it. We will write back within a couple of working days.
             </div>
             <div class="form-error" id="formError" role="alert" aria-live="assertive">
-              Something went sideways. Please email us directly at <a href="mailto:hello@phylatech.com" style="color: var(--tannin);">hello@phylatech.com</a>.
+              Something went sideways. Please email us directly at <a href="mailto:hello@phylatech.com" style="color: var(--olive);">hello@phylatech.com</a>.
             </div>
           </form>
         </div>
@@ -1037,11 +1018,11 @@
       const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const css = getComputedStyle(document.documentElement);
       const tok = (n, f) => (css.getPropertyValue(n).trim() || f);
-      const INK = tok('--ink', '#302a22');
-      const TANNIN = tok('--tannin', '#7c4e2b');
-      const MOSS = tok('--moss-deep', '#3f5a3a');
-      const OCHRE = tok('--ochre', '#b07c39');
-      const PALETTE = [INK, TANNIN, MOSS, OCHRE, TANNIN];
+      const INK = tok('--ink', '#2a2420');
+      const OLIVE = tok('--olive', '#5e6b43');
+      const MINERAL = tok('--mineral', '#3e5a6c');
+      const LICHEN = tok('--lichen', '#9aa679');
+      const PALETTE = [INK, OLIVE, MINERAL, LICHEN, OLIVE];
 
       const CENTER = 160, AGAR_R = 132;
       const rand = (a, b) => a + Math.random() * (b - a);
@@ -1063,7 +1044,7 @@
           out.push(e('line', { x1: 0, y1: 0, x2: (Math.cos(a) * len).toFixed(1), y2: (Math.sin(a) * len).toFixed(1), stroke: INK, 'stroke-width': 0.6, 'stroke-linecap': 'round', opacity: 0.5 }));
         }
         out.push(e('circle', { r: (R * 0.5).toFixed(1), fill: color, 'fill-opacity': 0.75 }));
-        out.push(e('circle', { r: (R * 0.22).toFixed(1), fill: TANNIN }));
+        out.push(e('circle', { r: (R * 0.22).toFixed(1), fill: OLIVE }));
         return out;
       }
       function concentric(R, color) {
@@ -1079,7 +1060,7 @@
           e('circle', { r: R.toFixed(1), fill: color, 'fill-opacity': 0.5 }),
           e('circle', { r: (R * 0.68).toFixed(1), fill: color, 'fill-opacity': 0.82 }),
           e('circle', { r: (R * 0.36).toFixed(1), fill: color }),
-          e('circle', { cx: (-R * 0.16).toFixed(1), cy: (-R * 0.16).toFixed(1), r: (R * 0.12).toFixed(1), fill: 'var(--parchment-mid)', 'fill-opacity': 0.45 }),
+          e('circle', { cx: (-R * 0.16).toFixed(1), cy: (-R * 0.16).toFixed(1), r: (R * 0.12).toFixed(1), fill: 'var(--paper-mid)', 'fill-opacity': 0.45 }),
         ];
       }
       function stippled(R, color) {
