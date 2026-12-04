@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found, Phyla Technologies</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="This page isn't on phylatech.com. Here are the closest pages to the address you followed.">
+  <meta name="robots" content="noindex">
+  <meta name="view-transition" content="same-origin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,85..100,100..700;1,85..100,100..700&display=swap" rel="stylesheet">
+
+  <!-- Root-absolute paths on purpose: this page is served for any missing URL, at any depth. -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    /* 404, "an undescribed branch". Page-specific styles; the shared system lives in styles.css.
+       Idea: the site as a phylogeny. The address you followed is drawn as a dashed, extinct (†) branch
+       beside the real pages, its nearest relative marked in olive, and catalogued on a herbarium label.
+       One motion moment: the extinct branch settles in and the nearest relative is ringed. */
+
+    .nf-hero {
+      padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .nf-hero h1 { max-width: 12ch; margin-bottom: 1.5rem; }
+    .nf-hero .lead { max-width: 46ch; }
+    .nf-path {
+      color: var(--ink);
+      font-weight: 600;
+      font-variation-settings: "wght" 600;
+      overflow-wrap: anywhere;
+    }
+    .nf-first { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+    .nf-first .label { width: 100%; }
+
+    /* The tree */
+    .nf-tree { width: 100%; height: auto; display: block; }
+    .nf-tree .br { fill: none; stroke: var(--olive-light); stroke-linecap: round; stroke-width: 2.2; opacity: 0.6; }
+    .nf-tree .br-x { fill: none; stroke: var(--ink-soft); stroke-width: 1.8; stroke-dasharray: 5 6; stroke-linecap: round; }
+    .nf-tree text { font-family: var(--f-wordmark); font-size: 19px; fill: var(--ink); font-weight: 500; }
+    .nf-tree .root-l { font-size: 16px; font-weight: 600; fill: var(--ink-soft); }
+    .nf-tree .x-l { fill: var(--ink-soft); font-weight: 500; }
+    .nf-tree .ring { fill: none; stroke: var(--olive); stroke-width: 1.6; opacity: 0; }
+    .nf-tree .leaf.near circle.dot { fill: var(--olive); }
+    .nf-tree .leaf.near text { fill: var(--olive-deep); font-weight: 600; }
+    .nf-tree .leaf.near .ring { opacity: 1; }
+    .nf-tree .extinct { animation: nf-settle 900ms 250ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .nf-tree .leaf.near .ring { animation: nf-ring 700ms 1000ms cubic-bezier(0.16, 1, 0.3, 1) both; transform-box: fill-box; transform-origin: center; }
+    @keyframes nf-settle { from { opacity: 0; transform: translate(-14px, -10px); } }
+    @keyframes nf-ring { from { opacity: 0; transform: scale(0.4); } }
+
+    /* Herbarium label */
+    .specimen {
+      margin-top: 1.5rem;
+      background: var(--paper-pale);
+      border: 1px solid var(--ink-hairline-strong);
+      padding: 1.1rem 1.25rem 1.2rem;
+    }
+    .specimen-title {
+      display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+      padding-bottom: 0.7rem; margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--ink-hairline);
+      font-weight: 600; font-variation-settings: "wght" 600; font-size: 0.9375rem;
+    }
+    .specimen-title span:last-child { color: var(--ink-soft); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .specimen dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45rem 1.25rem; font-size: 0.875rem; }
+    .specimen dt { color: var(--ink-soft); font-weight: 500; }
+    .specimen dd { color: var(--ink); overflow-wrap: anywhere; }
+
+    /* Nearest relatives */
+    .nf-band { border-top: 1px solid var(--ink-hairline); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .nf-split { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+    .nf-split h2 { margin-bottom: 0.9rem; }
+    .rel-list { list-style: none; border-top: 1px solid var(--ink-hairline); }
+    .rel {
+      display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; gap: 1.25rem; align-items: center;
+      padding-block: 1.1rem; border-bottom: 1px solid var(--ink-hairline);
+    }
+    .rel a.rel-name { font-size: 1.125rem; font-weight: 600; font-variation-settings: "wght" 600; color: var(--ink); text-decoration: none; }
+    .rel a.rel-name:hover { color: var(--olive); }
+    .rel a.rel-name .arrow { color: var(--olive); margin-left: 0.35rem; }
+    .rel .rel-url { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.1rem; overflow-wrap: anywhere; }
+    .rel p { font-size: 0.9375rem; color: var(--ink-soft); margin-top: 0.35rem; max-width: 60ch; }
+    .ident { font-size: 0.8125rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .ident b { color: var(--ink); font-weight: 600; }
+    .ident-bar { height: 6px; background: var(--paper-mid); margin-top: 0.4rem; }
+    .ident-bar span { display: block; height: 100%; background: var(--lichen); }
+    .rel:first-child .ident-bar span { background: var(--olive); }
+    .rel-empty { padding-block: 1.25rem; color: var(--ink-soft); border-bottom: 1px solid var(--ink-hairline); max-width: 60ch; }
+
+    /* The rest of the tree */
+    .tree-list { list-style: none; border-top: 1px solid var(--ink-hairline); }
+    .tree-list li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.25rem; padding-block: 0.85rem; border-bottom: 1px solid var(--ink-hairline); align-items: baseline; }
+    .tree-list a { color: var(--ink); font-weight: 600; font-variation-settings: "wght" 600; text-decoration: none; }
+    .tree-list a:hover { color: var(--olive); }
+    .tree-list span { color: var(--ink-soft); font-size: 0.9375rem; }
+
+    .nf-close .body { margin-bottom: 1.75rem; }
+    .nf-close .mail { margin-top: 1.25rem; font-size: 0.875rem; color: var(--ink-soft); }
+    .nf-close .mail a { color: var(--olive); text-underline-offset: 3px; text-decoration-color: var(--ink-hairline-strong); }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 860px) {
+      .nf-hero, .nf-split { grid-template-columns: minmax(0, 1fr); }
+      .nf-hero h1 { max-width: 14ch; }
+      .nf-figure { max-width: 520px; }
+    }
+    @media (max-width: 520px) {
+      .rel { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+      .tree-list li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+      .specimen dl { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+      .specimen dd { margin-bottom: 0.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nf-tree .extinct, .nf-tree .leaf.near .ring { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/index.html" class="wordmark" aria-label="Phyla Technologies, home">
+        <svg class="wordmark-svg" viewBox="0 0 590.41529 267.508" role="img" aria-label="Phyla Technologies">
+          <g transform="translate(20,130)" fill="none" stroke="var(--olive-light)" stroke-linecap="round">
+            <path d="M 12,-40 C 34,-40 44,-55 58,-55" stroke-width="2.2" opacity="0.67"/>
+            <path d="M 12,-40 C 34,-40 44,-18 58,-18" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 12,-40 C 34,-40 44,18 58,18" stroke-width="1.8" opacity="0.44"/>
+            <path d="M 12,-40 C 34,-40 44,55 58,55" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 12,0 C 34,0 44,-55 58,-55" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 12,0 C 34,0 44,-18 58,-18" stroke-width="2.2" opacity="0.66"/>
+            <path d="M 12,0 C 34,0 44,18 58,18" stroke-width="2.2" opacity="0.66"/>
+            <path d="M 12,0 C 34,0 44,55 58,55" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 12,40 C 34,40 44,-55 58,-55" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 12,40 C 34,40 44,-18 58,-18" stroke-width="1.8" opacity="0.44"/>
+            <path d="M 12,40 C 34,40 44,18 58,18" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 12,40 C 34,40 44,55 58,55" stroke-width="2.2" opacity="0.67"/>
+            <path d="M 70,-55 C 90,-55 102,-68 118,-68" stroke-width="2.4" opacity="0.74"/>
+            <path d="M 70,-55 C 90,-55 102,-20 118,-20" stroke-width="2.2" opacity="0.64"/>
+            <path d="M 70,-55 C 90,-55 102,20 118,20" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 70,-55 C 90,-55 102,68 118,68" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 70,-18 C 90,-18 102,-68 118,-68" stroke-width="2.1" opacity="0.58"/>
+            <path d="M 70,-18 C 90,-18 102,-20 118,-20" stroke-width="2.5" opacity="0.79"/>
+            <path d="M 70,-18 C 90,-18 102,20 118,20" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 70,-18 C 90,-18 102,68 118,68" stroke-width="1.7" opacity="0.42"/>
+            <path d="M 70,18 C 90,18 102,-68 118,-68" stroke-width="1.7" opacity="0.42"/>
+            <path d="M 70,18 C 90,18 102,-20 118,-20" stroke-width="2.2" opacity="0.63"/>
+            <path d="M 70,18 C 90,18 102,20 118,20" stroke-width="2.5" opacity="0.79"/>
+            <path d="M 70,18 C 90,18 102,68 118,68" stroke-width="2.1" opacity="0.58"/>
+            <path d="M 70,55 C 90,55 102,-68 118,-68" stroke-width="1.4" opacity="0.25"/>
+            <path d="M 70,55 C 90,55 102,-20 118,-20" stroke-width="1.8" opacity="0.46"/>
+            <path d="M 70,55 C 90,55 102,20 118,20" stroke-width="2.2" opacity="0.64"/>
+            <path d="M 70,55 C 90,55 102,68 118,68" stroke-width="2.4" opacity="0.74"/>
+          </g>
+          <g transform="translate(20,130)">
+            <circle cx="8" cy="-40" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="0" r="10" fill="var(--mineral)"/>
+            <circle cx="8" cy="40" r="10" fill="var(--mineral)"/>
+            <circle cx="64" cy="-55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="-18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="18" r="8" fill="var(--lichen-light)"/>
+            <circle cx="64" cy="55" r="8" fill="var(--lichen-light)"/>
+            <circle cx="122" cy="-68" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="-20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="20" r="11" fill="var(--peat)"/>
+            <circle cx="122" cy="68" r="11" fill="var(--peat)"/>
+          </g>
+          <text x="180" y="138" font-size="115" font-weight="700" letter-spacing="-3" fill="var(--ink)" style="font-family:var(--f-wordmark)">phyla</text>
+          <text x="184" y="202" font-size="34" font-weight="500" letter-spacing="10.5" fill="var(--olive-light)" style="font-family:var(--f-wordmark)">TECHNOLOGIES</text>
+        </svg>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <a href="/services.html">Services</a>
+        <a href="/work.html">Open source</a>
+        <a href="/impact.html">Impact</a>
+        <a href="/about.html">About</a>
+        <a href="/index.html#contact" class="cta">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap nf-hero" aria-labelledby="nf-title">
+      <div>
+        <h1 class="display" id="nf-title">This branch isn't in <em>our tree.</em></h1>
+        <p class="body-large lead">We searched every phylum, class and order of phylatech.com for <span class="nf-path" data-nf="path">this address</span>. It may have moved, been renamed, or never been described at all. Its nearest living relatives are below.</p>
+        <div class="nf-first" data-nf="first" hidden>
+          <span class="label">Closest match</span>
+          <a class="link-arrow" data-nf="first-link" href="/index.html"><span data-nf="first-name">Home</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="/index.html">Back to the home page <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="nf-first" data-nf="nofirst">
+          <a class="link-arrow" href="/index.html">Back to the home page <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="nf-figure">
+        <svg class="nf-tree" viewBox="0 0 470 370" role="img" aria-labelledby="nf-tree-desc">
+          <desc id="nf-tree-desc">A branching tree of the site's pages: Home, Services, Open source, Impact and About. The address you followed hangs off it as a dashed branch marked extinct.</desc>
+          <path class="br" d="M36,190 C93,190 93,105 150,105"/>
+          <path class="br" d="M36,190 C93,190 93,275 150,275"/>
+          <path class="br" d="M150,105 C225,105 225,40 300,40"/>
+          <path class="br" d="M150,105 C225,105 225,105 300,105"/>
+          <path class="br" d="M150,105 C225,105 225,170 300,170"/>
+          <path class="br" d="M150,275 C225,275 225,220 300,220"/>
+          <path class="br" d="M150,275 C225,275 225,280 300,280"/>
+          <circle cx="36" cy="190" r="10" fill="var(--mineral)"/>
+          <text class="root-l" x="36" y="226" text-anchor="middle">phyla</text>
+          <circle cx="150" cy="105" r="8" fill="var(--lichen-light)"/>
+          <circle cx="150" cy="275" r="8" fill="var(--lichen-light)"/>
+          <g class="leaf" data-leaf="home"><circle class="ring" cx="300" cy="40" r="17"/><circle class="dot" cx="300" cy="40" r="9" fill="var(--peat)"/><text x="322" y="46">Home</text></g>
+          <g class="leaf" data-leaf="services"><circle class="ring" cx="300" cy="105" r="17"/><circle class="dot" cx="300" cy="105" r="9" fill="var(--peat)"/><text x="322" y="111">Services</text></g>
+          <g class="leaf" data-leaf="work"><circle class="ring" cx="300" cy="170" r="17"/><circle class="dot" cx="300" cy="170" r="9" fill="var(--peat)"/><text x="322" y="176">Open source</text></g>
+          <g class="leaf" data-leaf="impact"><circle class="ring" cx="300" cy="220" r="17"/><circle class="dot" cx="300" cy="220" r="9" fill="var(--peat)"/><text x="322" y="226">Impact</text></g>
+          <g class="leaf" data-leaf="about"><circle class="ring" cx="300" cy="280" r="17"/><circle class="dot" cx="300" cy="280" r="9" fill="var(--peat)"/><text x="322" y="286">About</text></g>
+          <g class="extinct">
+            <path class="br-x" d="M150,275 C225,275 225,340 300,340"/>
+            <circle cx="300" cy="340" r="8" fill="var(--paper)" stroke="var(--ink-soft)" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text class="x-l" x="322" y="346" data-nf="tree-path">† /this-page</text>
+          </g>
+        </svg>
+
+        <div class="specimen" aria-label="Specimen label">
+          <div class="specimen-title"><span>Phyla Technologies herbarium</span><span>No. 404</span></div>
+          <dl>
+            <dt>Collected at</dt><dd data-nf="label-path">phylatech.com</dd>
+            <dt>Determination</dt><dd><span class="latin">Pagina non inventa</span></dd>
+            <dt>Status</dt><dd>Unclassified. No type specimen on file.</dd>
+            <dt>Nearest relative</dt><dd data-nf="label-near">None described</dd>
+            <dt>Date</dt><dd data-nf="label-date">Today</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="nf-band" aria-labelledby="rel-title">
+      <div class="wrap nf-split">
+        <div>
+          <h2 class="headline" id="rel-title">Nearest relatives</h2>
+          <p class="body body-narrow">Pages whose address is closest to the one you followed, ranked by similarity, the way you'd rank hits from a sequence search.</p>
+        </div>
+        <div>
+          <ol class="rel-list" data-nf="rel"></ol>
+          <p class="rel-empty" data-nf="rel-empty" hidden>Nothing on the site is a close match for this address. The whole tree is below, or ask us and we'll point you to it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="nf-band" aria-labelledby="tree-title">
+      <div class="wrap nf-split">
+        <div>
+          <h2 class="headline" id="tree-title">The whole tree</h2>
+          <p class="body body-narrow">Five pages. Everything we publish lives on one of them.</p>
+        </div>
+        <ul class="tree-list">
+          <li><a href="/index.html">Home</a><span>MLOps for biotech: what we build, the impact of our science, and how to reach us.</span></li>
+          <li><a href="/services.html">Services</a><span>MLOps and pipelines, bio and cheminformatics, dashboards, bespoke software, AI and LLM integration, infrastructure.</span></li>
+          <li><a href="/work.html">Open source</a><span>nf-notion, dash-seqviz, dash-upset, dash-loading-components, mlflow-autogluon, and our contribution to pymoo.</span></li>
+          <li><a href="/impact.html">Impact</a><span>A live map of who cites the team's research, across countries, disciplines and institutions.</span></li>
+          <li><a href="/about.html">About</a><span>Why we're called Phyla, where we come from, and the people you'll work with.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="nf-band nf-close" aria-labelledby="close-title">
+      <div class="wrap nf-split">
+        <h2 class="headline" id="close-title">Still looking for something?</h2>
+        <div>
+          <p class="body">Tell us what you expected to find here, or that one of our links is broken, and we'll point you to it.</p>
+          <a class="btn-primary" href="/index.html#contact">Get in touch <span aria-hidden="true">→</span></a>
+          <p class="mail">Or by email: <a data-nf="mail" href="mailto:hello@phylatech.com">hello@phylatech.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-etymology">
+        <em>Phyla</em>, plural of <em>phylum</em>. Kingdom, phylum, class, order, family, genus, species: the Linnaean ladder for naming the living world. Every model we ship is, underneath, a way of sorting it.
+      </div>
+      <div class="footer-meta">&copy; 2026 Phyla Technologies</div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/company/phylatech" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/orgs/phylatech" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  {
+    // Where page links point. Empty on the live site; the preview sets window.PHYLA_BASE.
+    const BASE = window.PHYLA_BASE || '';
+
+    // Every page and the sections worth landing on, with the words people tend to type for them.
+    const PAGES = [
+      { name: 'Services', url: '/services.html', leaf: 'services', note: 'MLOps and pipelines, bio and cheminformatics, dashboards, bespoke software, AI and LLM integration, infrastructure.',
+        keys: ['services', 'service', 'offerings', 'what-we-do', 'mlops', 'pipelines', 'pipeline', 'bioinformatics', 'cheminformatics', 'dashboards', 'analytics', 'software', 'llm', 'ai', 'devops', 'infrastructure', 'consulting', 'capabilities'] },
+      { name: 'Ways to work together', url: '/services.html#engagements', leaf: 'services', note: 'Build a defined thing, work alongside your team, or get the architecture right first.',
+        keys: ['engagements', 'engagement', 'pricing', 'prices', 'rates', 'how-we-work', 'process', 'retainer'] },
+      { name: 'Open source', url: '/work.html', leaf: 'work', note: 'nf-notion, dash-seqviz, dash-upset, dash-loading-components, mlflow-autogluon, and our contribution to pymoo.',
+        keys: ['work', 'open-source', 'opensource', 'oss', 'projects', 'portfolio', 'code', 'github', 'tools', 'nf-notion', 'dash-seqviz', 'dash-upset', 'dash-loading-components', 'mlflow-autogluon', 'pymoo', 'omni-optimizer', 'nextflow', 'dash', 'plotly'] },
+      { name: 'Impact', url: '/impact.html', leaf: 'impact', note: "A live map of who cites the team's research, across countries, disciplines and institutions.",
+        keys: ['impact', 'influence', 'citations', 'citation', 'publications', 'papers', 'research', 'openalex', 'science', 'reach', 'geography', 'disciplines'] },
+      { name: 'About', url: '/about.html', leaf: 'about', note: "Why we're called Phyla, where we come from, and the people you'll work with.",
+        keys: ['about', 'about-us', 'story', 'name', 'lineage', 'company', 'who-we-are', 'history', 'phylum'] },
+      { name: 'The team', url: '/about.html#people', leaf: 'about', note: 'Ian Miller, Evan Rees, Erik Miller-Galow, Craig Wenger and Grant Gordon.',
+        keys: ['team', 'people', 'founders', 'staff', 'ian', 'evan', 'erik', 'craig', 'grant', 'ian-miller', 'evan-rees', 'erik-miller-galow', 'craig-wenger', 'grant-gordon'] },
+      { name: 'Home', url: '/index.html', leaf: 'home', note: 'MLOps for biotech: what we build, the impact of our science, and how to reach us.',
+        keys: ['home', 'index', 'main', 'phyla', 'phylatech', 'welcome', 'start', 'default'] },
+      { name: 'Get in touch', url: '/index.html#contact', leaf: 'home', note: 'Tell us about the pipeline, dataset or model on your desk.',
+        keys: ['contact', 'contact-us', 'get-in-touch', 'hello', 'email', 'hire', 'quote', 'enquiry', 'inquiry', 'careers', 'jobs', 'talk'] }
+    ];
+
+    const clean = s => s.toLowerCase()
+      .replace(/\.(html?|php|aspx?|jsp)(?=$|\/)/g, '')
+      .replace(/[^a-z0-9\/]+/g, '-')
+      .replace(/-+/g, '-')
+      .split('/').map(x => x.replace(/^-|-$/g, '')).filter(Boolean);
+
+    function lev(a, b) {
+      let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = cur;
+      }
+      return prev[b.length];
+    }
+    const sim = (a, b) => (a && b) ? 1 - lev(a, b) / Math.max(a.length, b.length) : 0;
+
+    // Score one key against the requested address: whole slug, last segment, word by word, or containment.
+    function scoreKey(segs, key) {
+      const whole = segs.join('-');
+      const last = segs[segs.length - 1] || '';
+      let s = Math.max(sim(whole, key), sim(last, key));
+      const words = whole.split('-').filter(w => w.length > 2);
+      for (const w of words) {
+        if (w.length >= 4 && key.split('-').includes(w)) s = Math.max(s, 0.9);
+        s = Math.max(s, sim(w, key) * (key.includes('-') ? 0.9 : 1));
+      }
+      if (key.length >= 4 && whole.includes(key)) s = Math.max(s, 0.92);
+      return s;
+    }
+
+    function match(path) {
+      const segs = clean(path);
+      if (!segs.length) return [];
+      return PAGES
+        .map(p => ({ ...p, score: Math.max(...p.keys.map(k => scoreKey(segs, k))) }))
+        .filter(p => p.score >= 0.55)
+        .sort((a, b) => b.score - a.score)
+        .filter((p, i) => i === 0 || p.score >= 0.66)
+        .slice(0, 3);
+    }
+
+    const $ = k => document.querySelector('[data-nf="' + k + '"]');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+    function render(rawPath) {
+      let path = rawPath || '/';
+      try { path = decodeURIComponent(path); } catch (e) {}
+      const short = path.length > 16 ? path.slice(0, 15) + '…' : path;
+      const rels = match(path);
+      const top = rels[0];
+
+      $('path').textContent = path;
+      $('tree-path').textContent = '† ' + short;
+      $('label-path').textContent = 'phylatech.com' + path;
+      $('label-date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      $('label-near').textContent = top ? top.name + ', ' + Math.round(top.score * 100) + '% identity' : 'None described';
+      $('mail').href = 'mailto:hello@phylatech.com?subject=' + encodeURIComponent('Missing page on phylatech.com') +
+        '&body=' + encodeURIComponent('I was looking for phylatech.com' + path + '\n\n');
+
+      document.querySelectorAll('.nf-tree .leaf').forEach(g => g.classList.toggle('near', !!top && g.dataset.leaf === top.leaf));
+      // Restart the one motion moment when the path changes (preview only).
+      const ex = document.querySelector('.nf-tree .extinct');
+      ex.style.animation = 'none'; void ex.getBoundingClientRect(); ex.style.animation = '';
+
+      $('first').hidden = !top;
+      $('nofirst').hidden = !!top;
+      if (top) { $('first-link').href = BASE + top.url; $('first-name').textContent = 'Try ' + top.name; }
+
+      $('rel').innerHTML = rels.map(r => {
+        const pct = Math.round(r.score * 100);
+        return '<li class="rel"><div><a class="rel-name" href="' + esc(BASE + r.url) + '">' + esc(r.name) +
+          '<span class="arrow" aria-hidden="true">→</span></a><div class="rel-url">phylatech.com' + esc(r.url) + '</div><p>' + esc(r.note) +
+          '</p></div><div class="ident"><b>' + pct + '%</b> identity<div class="ident-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div></div></li>';
+      }).join('');
+      $('rel').hidden = !rels.length;
+      $('rel-empty').hidden = !!rels.length;
+    }
+
+    window.phyla404 = { render, match };
+    render(window.PHYLA_PREVIEW_PATH || location.pathname);
+  }
+  </script>
+
+  <!-- GSAP (vendored locally) drives the shared header shrink -->
+  <script src="/vendor/gsap.min.js"></script>
+  <script src="/vendor/ScrollTrigger.min.js"></script>
+  <script src="/header-scroll.js"></script>
+</body>
+</html>
