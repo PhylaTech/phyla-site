@@ -162,27 +162,16 @@ class Card:
         self.img.resize((W, H), Image.LANCZOS).convert("RGB").save(path, optimize=True)
 
 
-def circle_crop(im, size):
-    w, h = im.size
-    side = min(w, h)
-    im = im.crop(((w - side) // 2, 0, (w + side) // 2, side))  # keep the top: faces sit high
-    im = im.convert("RGBA").resize((size * S, size * S), Image.LANCZOS)
-    mask = Image.new("L", im.size, 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, im.size[0] - 1, im.size[1] - 1), fill=255)
-    im.putalpha(ImageChops.multiply(im.getchannel("A"), mask))
-    return im
-
-
 # ---------------------------------------------------------------- home
 
 def card_home():
     """The business card back: reversed logo on peat, with the tagline beneath it."""
     c = Card(C["peat"])
-    logo = svg_image(ROOT / "assets/brand/phyla-logo-reversed.svg", 720)
+    logo = svg_image(ROOT / "assets/brand/phyla-logo-reversed.svg", 680)
     lw, lh = logo.size[0] / S, logo.size[1] / S
-    top = (H - lh - 96) / 2
+    top = (H - lh - 120) / 2
     c.paste(logo, ((W - lw) / 2, top))
-    c.text((W / 2, top + lh + 84), "MLOps for Biotech", 44, 500, C["lichen_light"], anchor="ms", tracking=0)
+    c.text((W / 2, top + lh + 104), "MLOps for Biotech", 62, 600, C["paper_pale"], anchor="ms", tracking=0)
     return c
 
 
@@ -196,6 +185,7 @@ ICON = {  # simple line icons, 24x24, drawn for these cards
     "loop": '<path d="M4.5 12a7.5 7.5 0 0 1 13.2-4.9M19.5 12a7.5 7.5 0 0 1-13.2 4.9"/>'
             '<path d="M18.5 3.5v4h-4M5.5 20.5v-4h4"/>',
     "ring": '<path d="M12 3.5 19.4 7.75v8.5L12 20.5l-7.4-4.25v-8.5z"/><circle cx="12" cy="12" r="3.6"/>',
+    "page": '<path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6"/>',
     "rack": '<rect x="3.5" y="4" width="17" height="7" rx="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="1.8"/>'
             '<path d="M7.5 7.5h.01M7.5 16.5h.01" stroke-width="2.6"/>',
 }
@@ -236,31 +226,18 @@ def card_services():
 
 # ---------------------------------------------------------------- open source
 
-GITHUB_MARK = (
-    "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04"
-    "-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084"
-    "-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605"
-    "-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005"
-    "-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645"
-    " 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22"
-    " 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-)
-
-OSS = [  # name, kind, icon, as listed on the Open source page
-    ("nf-notion", "Nextflow plugin · Groovy", "github"),
-    ("dash-seqviz", "Dash component · Python & JS", "assets/oss-dash-seqviz.svg"),
-    ("dash-upset", "Dash component · Python & JS", "assets/oss-dash-upset.svg"),
-    ("dash-loading-components", "Dash component · Python & JS", "assets/oss-dash-loading-components.svg"),
-    ("mlflow-autogluon", "MLflow integration · Python", "assets/oss-mlflow-autogluon.png"),
-    ("Omni-Optimizer in pymoo", "Upstream contribution · Python", "assets/oss-pymoo.png"),
+OSS = [  # the tools Phyla maintains, as listed on the Open source page (upstream work left off)
+    ("nf-notion", "page"),
+    ("dash-seqviz", "assets/oss-dash-seqviz.svg"),
+    ("dash-upset", "assets/oss-dash-upset.svg"),
+    ("dash-loading-components", "assets/oss-dash-loading-components.svg"),
+    ("mlflow-autogluon", "assets/oss-mlflow-autogluon.png"),
 ]
 
 
 def oss_icon(spec, size):
-    if spec == "github":
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
-               f'<path d="{GITHUB_MARK}" fill="{C["ink"]}"/></svg>')
-        return svg_image(svg, size)
+    if spec in ICON:  # nf-notion has no mark of its own
+        return line_icon(spec, C["olive"], size)
     path = ROOT / spec
     if path.suffix == ".svg":
         return svg_image(path, size)
@@ -273,14 +250,16 @@ def card_work():
     c.text((64, 292), "Built in", 72, 700)
     c.text((64, 372), "the open.", 72, 700)
 
-    tile, gap = 188, 22
-    x0 = W - 64 - 3 * tile - 2 * gap
-    y0 = (H - 2 * tile - gap) / 2
-    for i, (name, kind, icon) in enumerate(OSS):
-        x, y = x0 + (i % 3) * (tile + gap), y0 + (i // 3) * (tile + gap)
-        c.rect((x, y, x + tile, y + tile), C["paper_pale"], radius=24, outline=rgba(C["ink_soft"], 0.14))
-        ic = oss_icon(icon, 96)
-        c.paste(ic, (x + (tile - ic.size[0] / S) / 2, y + (tile - ic.size[1] / S) / 2))
+    x0, row, gap, box = 540, 92, 10, 76
+    y0 = (H - len(OSS) * row - (len(OSS) - 1) * gap) / 2
+    for i, (name, icon) in enumerate(OSS):
+        y = y0 + i * (row + gap)
+        c.rect((x0, y, W - 64, y + row), C["paper_pale"], radius=14, outline=rgba(C["ink_soft"], 0.14))
+        bx, by = x0 + 8, y + (row - box) / 2
+        c.rect((bx, by, bx + box, by + box), C["paper"], radius=10)
+        ic = oss_icon(icon, 52)
+        c.paste(ic, (bx + (box - ic.size[0] / S) / 2, by + (box - ic.size[1] / S) / 2))
+        c.text((bx + box + 26, y + row / 2 + 11), name, 32, 600, tracking=0)
     return c
 
 
@@ -383,16 +362,18 @@ def card_impact():
     for i in inst:
         p = P(i["lon"], i["lat"])
         if math.hypot(p[0] - hx, p[1] - hy) > 14 * S:
-            d.line([(hx, hy), p], fill=rgba(C["olive"], 0.08), width=S)
+            d.line([(hx, hy), p], fill=rgba(C["olive_deep"], 0.42), width=3)
     c.merge(layer)
     layer, d = c.overlay()
     for i in inst:
         x, y = P(i["lon"], i["lat"])
         r = (1.7 + 11 * math.sqrt((i["citations"] - 1) / max(top - 1, 1))) * S
-        d.ellipse((x - r, y - r, x + r, y + r), fill=rgba(C["olive"], 0.40),
-                  outline=rgba(C["olive_deep"], 0.8), width=S)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=rgba(C["olive"], 0.62),
+                  outline=rgba(C["olive_deep"], 0.95), width=S)
     c.merge(layer)
-    r = 6.5 * S
+    r = 15 * S
+    c.d.ellipse((hx - r, hy - r, hx + r, hy + r), outline=C["mineral"], width=3 * S)
+    r = 8 * S
     c.d.ellipse((hx - r, hy - r, hx + r, hy + r), fill=C["mineral"], outline=C["paper"], width=2 * S)
 
     # Text column over a soft fade so the map's western edge never runs under the figures.
@@ -416,39 +397,32 @@ def card_impact():
 
 # ---------------------------------------------------------------- about
 
-PEOPLE = [  # as listed on the About page, with each one's background
-    ("Ian Miller", "Biochemistry, drug discovery", "ian.jpg"),
-    ("Evan Rees", "Chemistry, bioinformatics", "evan.jpg"),
-    ("Erik Miller-Galow", "Mathematics, software", "erik.jpg"),
-    ("Craig Wenger", "Mass spectrometry, proteomics", None),
-    ("Grant Gordon", "Computer science, biotech", "grant.jpg"),
-]
-
-
-def diatom():
-    """Craig's portrait stand-in, lifted from the About page."""
-    page = (ROOT / "about.html").read_text()
-    svg = re.search(r'<svg class="diatom-avatar".*?</svg>', page, re.S).group(0)
-    return svg.replace('<svg class="diatom-avatar"', '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+RANKS = ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"]  # the About page's ladder
 
 
 def card_about():
+    """The page's own line, beside the Linnaean ladder the company is named from."""
     c = Card(C["paper"])
     c.lockup()
-    c.text((64, 232), "We named it for the way we think.", 50, 700)
-    size = 180
-    gap = (W - 128 - 5 * size) / 4
-    for n, (name, field, photo) in enumerate(PEOPLE):
-        x, y = 64 + n * (size + gap), 292
-        if photo:
-            c.paste(circle_crop(Image.open(ROOT / photo), size), (x, y))
+    c.text((64, 300), "Scientists who", 60, 700)
+    c.text((64, 370), "learned to ship.", 60, 700)
+    c.text((64, 438), "ML and data for biotech.", 30, 500, C["ink_soft"], tracking=0)
+
+    x0, x1, top, row = 700, W - 64, 62, 72
+    hair = rgba(C["ink_soft"], 0.22)
+    for n, name in enumerate(RANKS):
+        y = top + n * row
+        c.d.line((x0 * S, y * S, x1 * S, y * S), fill=hair, width=S)
+        num = ["i", "ii", "iii", "iv", "v", "vi", "vii"][n]
+        if name == "Phylum":
+            c.rect((x0, y + 1, x1, y + row), C["paper_mid"])
+            c.text((x0 + 22, y + row / 2 + 15), name, 44, 700, C["olive"], tracking=0)
+            c.text((x1 - 22, y + row / 2 + 9), num, 26, 600, C["olive"], anchor="rs", tracking=0)
         else:
-            im = svg_image(diatom(), size * 240 / 196)  # its disc is r=98 in a 240 box
-            inset = (im.size[0] - size * S) // 2
-            disc = im.crop((inset, inset, inset + size * S, inset + size * S))
-            c.paste(circle_crop(disc, size), (x, y))
-        mid = x + size / 2
-        c.text((mid, y + size + 44), name.split()[0], 26, 600, anchor="ms")
+            c.text((x0 + 22, y + row / 2 + 10), name, 30, 500, C["ink_soft"], tracking=0)
+            c.text((x1 - 22, y + row / 2 + 9), num, 24, 500, rgba(C["ink_soft"], 0.7), anchor="rs", tracking=0)
+    y = top + len(RANKS) * row
+    c.d.line((x0 * S, y * S, x1 * S, y * S), fill=hair, width=S)
     return c
 
 
@@ -479,7 +453,7 @@ def card_brand():
     for n, (name, hexv) in enumerate(SWATCHES):
         x = 64 + n * (sw + gap)
         c.rect((x, y0, x + sw, y0 + 128), hexv, radius=8, outline=hair if hexv == C["paper"] else None)
-        c.text((x, y0 + 162), hexv.upper(), 20, 500, C["ink_soft"], tracking=0.3)
+        c.text((x + sw / 2, y0 + 170), hexv.upper(), 28, 600, C["ink"], anchor="ms", tracking=0)
 
     # Typography.
     c.d.line((64 * S, 470 * S, (W - 64) * S, 470 * S), fill=rgba(C["ink_soft"], 0.22), width=S)
