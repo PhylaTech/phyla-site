@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1814" media="(prefers-color-scheme: dark)">
   <!-- Apply a stored light/dark choice before first paint, so the page never flashes the wrong theme. -->
-  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('phyla-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){var d=document.documentElement,p='system';d.classList.add('js');try{var t=localStorage.getItem('phyla-theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);p=t;}}catch(e){}d.setAttribute('data-theme-pref',p);})();</script>
 
   <link rel="stylesheet" href="styles.css">
 
@@ -306,17 +306,6 @@
         <a href="about.html">About</a>
         <a href="index.html#contact" class="cta">Get in touch</a>
       </nav>
-      <div class="theme-toggle" role="group" aria-label="Colour theme">
-        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-        </button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-        <button type="button" data-theme-choice="system" aria-pressed="true" aria-label="Match system setting" title="Match system">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -601,6 +590,11 @@
         <a href="https://www.linkedin.com/company/phylatech" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/orgs/phylatech" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="brand.html" aria-current="page">Brand</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Colour theme: match system" title="Colour theme: match system">
+          <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg data-icon="system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>
+        </button>
       </div>
     </div>
   </footer>

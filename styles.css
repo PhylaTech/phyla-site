@@ -401,33 +401,25 @@ nav.primary a.cta {
 nav.primary a.cta:hover { color: var(--olive-deep); }
 
 /* === Theme toggle (light, dark, follow the system) ===
-   Three small buttons in the header. Hidden until the head script marks the page as running
-   JavaScript, since without it the buttons could not do anything. */
+   One quiet icon in the footer. Each press moves to the next choice (light, dark, match
+   system), and the outgoing icon turns away as the next one turns in. Hidden until the head
+   script marks the page as running JavaScript, since without it the button could do nothing. */
 .theme-toggle {
   display: none;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--ink-hairline);
-  border-radius: 999px;
-  flex-shrink: 0;
-}
-.js .theme-toggle { display: inline-flex; }
-.theme-toggle button {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin-block: -6px;
   border-radius: 999px;
   color: var(--ink-soft);
-  transition: color 180ms ease-out, background 180ms ease-out;
+  transition: color 180ms ease-out;
 }
-.theme-toggle button:hover { color: var(--ink); }
-.theme-toggle button[aria-pressed="true"] {
-  background: var(--paper-mid);
-  color: var(--ink);
-}
+.js .theme-toggle { display: inline-block; }
+.theme-toggle:hover { color: var(--ink); }
 .theme-toggle svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 16px;
   height: 16px;
   fill: none;
@@ -435,8 +427,29 @@ nav.primary a.cta:hover { color: var(--olive-deep); }
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+  transition: opacity 240ms ease-out, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.header-inner > nav.primary { margin-left: auto; }
+.theme-toggle svg.leaving { transform: rotate(90deg) scale(0.5); }
+html[data-theme-pref="light"] .theme-toggle svg[data-icon="light"],
+html[data-theme-pref="dark"] .theme-toggle svg[data-icon="dark"],
+html[data-theme-pref="system"] .theme-toggle svg[data-icon="system"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* While the theme changes, the logo and page colours ease across instead of snapping,
+   so the light logo turns into the reversed one. theme.js sets the class for the swap only. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-easing,
+  html.theme-easing body,
+  html.theme-easing .site-header,
+  html.theme-easing .site-header *,
+  html.theme-easing .site-footer * {
+    transition: background-color 450ms ease, color 450ms ease, fill 450ms ease, stroke 450ms ease, border-color 450ms ease !important;
+  }
+}
 
 /* === Section rhythm === */
 section + section { padding-top: clamp(4.5rem, 9vw, 8rem); }
@@ -506,7 +519,7 @@ footer.site-footer {
 }
 .footer-etymology em { color: var(--olive); font-style: italic; font-variation-settings: "wdth" 95, "wght" 500; }
 .footer-meta { font-variant-numeric: tabular-nums; }
-.footer-links { display: flex; gap: 1.75rem; justify-content: flex-end; }
+.footer-links { display: flex; gap: 1.75rem; justify-content: flex-end; align-items: center; }
 .footer-links a {
   text-decoration: none;
   transition: color 180ms ease-out;
@@ -520,13 +533,6 @@ footer.site-footer {
     gap: 1.25rem;
   }
   .footer-links { justify-content: flex-start; }
-}
-/* Below 900px the logo, the five nav links and the toggle no longer fit on one row,
-   so the toggle stays on the logo's row and the nav takes its own row underneath. */
-@media (max-width: 900px) {
-  .header-inner { flex-wrap: wrap; row-gap: 0.85rem; }
-  .theme-toggle { order: 1; margin-left: auto; }
-  .header-inner > nav.primary { order: 2; flex-basis: 100%; margin-left: 0; }
 }
 @media (max-width: 600px) {
   .header-inner { flex-wrap: wrap; gap: 0.85rem 1rem; }

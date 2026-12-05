@@ -43,7 +43,7 @@ Resolved in PHY-72 to match the business cards and brochure (PHY-67). The earlie
 
 ### Dark theme: peat at night
 
-The site follows the visitor's system setting, and a three-way toggle in the header (light, dark, match system) overrides it. The choice is kept in `localStorage` under `phyla-theme`, applied by a one-line script in each page's head before first paint, and wired up by `theme.js`. Dark values live beside the light ones in `styles.css`; pages use the same token names, so most components need nothing extra.
+The site follows the visitor's system setting, and a single quiet icon in the footer steps through light, dark and match system to override it; the icons turn into one another and the logo eases between its full-colour and reversed colours. The choice is kept in `localStorage` under `phyla-theme`, applied by a one-line script in each page's head before first paint, and wired up by `theme.js`. Dark values live beside the light ones in `styles.css`; pages use the same token names, so most components need nothing extra.
 
 - **Ground** `#1c1814` (`--paper`), a deep peat. Insets step lighter: `#241f1a`, `#2c2620`; bar tracks `#3a3b2d`.
 - **Ink** `#f1f3eb` (paper mid), 15.4:1. Secondary `#bcb4a9`, 8.6:1. Hairlines are ink at 14% and 28%.
