@@ -521,6 +521,13 @@ footer.site-footer {
   }
   .footer-links { justify-content: flex-start; }
 }
+/* Below 900px the logo, the five nav links and the toggle no longer fit on one row,
+   so the toggle stays on the logo's row and the nav takes its own row underneath. */
+@media (max-width: 900px) {
+  .header-inner { flex-wrap: wrap; row-gap: 0.85rem; }
+  .theme-toggle { order: 1; margin-left: auto; }
+  .header-inner > nav.primary { order: 2; flex-basis: 100%; margin-left: 0; }
+}
 @media (max-width: 600px) {
   .header-inner { flex-wrap: wrap; gap: 0.85rem 1rem; }
   nav.primary {
@@ -529,9 +536,6 @@ footer.site-footer {
     justify-content: flex-start;
   }
   nav.primary a { white-space: nowrap; font-size: 0.875rem; }
-  /* Toggle stays on the logo's row; the nav takes its own row below. */
-  .theme-toggle { order: 1; margin-left: auto; }
-  .header-inner > nav.primary { order: 2; flex-basis: 100%; margin-left: 0; }
 }
 
 /* === Global reduced motion === */
