@@ -185,12 +185,16 @@
     .phylo-animate .pulse-r3  { animation-delay: 0.1s; }
     .phylo-animate .pulse-h1a { animation-delay: 2.0s; }
     .phylo-animate .pulse-h1b { animation-delay: 2.06s; }
-    .phylo-animate .pulse-h2a { animation-delay: 2.26s; }
-    .phylo-animate .pulse-h2b { animation-delay: 2.2s; }
+    .phylo-animate .pulse-h1c { animation-delay: 2.12s; }
+    .phylo-animate .pulse-h1d { animation-delay: 2.18s; }
+    .phylo-animate .pulse-h2a { animation-delay: 2.2s; }
+    .phylo-animate .pulse-h2b { animation-delay: 2.26s; }
     .phylo-animate .pulse-h2c { animation-delay: 2.32s; }
     .phylo-animate .pulse-h2d { animation-delay: 2.38s; }
     .phylo-animate .pulse-h3a { animation-delay: 2.1s; }
     .phylo-animate .pulse-h3b { animation-delay: 2.16s; }
+    .phylo-animate .pulse-h3c { animation-delay: 2.22s; }
+    .phylo-animate .pulse-h3d { animation-delay: 2.28s; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -678,15 +682,20 @@
             <circle class="phylo-node" cx="210" cy="210" r="4.5" style="--delay: 360ms;" />
             <circle class="phylo-node" cx="210" cy="324" r="4.5" style="--delay: 360ms;" />
 
-            <!-- Hidden → leaves: each leaf is fed by two hidden nodes (the live partial network) -->
-            <path class="phylo-branch" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="1" style="--len: 1; --delay: 440ms; opacity: 0.32;" />
-            <path class="phylo-branch" d="M 210 96 C 260 96, 290 162, 340 162"   pathLength="1" style="--len: 1; --delay: 480ms; opacity: 0.32;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 56, 340 56"   pathLength="1" style="--len: 1; --delay: 480ms; opacity: 0.32;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 162, 340 162" pathLength="1" style="--len: 1; --delay: 520ms; opacity: 0.32;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 520ms; opacity: 0.32;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 560ms; opacity: 0.32;" />
-            <path class="phylo-branch" d="M 210 324 C 260 324, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 560ms; opacity: 0.32;" />
-            <path class="phylo-branch" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 600ms; opacity: 0.32;" />
+            <!-- Hidden → leaves: fully connected, like the logo's net. Each edge fades and thins with
+               the vertical distance it spans, so the nearest links read strongest. -->
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="1" style="--len: 1; --delay: 440ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 162, 340 162"   pathLength="1" style="--len: 1; --delay: 460ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 256, 340 256"   pathLength="1" style="--len: 1; --delay: 480ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 364, 340 364"   pathLength="1" style="--len: 1; --delay: 500ms; opacity: 0.16; stroke-width: 0.95;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 56, 340 56"   pathLength="1" style="--len: 1; --delay: 520ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 162, 340 162" pathLength="1" style="--len: 1; --delay: 540ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 560ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 580ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 56, 340 56"   pathLength="1" style="--len: 1; --delay: 600ms; opacity: 0.16; stroke-width: 0.95;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 162, 340 162" pathLength="1" style="--len: 1; --delay: 620ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 640ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 660ms; opacity: 0.42; stroke-width: 1.4;" />
 
             <!-- Pulses: the staged signal cascade (root pulses fire first, then leaf pulses). -->
             <path class="pulse pulse-r1"  d="M 80 210 C 130 210, 165 96, 210 96"   pathLength="100" />
@@ -694,12 +703,16 @@
             <path class="pulse pulse-r3"  d="M 80 210 C 130 210, 165 324, 210 324" pathLength="100" />
             <path class="pulse pulse-h1a" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="100" />
             <path class="pulse pulse-h1b" d="M 210 96 C 260 96, 290 162, 340 162"   pathLength="100" />
+            <path class="pulse pulse-h1c" d="M 210 96 C 260 96, 290 256, 340 256"   pathLength="100" />
+            <path class="pulse pulse-h1d" d="M 210 96 C 260 96, 290 364, 340 364"   pathLength="100" />
             <path class="pulse pulse-h2a" d="M 210 210 C 260 210, 290 56, 340 56"   pathLength="100" />
             <path class="pulse pulse-h2b" d="M 210 210 C 260 210, 290 162, 340 162" pathLength="100" />
             <path class="pulse pulse-h2c" d="M 210 210 C 260 210, 290 256, 340 256" pathLength="100" />
             <path class="pulse pulse-h2d" d="M 210 210 C 260 210, 290 364, 340 364" pathLength="100" />
-            <path class="pulse pulse-h3a" d="M 210 324 C 260 324, 290 256, 340 256" pathLength="100" />
-            <path class="pulse pulse-h3b" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="100" />
+            <path class="pulse pulse-h3a" d="M 210 324 C 260 324, 290 56, 340 56"   pathLength="100" />
+            <path class="pulse pulse-h3b" d="M 210 324 C 260 324, 290 162, 340 162" pathLength="100" />
+            <path class="pulse pulse-h3c" d="M 210 324 C 260 324, 290 256, 340 256" pathLength="100" />
+            <path class="pulse pulse-h3d" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="100" />
 
             <!-- Leaf nodes (clickable links) -->
             <a href="#capabilities" class="phylo-leaf-link" aria-label="MLOps and Pipelines">
