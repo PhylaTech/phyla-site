@@ -403,14 +403,13 @@ def card_impact():
         fd.line((380 * S + j, 0, 380 * S + j, H * S), fill=rgba(C["paper"], 1 - j / (60 * S)))
     c.merge(fade)
     c.lockup()
-    c.text((64, 240), "Where our", 46, 700)
-    c.text((64, 290), "research travels.", 46, 700)
-    figures = [(s["total_citations"], "citations"), (s["countries_reached"], "countries"),
-               (s["citing_institutions"], "institutions"), (s["disciplines_impacted"], "disciplines")]
-    for n, (value, label) in enumerate(figures):
-        x, y = 64 + (n % 2) * 158, 388 + (n // 2) * 98
-        c.text((x, y), f"{value:,}", 42, 600, C["olive"])
-        c.text((x, y + 28), label, 18, 400, C["ink_soft"])
+    c.text((64, 232), "Where our", 46, 700)
+    c.text((64, 282), "research travels.", 46, 700)
+    # Two figures, large, so they read at preview size.
+    for n, (value, label) in enumerate([(s["total_citations"], "citations"), (s["countries_reached"], "countries")]):
+        y = 392 + n * 88
+        c.text((64, y), f"{value:,}", 64, 700, C["olive_deep"])
+        c.text((64 + c.width(f"{value:,}", 64, 700) - 1.28 * len(f"{value:,}") + 14, y), label, 30, 500, C["ink"])
     return c
 
 
