@@ -161,7 +161,9 @@
     }
     /* The live site's signal cascade, in the new palette: one soft bead per edge,
        travelling root -> hidden -> leaves. Each pulse path carries pathLength="100"
-       so a single bead sweeps it regardless of the path's real length. */
+       so a single bead sweeps it regardless of the path's real length.
+       The glow is a wide, faint halo stroke under each bead instead of an SVG blur filter:
+       a filter re-rasterises every frame for every moving bead, which stutters. */
     .pulse {
       fill: none;
       stroke: var(--olive);
@@ -170,17 +172,32 @@
       stroke-dasharray: 3.5 96.5;
       stroke-dashoffset: 100;
       opacity: 0;
-      filter: url(#pulseBlur);
     }
+    .pulse.pulse-halo { stroke-width: 8; stroke-opacity: 0.22; }
     /* One 4s cycle: the first layer travels root -> hidden in the first half (~2s),
-       and the second layer leaves each hidden node only once its pulse has arrived. */
-    .phylo-animate .pulse { animation: pulse-travel 4s ease-in-out infinite; }
-    @keyframes pulse-travel {
-      0%   { stroke-dashoffset: 100; opacity: 0; }
-      4%   { opacity: 0.85; }
-      46%  { opacity: 0.85; }
-      50%  { stroke-dashoffset: -4; opacity: 0; }
-      100% { stroke-dashoffset: -4; opacity: 0; }
+       and the second layer leaves each hidden node only once its pulse has arrived.
+       Movement and fade are separate animations so each layer can have its own easing:
+       the root layer eases in and the leaf layer eases out, and both run at the same
+       speed where they meet, so the signal flows through a hidden node without stopping. */
+    .phylo-animate .pulse {
+      animation: pulse-move 4s cubic-bezier(0.25, 0.4, 0.5, 1) infinite, pulse-fade 4s linear infinite;
+    }
+    .phylo-animate .pulse-r1,
+    .phylo-animate .pulse-r2,
+    .phylo-animate .pulse-r3 {
+      animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.6), linear;
+    }
+    @keyframes pulse-move {
+      0%   { stroke-dashoffset: 100; }
+      50%  { stroke-dashoffset: -4; }
+      100% { stroke-dashoffset: -4; }
+    }
+    @keyframes pulse-fade {
+      0%   { opacity: 0; }
+      3%   { opacity: 0.85; }
+      47%  { opacity: 0.85; }
+      50%  { opacity: 0; }
+      100% { opacity: 0; }
     }
     /* Scoped under .phylo-animate so the animation shorthand doesn't reset the delays.
        Root pulses fire at 0 - 0.2s and reach their hidden node ~2s later; each hidden
@@ -719,18 +736,6 @@
           <svg viewBox="0 0 540 420" role="img" aria-labelledby="phyloTitle phyloDesc">
             <title id="phyloTitle">Phyla capabilities, branched from a common root</title>
             <desc id="phyloDesc">A phylogenetic-style diagram with the Phyla root on the left and four service capabilities as leaves on the right: MLOps and Pipelines, Bio and Cheminformatics, Dashboards and Analytics, and Bespoke Software.</desc>
-            <defs>
-              <!-- Soft halo (blur 3) merged with a sharper core (blur 1 of the source),
-                   so each travelling signal reads with weight. Ported from the live site. -->
-              <filter id="pulseBlur" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="softBlur" />
-                <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="sharpBlur" />
-                <feMerge>
-                  <feMergeNode in="softBlur" />
-                  <feMergeNode in="sharpBlur" />
-                </feMerge>
-              </filter>
-            </defs>
 
             <!-- Root tick -->
             <line class="phylo-branch" x1="36" y1="210" x2="80" y2="210" pathLength="1" style="--len: 1; --delay: 0ms;" />
@@ -770,6 +775,21 @@
             <path class="phylo-branch" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 1700ms; opacity: 0.42; stroke-width: 1.4;" />
 
             <!-- Pulses: the staged signal cascade (root pulses fire first, then leaf pulses). -->
+            <path class="pulse pulse-halo pulse-r1"  d="M 80 210 C 130 210, 165 96, 210 96"   pathLength="100" />
+            <path class="pulse pulse-halo pulse-r2"  d="M 80 210 C 130 210, 165 210, 210 210" pathLength="100" />
+            <path class="pulse pulse-halo pulse-r3"  d="M 80 210 C 130 210, 165 324, 210 324" pathLength="100" />
+            <path class="pulse pulse-halo pulse-h1a" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="100" />
+            <path class="pulse pulse-halo pulse-h1b" d="M 210 96 C 260 96, 290 162, 340 162"   pathLength="100" />
+            <path class="pulse pulse-halo pulse-h1c" d="M 210 96 C 260 96, 290 256, 340 256"   pathLength="100" />
+            <path class="pulse pulse-halo pulse-h1d" d="M 210 96 C 260 96, 290 364, 340 364"   pathLength="100" />
+            <path class="pulse pulse-halo pulse-h2a" d="M 210 210 C 260 210, 290 56, 340 56"   pathLength="100" />
+            <path class="pulse pulse-halo pulse-h2b" d="M 210 210 C 260 210, 290 162, 340 162" pathLength="100" />
+            <path class="pulse pulse-halo pulse-h2c" d="M 210 210 C 260 210, 290 256, 340 256" pathLength="100" />
+            <path class="pulse pulse-halo pulse-h2d" d="M 210 210 C 260 210, 290 364, 340 364" pathLength="100" />
+            <path class="pulse pulse-halo pulse-h3a" d="M 210 324 C 260 324, 290 56, 340 56"   pathLength="100" />
+            <path class="pulse pulse-halo pulse-h3b" d="M 210 324 C 260 324, 290 162, 340 162" pathLength="100" />
+            <path class="pulse pulse-halo pulse-h3c" d="M 210 324 C 260 324, 290 256, 340 256" pathLength="100" />
+            <path class="pulse pulse-halo pulse-h3d" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="100" />
             <path class="pulse pulse-r1"  d="M 80 210 C 130 210, 165 96, 210 96"   pathLength="100" />
             <path class="pulse pulse-r2"  d="M 80 210 C 130 210, 165 210, 210 210" pathLength="100" />
             <path class="pulse pulse-r3"  d="M 80 210 C 130 210, 165 324, 210 324" pathLength="100" />
