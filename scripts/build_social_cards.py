@@ -158,9 +158,6 @@ class Card:
         """The site's header lockup, small, top left."""
         self.paste(svg_image(ROOT / "assets/brand/phyla-logo.svg", width), (x, y))
 
-    def footer(self, path, x=64):
-        self.text((x, H - 50), path, 20, 500, C["mineral"])
-
     def save(self, path):
         self.img.resize((W, H), Image.LANCZOS).convert("RGB").save(path, optimize=True)
 
@@ -191,34 +188,49 @@ def card_home():
 
 # ---------------------------------------------------------------- services
 
-STACK = [  # top (what people use) to bottom (what it stands on); details from the page
-    ("Dashboards & Analytics", "Interactive data apps, publication-quality figures", C["paper_deep"], C["ink"]),
-    ("Bespoke Software", "Web applications, internal tools, APIs", C["lichen_light"], C["ink"]),
-    ("AI & LLM Integration", "Retrieval, structured extraction, agent workflows", C["lichen"], C["ink"]),
-    ("MLOps & Pipelines", "Reproducible training, model registry, CI/CD", C["olive_light"], C["paper"]),
-    ("Bio & Cheminformatics", "Metagenomics, molecular properties, sequences", C["olive_deep"], C["paper"]),
-    ("Infrastructure & DevOps", "Cloud, containers, observability", C["peat"], C["paper"]),
+ICON = {  # simple line icons, 24x24, drawn for these cards
+    "dash": '<rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M7.5 16.5v-4M12 16.5v-8M16.5 16.5v-6"/>',
+    "code": '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
+    "chat": '<path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.9A8 8 0 1 1 20.5 11.5z"/>'
+            '<path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="2.6"/>',
+    "loop": '<path d="M4.5 12a7.5 7.5 0 0 1 13.2-4.9M19.5 12a7.5 7.5 0 0 1-13.2 4.9"/>'
+            '<path d="M18.5 3.5v4h-4M5.5 20.5v-4h4"/>',
+    "ring": '<path d="M12 3.5 19.4 7.75v8.5L12 20.5l-7.4-4.25v-8.5z"/><circle cx="12" cy="12" r="3.6"/>',
+    "rack": '<rect x="3.5" y="4" width="17" height="7" rx="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="1.8"/>'
+            '<path d="M7.5 7.5h.01M7.5 16.5h.01" stroke-width="2.6"/>',
+}
+
+
+def line_icon(name, color, size):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{color}" '
+           f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[name]}</svg>')
+    return svg_image(svg, size)
+
+
+STACK = [  # the six practices, top (what people use) to bottom (what it stands on)
+    ("Dashboards", "dash", C["paper_deep"], C["ink"]),
+    ("Software", "code", C["lichen_light"], C["ink"]),
+    ("AI & LLMs", "chat", C["lichen"], C["ink"]),
+    ("MLOps", "loop", C["olive_light"], C["paper"]),
+    ("Bio & Chem", "ring", C["olive_deep"], C["paper"]),
+    ("Infrastructure", "rack", C["peat"], C["paper"]),
 ]
 
 
 def card_services():
     c = Card(C["paper"])
     c.lockup()
-    y = 238
-    for line in ("The whole stack,", "from data to", "production."):
-        c.text((64, y), line, 52, 700)
-        y += 58
-    for line in c.wrap("Six practices, one team, scoped to whatever the engagement needs.", 21, 400, 360):
-        c.text((64, y + 16), line, 21, 400, C["ink_soft"])
-        y += 31
-    c.footer("phylatech.com/services")
+    y = 292
+    for line in ("The whole", "stack."):
+        c.text((64, y), line, 72, 700)
+        y += 80
 
-    x0, x1, top, band, gap = 520, 1136, 58, 80, 6
-    for i, (name, detail, fill, ink) in enumerate(STACK):
+    x0, x1, top, band, gap = 560, 1136, 46, 84, 7
+    for i, (name, icon, fill, ink) in enumerate(STACK):
         y0 = top + i * (band + gap)
-        c.rect((x0, y0, x1, y0 + band), fill, radius=4)
-        c.text((x0 + 26, y0 + 37), name, 24, 600, ink)
-        c.text((x0 + 26, y0 + 63), detail, 17, 400, ink)
+        c.rect((x0, y0, x1, y0 + band), fill, radius=6)
+        c.paste(line_icon(icon, ink, 40), (x0 + 28, y0 + (band - 40) / 2))
+        c.text((x0 + 90, y0 + band / 2 + 11), name, 30, 600, ink, tracking=0)
     return c
 
 
@@ -258,25 +270,17 @@ def oss_icon(spec, size):
 def card_work():
     c = Card(C["paper"])
     c.lockup()
-    c.text((64, 256), "Built in", 58, 700)
-    c.text((64, 320), "the open.", 58, 700)
-    sub = "Tools we maintain for the scientific Python and ML community, and an algorithm now shipping in pymoo."
-    y = 372
-    for line in c.wrap(sub, 21, 400, 360):
-        c.text((64, y), line, 21, 400, C["ink_soft"])
-        y += 31
-    c.footer("phylatech.com/work")
+    c.text((64, 292), "Built in", 72, 700)
+    c.text((64, 372), "the open.", 72, 700)
 
-    x0, y0, cw, ch, gx, gy = 484, 52, 314, 162, 20, 14
+    tile, gap = 188, 22
+    x0 = W - 64 - 3 * tile - 2 * gap
+    y0 = (H - 2 * tile - gap) / 2
     for i, (name, kind, icon) in enumerate(OSS):
-        col, row = i % 2, i // 2
-        x, y = x0 + col * (cw + gx), y0 + row * (ch + gy)
-        c.rect((x, y, x + cw, y + ch), C["paper_pale"], radius=10, outline=rgba(C["ink_soft"], 0.16))
-        ic = oss_icon(icon, 50)
-        c.paste(ic, (x + 24, y + 24 + (50 - ic.size[1] / S) / 2))
-        size = 22 if c.width(name, 22, 600) <= cw - 48 else 19
-        c.text((x + 24, y + 114), name, size, 600)
-        c.text((x + 24, y + 140), kind, 15, 400, C["ink_soft"])
+        x, y = x0 + (i % 3) * (tile + gap), y0 + (i // 3) * (tile + gap)
+        c.rect((x, y, x + tile, y + tile), C["paper_pale"], radius=24, outline=rgba(C["ink_soft"], 0.14))
+        ic = oss_icon(icon, 96)
+        c.paste(ic, (x + (tile - ic.size[0] / S) / 2, y + (tile - ic.size[1] / S) / 2))
     return c
 
 
@@ -399,15 +403,14 @@ def card_impact():
         fd.line((380 * S + j, 0, 380 * S + j, H * S), fill=rgba(C["paper"], 1 - j / (60 * S)))
     c.merge(fade)
     c.lockup()
-    c.text((64, 206), "Where our", 46, 700)
-    c.text((64, 256), "research travels.", 46, 700)
+    c.text((64, 240), "Where our", 46, 700)
+    c.text((64, 290), "research travels.", 46, 700)
     figures = [(s["total_citations"], "citations"), (s["countries_reached"], "countries"),
                (s["citing_institutions"], "institutions"), (s["disciplines_impacted"], "disciplines")]
     for n, (value, label) in enumerate(figures):
-        x, y = 64 + (n % 2) * 158, 352 + (n // 2) * 98
+        x, y = 64 + (n % 2) * 158, 388 + (n // 2) * 98
         c.text((x, y), f"{value:,}", 42, 600, C["olive"])
         c.text((x, y + 28), label, 18, 400, C["ink_soft"])
-    c.footer("phylatech.com/impact")
     return c
 
 
@@ -432,13 +435,11 @@ def diatom():
 def card_about():
     c = Card(C["paper"])
     c.lockup()
-    c.text((64, 200), "We named it for the way we think.", 48, 700)
-    c.text((64, 240), "Chemistry, biology, mathematics, and the engineering that connects them.",
-           21, 400, C["ink_soft"])
-    size = 156
+    c.text((64, 232), "We named it for the way we think.", 50, 700)
+    size = 180
     gap = (W - 128 - 5 * size) / 4
     for n, (name, field, photo) in enumerate(PEOPLE):
-        x, y = 64 + n * (size + gap), 290
+        x, y = 64 + n * (size + gap), 292
         if photo:
             c.paste(circle_crop(Image.open(ROOT / photo), size), (x, y))
         else:
@@ -447,9 +448,7 @@ def card_about():
             disc = im.crop((inset, inset, inset + size * S, inset + size * S))
             c.paste(circle_crop(disc, size), (x, y))
         mid = x + size / 2
-        c.text((mid, y + size + 36), name, 20, 600, anchor="ms")
-        c.text((mid, y + size + 60), field, 15, 400, C["ink_soft"], anchor="ms")
-    c.footer("phylatech.com/about")
+        c.text((mid, y + size + 44), name.split()[0], 26, 600, anchor="ms")
     return c
 
 
@@ -462,19 +461,17 @@ SWATCHES = [("Paper", C["paper"]), ("Ink", C["ink"]), ("Peat", C["peat"]), ("Oli
 def card_brand():
     c = Card(C["paper_pale"])
     hair = rgba(C["ink_soft"], 0.28)
-    c.text((64, 74), "Brand resources", 20, 600, C["mineral"])
+    c.text((64, 76), "Brand resources", 24, 600, C["mineral"])
     c.paste(svg_image(ROOT / "assets/brand/phyla-logo.svg", 420), (56, 102))
 
     # Downloads, right side: what the kit holds and the formats it ships in.
     right = W - 64
-    c.text((right, 116), "Logo, mark and app icon", 22, 600, anchor="rs")
-    c.text((right, 146), "Light and reversed, with clear-space rules", 17, 400, C["ink_soft"], anchor="rs")
     fx = right
     for fmt in ("PDF", "PNG", "SVG"):
-        w = c.width(fmt, 15, 600) + 26
-        c.rect((fx - w, 166, fx, 198), C["paper"], radius=6, outline=hair)
-        c.text((fx - w / 2, 188), fmt, 15, 600, anchor="ms", tracking=0.4)
-        fx -= w + 8
+        w = c.width(fmt, 22, 600) + 40
+        c.rect((fx - w, 128, fx, 178), C["paper"], radius=10, outline=hair)
+        c.text((fx - w / 2, 161), fmt, 22, 600, anchor="ms", tracking=0.6)
+        fx -= w + 12
 
     # Palette with hex values.
     gap = 16
@@ -482,15 +479,12 @@ def card_brand():
     for n, (name, hexv) in enumerate(SWATCHES):
         x = 64 + n * (sw + gap)
         c.rect((x, y0, x + sw, y0 + 128), hexv, radius=8, outline=hair if hexv == C["paper"] else None)
-        c.text((x, y0 + 158), name, 18, 600)
-        c.text((x, y0 + 182), hexv.upper(), 16, 400, C["ink_soft"], tracking=0.3)
+        c.text((x, y0 + 162), hexv.upper(), 20, 500, C["ink_soft"], tracking=0.3)
 
     # Typography.
-    c.d.line((64 * S, 482 * S, (W - 64) * S, 482 * S), fill=rgba(C["ink_soft"], 0.22), width=S)
+    c.d.line((64 * S, 470 * S, (W - 64) * S, 470 * S), fill=rgba(C["ink_soft"], 0.22), width=S)
     c.text((64, 572), "Aa", 72, 700)
-    c.text((180, 536), "IBM Plex Sans", 24, 600)
-    c.text((180, 566), "Regular, Medium, SemiBold and Bold. One family for everything.", 17, 400, C["ink_soft"])
-    c.text((W - 64, 566), "phylatech.com/brand", 20, 500, C["mineral"], anchor="rs")
+    c.text((184, 562), "IBM Plex Sans", 34, 600, tracking=0)
     return c
 
 
