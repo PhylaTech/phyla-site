@@ -27,16 +27,19 @@ jobs:
       - name: Write the new figures into the pages
         run: pixi run sync-counts
 
+      - name: Redraw the Impact link-preview card with the new figures
+        run: pixi run social-cards impact
+
       - name: Check for changes
         id: diff
         run: |
-          git diff --quiet -- data/impact-data.json '*.html' && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
+          git diff --quiet -- data/impact-data.json '*.html' assets/social/impact.png && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push updated data
         if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/impact-data.json '*.html'
+          git add -- data/impact-data.json '*.html' assets/social/impact.png
           git commit -m "chore: refresh impact data from OpenAlex [automated]"
           git push
