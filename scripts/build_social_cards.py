@@ -179,13 +179,13 @@ def circle_crop(im, size):
 # ---------------------------------------------------------------- home
 
 def card_home():
-    """The business card back: reversed logo on peat."""
+    """The business card back: reversed logo on peat, with the tagline beneath it."""
     c = Card(C["peat"])
     logo = svg_image(ROOT / "assets/brand/phyla-logo-reversed.svg", 720)
-    c.paste(logo, ((W - logo.size[0] / S) / 2, (H - logo.size[1] / S) / 2 - 10))
-    c.text((80, H - 64), "MLOps for Biotech", 26, 500, C["lichen_light"], tracking=0)
-    c.text((W - 80, H - 64), "phylatech.com", 22, 400, C["mineral_light"], anchor="rs", tracking=0)
-    c.text((W - 80, 82), "Est. 2026", 20, 400, C["lichen_light"], anchor="rs", tracking=0.6)
+    lw, lh = logo.size[0] / S, logo.size[1] / S
+    top = (H - lh - 96) / 2
+    c.paste(logo, ((W - lw) / 2, top))
+    c.text((W / 2, top + lh + 84), "MLOps for Biotech", 44, 500, C["lichen_light"], anchor="ms", tracking=0)
     return c
 
 
