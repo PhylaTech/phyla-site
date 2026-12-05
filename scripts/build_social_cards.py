@@ -452,8 +452,9 @@ def card_brand():
     sw, y0 = (W - 128 - 5 * gap) / 6, 252
     for n, (name, hexv) in enumerate(SWATCHES):
         x = 64 + n * (sw + gap)
-        c.rect((x, y0, x + sw, y0 + 128), hexv, radius=8, outline=hair if hexv == C["paper"] else None)
-        c.text((x + sw / 2, y0 + 170), hexv.upper(), 28, 600, C["ink"], anchor="ms", tracking=0)
+        c.rect((x, y0, x + sw, y0 + 108), hexv, radius=8, outline=hair if hexv == C["paper"] else None)
+        c.text((x + sw / 2, y0 + 146), name, 28, 600, C["ink"], anchor="ms", tracking=0)
+        c.text((x + sw / 2, y0 + 182), hexv.upper(), 26, 500, C["ink_soft"], anchor="ms", tracking=0)
 
     # Typography.
     c.d.line((64 * S, 470 * S, (W - 64) * S, 470 * S), fill=rgba(C["ink_soft"], 0.22), width=S)
