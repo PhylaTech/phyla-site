@@ -342,24 +342,28 @@ export function mountGlobe(container, opts) {
   let started = false;
   let spin = 0, spinVel = 0, dragVel = 0;
   let clock = 0, last = 0, raf = 0, inView = false, visible = false, dirty = true;
-  let hover = -1, dragging = false, dragX = 0, moved = 0;
+  let hover = -1, dragging = false, dragX = 0, dragT = 0, moved = 0;
+  let wall = 0, idleUntil = 0, curDist = 4;  // wall: seconds rendered; auto-spin waits until idleUntil after a drag
 
   function frame(dt) {
     if (started) t += dt;
     const p = easeOut(clamp01((t - 0.5) / 2.6));
     const dist = dNear + (dFar - dNear) * p;
+    curDist = dist;
+    wall += dt;
     const el = (MADISON.lat + (18 - MADISON.lat) * p) * DEG;
     camera.position.set(0, Math.sin(el) * dist, Math.cos(el) * dist);
     camera.lookAt(0, 0, 0);
 
     if (!reduce) {
-      const target = hover >= 0 || dragging ? 0 : SPIN * smooth(2.0, 4.2, t);
+      const resting = hover >= 0 || dragging || wall < idleUntil;
+      const target = resting ? 0 : SPIN * smooth(2.0, 4.2, t);
       spinVel += (target - spinVel) * Math.min(1, dt * 2.5);
       clock += dt;
     }
     spin += spinVel * dt;
     if (!dragging) spin += dragVel * dt;
-    dragVel *= Math.pow(0.04, dt);
+    dragVel *= Math.pow(0.12, dt);   // a flick coasts to a stop, like a desk globe
     if (Math.abs(dragVel) < 1e-4) dragVel = 0;
     globe.rotation.y = baseYaw + spin;
 
@@ -414,7 +418,9 @@ export function mountGlobe(container, opts) {
   const onScheme = () => refreshColors();
   darkQuery.addEventListener('change', onScheme);
 
-  // ── Hover tooltips, drag to turn ──
+  // ── Hover tooltips, and drag to turn the globe on its fixed pole axis ──
+  // Like a desk globe: only side-to-side movement counts, and it turns the globe about the
+  // north-south axis. The axis never tilts. The point under the pointer follows it.
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   function pick(clientX, clientY) {
@@ -451,33 +457,56 @@ export function mountGlobe(container, opts) {
     canvas.style.cursor = dragging ? 'grabbing' : i >= 0 ? 'pointer' : 'grab';
     showTip(i, x, y);
   }
+  // Radians of turn per pixel of drag: one over the globe's on-screen radius.
+  function radPerPx() {
+    const halfV = (FOV / 2) * DEG;
+    const rPx = (height / 2) * Math.tan(Math.asin(1 / curDist)) / Math.tan(halfV);
+    return 1 / Math.max(60, rPx);
+  }
   canvas.addEventListener('pointermove', (e) => {
     if (dragging) {
       const dx = e.clientX - dragX;
-      dragX = e.clientX; moved += Math.abs(dx);
-      const k = 1.6 / Math.max(200, Math.min(width, height));
-      spin += dx * k;
-      dragVel = dx * k * 60;
+      const now = performance.now();
+      const dts = Math.max(0.008, (now - dragT) / 1000);
+      dragX = e.clientX; dragT = now; moved += Math.abs(dx);
+      const a = dx * radPerPx();
+      spin += a;
+      dragVel = dragVel * 0.6 + (a / dts) * 0.4;   // smoothed, so the release speed is the flick speed
       dirty = true;
       return;
     }
     if (e.pointerType === 'mouse') setHover(pick(e.clientX, e.clientY), e.clientX, e.clientY);
   });
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
     moved = 0;
-    if (e.pointerType !== 'mouse') return; // touch keeps scrolling the page; a tap shows the tooltip
-    dragging = true; dragX = e.clientX; dragVel = 0;
+    dragging = true; dragX = e.clientX; dragT = performance.now(); dragVel = 0; spinVel = 0;
     canvas.setPointerCapture(e.pointerId);
     setHover(-1, 0, 0);
     run();
   });
   const endDrag = (e) => {
-    if (dragging) { dragging = false; canvas.style.cursor = 'grab'; }
-    if (e.type === 'pointerup' && e.pointerType !== 'mouse' && moved < 6) {
+    if (dragging) {
+      dragging = false;
+      canvas.style.cursor = 'grab';
+      if (performance.now() - dragT > 80) dragVel = 0;   // held still before letting go: no coast
+      idleUntil = wall + 3;                               // leave the chosen region in view a moment
+    }
+    // A tap (touch) or a click without a drag shows that institution.
+    if (e.type === 'pointerup' && moved < 6) {
       const i = pick(e.clientX, e.clientY);
       setHover(i, e.clientX, e.clientY);
     }
   };
+  // Keyboard: left and right arrows turn the globe when it has focus.
+  canvas.tabIndex = 0;
+  canvas.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    dragVel += (e.key === 'ArrowLeft' ? -1 : 1) * 1.2;
+    idleUntil = wall + 3;
+    dirty = true; run();
+  });
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('pointerleave', (e) => { if (!dragging && e.pointerType === 'mouse') setHover(-1, 0, 0); });
