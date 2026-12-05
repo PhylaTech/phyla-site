@@ -26,6 +26,9 @@ assets-png = { cmd = "python svg_to_png.py favicon.svg -o build/png/favicon.png 
 # --- Brand kit ---
 brand-assets = { cmd = "python scripts/build_brand_assets.py", description = "Rebuild the downloadable logo files (SVG, PNG, PDF, zip) in assets/brand/ for the /brand page." }
 
+# --- Social cards ---
+social-cards = { cmd = "python scripts/build_social_cards.py", description = "Rebuild the 1200x630 link-preview images (og:image / twitter:image) in assets/social/." }
+
 # --- Local preview ---
 serve = { cmd = "python -m http.server 4173", description = "Serve the static site locally at http://localhost:4173." }
 

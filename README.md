@@ -13,6 +13,7 @@ This repo uses [pixi](https://pixi.sh) to manage its Python toolchain and common
 | One SVG → PNG | `pixi run svg2png <file.svg> [-d dpi]` | Convert a single SVG (args pass through) |
 | All brand SVGs → PNG | `pixi run assets-png` | Render the logos + favicon into `build/png/` |
 | Brand kit | `pixi run brand-assets` | Rebuild the `/brand` page downloads (logo SVG, PNG, PDF and zip) in `assets/brand/` |
+| Social cards | `pixi run social-cards` | Rebuild the link-preview images in `assets/social/` that each page's `og:image` and `twitter:image` tags point at. The daily impact refresh redraws the Impact card (`pixi run social-cards impact`) |
 | Clean | `pixi run clean` | Remove `build/` |
 
 ## Impact Page — Citation Data
