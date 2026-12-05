@@ -43,6 +43,36 @@ a { color: inherit; }
 
   --focus:            #3e5a6c;
 
+  /* Logo layers. The inline logo and the 404 tree draw with these, so dark mode can swap in the
+     reversed logo's colours (assets/brand/phyla-logo-reversed.svg) without touching the markup. */
+  --logo-edge:        var(--olive-light);
+  --logo-input:       var(--mineral);
+  --logo-hidden:      var(--lichen-light);
+  --logo-output:      var(--peat);
+  --logo-word:        var(--ink);
+  --logo-sub:         var(--olive-light);
+
+  /* Figure colours (Impact network, field chart, petri dish). Twelve named-palette steps,
+     re-picked for dark so each stays at least 3:1 against the page. */
+  --viz-1:  #5e6b43; --viz-2:  #3e5a6c; --viz-3:  #9aa679; --viz-4:  #3d3129;
+  --viz-5:  #6f7d4f; --viz-6:  #8fb0c4; --viz-7:  #4a5535; --viz-8:  #b5bf9a;
+  --viz-9:  #5c544c; --viz-10: #56788c; --viz-11: #7f8a5c; --viz-12: #2f4553;
+  --viz-hairline:       rgb(92 84 76 / 0.22);
+  --viz-hairline-faint: rgb(92 84 76 / 0.10);
+  --agar-1: #f8f9f4;
+  --agar-2: #e6eadb;
+
+  /* Shadow tint (a darker ink, never an accent). Used as rgb(var(--shadow) / alpha). */
+  --shadow: 42 36 32;
+
+  /* Small one-off roles: the diatom avatar's sunglasses (About), and a light tile behind
+     third-party icons drawn without their own background (Open source). */
+  --shades:       var(--ink);
+  --shades-glare: var(--paper-pale);
+  --icon-tile:    transparent;
+
+  color-scheme: light;
+
   /* Type system: IBM Plex Sans throughout, as in the brochure: wordmark, headlines, body, labels,
      numbers and buttons. Plex Sans loads as a variable font, so the font-variation-settings "wght"
      throughout keeps working. --f-data is kept as a name for label/number text. */
@@ -56,6 +86,109 @@ a { color: inherit; }
   --measure-wide: 75ch;
 
   --view-transition-duration: 280ms;
+}
+
+/* === Dark theme ===
+   The night side of the peat and lichen palette: a deep peat ground, paper-coloured ink, and
+   the lichen and mineral-light steps taking over the accent roles (olive and mineral blue are
+   too dark to read on peat). Every text pair is 4.5:1 or better; see DESIGN.md.
+   It follows the visitor's system setting unless they pick light or dark with the header toggle,
+   which sets data-theme on <html>. The two blocks below hold the same values: keep them in step. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:            #1c1814;
+    --paper-pale:       #241f1a;
+    --paper-mid:        #2c2620;
+    --paper-deep:       #3a3b2d;
+
+    --ink:              #f1f3eb;
+    --ink-soft:         #bcb4a9;
+    --ink-hairline:     rgb(241 243 235 / 0.14);
+    --ink-hairline-strong: rgb(241 243 235 / 0.28);
+
+    --olive:            #9aa679;
+    --olive-deep:       #b5bf9a;
+    --olive-light:      #d3dbbd;
+
+    --lichen:           #9aa679;
+    --lichen-light:     #b5bf9a;
+    --lichen-soft:      #4b5338;
+
+    --mineral:          #8fb0c4;
+    --mineral-light:    #b7cedc;
+
+    --focus:            #8fb0c4;
+
+    --logo-edge:        #d3dbbd;
+    --logo-input:       #8fb0c4;
+    --logo-hidden:      #9aa679;
+    --logo-output:      #f8f9f4;
+    --logo-word:        #ffffff;
+    --logo-sub:         #b5bf9a;
+
+    --viz-1:  #9aa679; --viz-2:  #8fb0c4; --viz-3:  #7c8a58; --viz-4:  #c9b49e;
+    --viz-5:  #b5bf9a; --viz-6:  #6f93a8; --viz-7:  #d3dbbd; --viz-8:  #8e9a68;
+    --viz-9:  #a89f94; --viz-10: #b7cedc; --viz-11: #b9c18f; --viz-12: #5f8397;
+    --viz-hairline:       rgb(241 243 235 / 0.20);
+    --viz-hairline-faint: rgb(241 243 235 / 0.08);
+    --agar-1: #2a241f;
+    --agar-2: #211c18;
+
+    --shadow: 0 0 0;
+
+    --shades:       #0f0c0a;
+    --shades-glare: #bcb4a9;
+    --icon-tile:    #f1f3eb;
+
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:            #1c1814;
+  --paper-pale:       #241f1a;
+  --paper-mid:        #2c2620;
+  --paper-deep:       #3a3b2d;
+
+  --ink:              #f1f3eb;
+  --ink-soft:         #bcb4a9;
+  --ink-hairline:     rgb(241 243 235 / 0.14);
+  --ink-hairline-strong: rgb(241 243 235 / 0.28);
+
+  --olive:            #9aa679;
+  --olive-deep:       #b5bf9a;
+  --olive-light:      #d3dbbd;
+
+  --lichen:           #9aa679;
+  --lichen-light:     #b5bf9a;
+  --lichen-soft:      #4b5338;
+
+  --mineral:          #8fb0c4;
+  --mineral-light:    #b7cedc;
+
+  --focus:            #8fb0c4;
+
+  --logo-edge:        #d3dbbd;
+  --logo-input:       #8fb0c4;
+  --logo-hidden:      #9aa679;
+  --logo-output:      #f8f9f4;
+  --logo-word:        #ffffff;
+  --logo-sub:         #b5bf9a;
+
+  --viz-1:  #9aa679; --viz-2:  #8fb0c4; --viz-3:  #7c8a58; --viz-4:  #c9b49e;
+  --viz-5:  #b5bf9a; --viz-6:  #6f93a8; --viz-7:  #d3dbbd; --viz-8:  #8e9a68;
+  --viz-9:  #a89f94; --viz-10: #b7cedc; --viz-11: #b9c18f; --viz-12: #5f8397;
+  --viz-hairline:       rgb(241 243 235 / 0.20);
+  --viz-hairline-faint: rgb(241 243 235 / 0.08);
+  --agar-1: #2a241f;
+  --agar-2: #211c18;
+
+  --shadow: 0 0 0;
+
+  --shades:       #0f0c0a;
+  --shades-glare: #bcb4a9;
+  --icon-tile:    #f1f3eb;
+
+  color-scheme: dark;
 }
 
 /* === Page transitions === */
@@ -267,6 +400,44 @@ nav.primary a.cta {
 }
 nav.primary a.cta:hover { color: var(--olive-deep); }
 
+/* === Theme toggle (light, dark, follow the system) ===
+   Three small buttons in the header. Hidden until the head script marks the page as running
+   JavaScript, since without it the buttons could not do anything. */
+.theme-toggle {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--ink-hairline);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.js .theme-toggle { display: inline-flex; }
+.theme-toggle button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  transition: color 180ms ease-out, background 180ms ease-out;
+}
+.theme-toggle button:hover { color: var(--ink); }
+.theme-toggle button[aria-pressed="true"] {
+  background: var(--paper-mid);
+  color: var(--ink);
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.header-inner > nav.primary { margin-left: auto; }
+
 /* === Section rhythm === */
 section + section { padding-top: clamp(4.5rem, 9vw, 8rem); }
 section { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
@@ -358,6 +529,9 @@ footer.site-footer {
     justify-content: flex-start;
   }
   nav.primary a { white-space: nowrap; font-size: 0.875rem; }
+  /* Toggle stays on the logo's row; the nav takes its own row below. */
+  .theme-toggle { order: 1; margin-left: auto; }
+  .header-inner > nav.primary { order: 2; flex-basis: 100%; margin-left: 0; }
 }
 
 /* === Global reduced motion === */

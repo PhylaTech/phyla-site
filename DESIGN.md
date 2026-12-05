@@ -41,6 +41,18 @@ Resolved in PHY-72 to match the business cards and brochure (PHY-67). The earlie
 ### Supporting
 - **Lichen** `#9aa679`, `#b5bf9a`, soft `#d3dbbd` (`--lichen`, `--lichen-light`, `--lichen-soft`): The hidden layer of the logo mark and data fills. Too light for text on paper.
 
+### Dark theme: peat at night
+
+The site follows the visitor's system setting, and a three-way toggle in the header (light, dark, match system) overrides it. The choice is kept in `localStorage` under `phyla-theme`, applied by a one-line script in each page's head before first paint, and wired up by `theme.js`. Dark values live beside the light ones in `styles.css`; pages use the same token names, so most components need nothing extra.
+
+- **Ground** `#1c1814` (`--paper`), a deep peat. Insets step lighter: `#241f1a`, `#2c2620`; bar tracks `#3a3b2d`.
+- **Ink** `#f1f3eb` (paper mid), 15.4:1. Secondary `#bcb4a9`, 8.6:1. Hairlines are ink at 14% and 28%.
+- **Accent** olive hands its role to lichen `#9aa679` (6.8:1), hover lichen light `#b5bf9a`. Olive itself is too dark to read on peat.
+- **Mineral** roles use mineral light `#8fb0c4` (8.1:1), which is also the focus ring.
+- **Logo** swaps to the reversed logo's colours through the `--logo-*` tokens: mineral light inputs, lichen hidden layer, paper outputs, white wordmark, lichen-soft edges.
+- **Figures** use `--viz-1` to `--viz-12`, re-picked so every step is at least 3:1 on the dark ground.
+- Peat stays peat, for the brand page's reversed-logo tiles. The full-colour logo tiles on the brand page stay paper in both themes.
+
 ### Named Rules
 
 **The Specimen Rule.** Every color earns a name and a job. If a swatch on the page can't be assigned to one of the named roles, it doesn't belong. No rainbow gradients, no neon.
