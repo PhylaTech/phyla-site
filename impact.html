@@ -92,7 +92,8 @@
       overflow: hidden;
     }
     .viz-figure svg { width: 100%; height: 100%; display: block; }
-    .map-figure { height: clamp(300px, 42vw, 480px); }
+    .map-figure { height: clamp(340px, 46vw, 540px); }
+    .map-figure .globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
     .network-figure { height: clamp(360px, 48vw, 560px); }
 
     /* Network controls */
@@ -337,10 +338,10 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="headline">it won't keep to the lab where it's bound,</h2>
-          <p class="body">When a method holds up, other groups reach for it, wherever they are. Every thread on this map leads back to Madison, Wisconsin, where most of ours started.</p>
+          <p class="body">When a method holds up, other groups reach for it, wherever they are. Every thread on this globe leads back to Madison, Wisconsin, where most of ours started.</p>
         </div>
         <figure class="viz-figure map-figure" id="mapViz">
-          <figcaption class="sr-only" id="mapCaption">World map of the institutions that cite the Phyla Tech team's published research, with a line tracing each one back to Madison, Wisconsin.</figcaption>
+          <figcaption class="sr-only" id="mapCaption">Globe of the institutions that cite the Phyla Tech team's published research, with a line tracing each one back to Madison, Wisconsin.</figcaption>
           <div class="viz-tooltip" id="mapTooltip" aria-hidden="true"></div>
         </figure>
       </div>
@@ -490,7 +491,7 @@
         const mapCap = document.getElementById('mapCaption');
         if (mapCap && countries.length) {
           mapCap.textContent =
-            `World map of the institutions that cite the Phyla Tech team's published research, ` +
+            `Globe of the institutions that cite the Phyla Tech team's published research, ` +
             `with a line tracing each one back to Madison, Wisconsin. ` +
             `${n(summary.citing_institutions)} institutions in ${n(summary.countries_reached)} countries have cited the work. ` +
             `The most citations come from ${list(top)}.`;
@@ -666,109 +667,140 @@
         });
       })();
 
-      // ── Geographic map ───────────────────────────────
+      // ── Geographic map: a turning 3D globe, or the flat map where WebGL is missing ──
       (async function buildMap() {
         const container = document.getElementById('mapViz');
         const tooltip = document.getElementById('mapTooltip');
         const instData = DATA.institutions_geo || [];
-        let width = container.offsetWidth || 1120;
-        let height = container.offsetHeight || 480;
-        if (width < 100) { width = 1120; height = 480; }
-
-        const svg = d3.select('#mapViz').append('svg')
-          .attr('role', 'img').attr('aria-labelledby', 'mapCaption')
-          .attr('viewBox', `0 0 ${width} ${height}`)
-          .attr('preserveAspectRatio', 'xMidYMid meet');
-
-        const projection = d3.geoNaturalEarth1().scale(width / 5.4).translate([width / 2, height / 2]);
-        const path = d3.geoPath().projection(projection);
-
+        let world = null;
         try {
-          const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
-          const countries = topojson.feature(world, world.objects.countries);
-          svg.append('g').selectAll('path')
-            .data(countries.features).join('path')
-            .attr('d', path)
-            .attr('fill', HAIRLINE_FAINT)
-            .attr('stroke', HAIRLINE)
-            .attr('stroke-width', 0.5);
-          // graticule for a naturalist's-chart feel
-          const graticule = d3.geoGraticule10();
-          svg.insert('path', ':first-child')
-            .datum(graticule).attr('d', path)
-            .attr('fill', 'none').attr('stroke', HAIRLINE_FAINT).attr('stroke-width', 0.4);
-        } catch (e) {
-          svg.append('rect').attr('x', width * 0.05).attr('y', height * 0.1)
-            .attr('width', width * 0.9).attr('height', height * 0.8)
-            .attr('fill', HAIRLINE_FAINT).attr('stroke', HAIRLINE);
-        }
+          world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+        } catch (e) { /* the globe and the flat map both draw without land */ }
 
-        const maxCit = d3.max(instData, d => d.citations) || 1;
-        const rScale = d3.scaleSqrt().domain([1, maxCit]).range([2, 13]);
-        const madison = projection([-89.4, 43.07]);
-
-        // Flow lines back to Madison
-        const lineG = svg.append('g');
-        instData.forEach((d, i) => {
-          const p = projection([d.lon, d.lat]);
-          if (!p || !madison) return;
-          const dist = Math.hypot(p[0] - madison[0], p[1] - madison[1]);
-          if (dist <= 20) return;
-          const line = lineG.append('line')
-            .attr('x1', madison[0]).attr('y1', madison[1])
-            .attr('x2', p[0]).attr('y2', p[1])
-            .attr('stroke', OLIVE).attr('stroke-opacity', 0.18)
-            .attr('stroke-width', 0.7).attr('stroke-dasharray', '3,6');
-          if (!REDUCE) {
-            line.append('animate').attr('attributeName', 'stroke-dashoffset')
-              .attr('from', '0').attr('to', '-18').attr('dur', (2 + (i % 3)) + 's')
-              .attr('repeatCount', 'indefinite');
+        const hasWebGL = (() => {
+          try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
+          catch (e) { return false; }
+        })();
+        if (hasWebGL) {
+          try {
+            // three.js is large, so load it only as the figure nears the screen.
+            await new Promise((resolve) => {
+              const near = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) { near.disconnect(); resolve(); }
+              }, { rootMargin: '900px 0px' });
+              near.observe(container);
+            });
+            const { mountGlobe } = await import('./impact-globe.js');
+            mountGlobe(container, { institutions: instData, world, d3, topojson, reduceMotion: REDUCE, tooltip, labelledBy: 'mapCaption' });
+            return;
+          } catch (e) {
+            console.warn('Globe unavailable, drawing the flat map instead.', e);
           }
-        });
+        }
+        buildFlatMap(world);
 
-        // Pulse rings on the busiest institutions
-        if (!REDUCE) {
-          const pulseG = svg.append('g');
-          instData.filter(d => d.citations >= 10).forEach((d, i) => {
+        function buildFlatMap(world) {
+          const cap = document.getElementById('mapCaption');
+          if (cap) cap.textContent = cap.textContent.replace(/^Globe/, 'World map');
+          let width = container.offsetWidth || 1120;
+          let height = container.offsetHeight || 480;
+          if (width < 100) { width = 1120; height = 480; }
+
+          const svg = d3.select('#mapViz').append('svg')
+            .attr('role', 'img').attr('aria-labelledby', 'mapCaption')
+            .attr('viewBox', `0 0 ${width} ${height}`)
+            .attr('preserveAspectRatio', 'xMidYMid meet');
+
+          const projection = d3.geoNaturalEarth1().scale(width / 5.4).translate([width / 2, height / 2]);
+          const path = d3.geoPath().projection(projection);
+
+          try {
+            if (!world) throw new Error('no world atlas');
+            const countries = topojson.feature(world, world.objects.countries);
+            svg.append('g').selectAll('path')
+              .data(countries.features).join('path')
+              .attr('d', path)
+              .attr('fill', HAIRLINE_FAINT)
+              .attr('stroke', HAIRLINE)
+              .attr('stroke-width', 0.5);
+            // graticule for a naturalist's-chart feel
+            const graticule = d3.geoGraticule10();
+            svg.insert('path', ':first-child')
+              .datum(graticule).attr('d', path)
+              .attr('fill', 'none').attr('stroke', HAIRLINE_FAINT).attr('stroke-width', 0.4);
+          } catch (e) {
+            svg.append('rect').attr('x', width * 0.05).attr('y', height * 0.1)
+              .attr('width', width * 0.9).attr('height', height * 0.8)
+              .attr('fill', HAIRLINE_FAINT).attr('stroke', HAIRLINE);
+          }
+
+          const maxCit = d3.max(instData, d => d.citations) || 1;
+          const rScale = d3.scaleSqrt().domain([1, maxCit]).range([2, 13]);
+          const madison = projection([-89.4, 43.07]);
+
+          // Flow lines back to Madison
+          const lineG = svg.append('g');
+          instData.forEach((d, i) => {
+            const p = projection([d.lon, d.lat]);
+            if (!p || !madison) return;
+            const dist = Math.hypot(p[0] - madison[0], p[1] - madison[1]);
+            if (dist <= 20) return;
+            const line = lineG.append('line')
+              .attr('x1', madison[0]).attr('y1', madison[1])
+              .attr('x2', p[0]).attr('y2', p[1])
+              .attr('stroke', OLIVE).attr('stroke-opacity', 0.18)
+              .attr('stroke-width', 0.7).attr('stroke-dasharray', '3,6');
+            if (!REDUCE) {
+              line.append('animate').attr('attributeName', 'stroke-dashoffset')
+                .attr('from', '0').attr('to', '-18').attr('dur', (2 + (i % 3)) + 's')
+                .attr('repeatCount', 'indefinite');
+            }
+          });
+
+          // Pulse rings on the busiest institutions
+          if (!REDUCE) {
+            const pulseG = svg.append('g');
+            instData.filter(d => d.citations >= 10).forEach((d, i) => {
+              const p = projection([d.lon, d.lat]);
+              if (!p) return;
+              const r = rScale(d.citations);
+              const c = pulseG.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', r)
+                .attr('fill', 'none').attr('stroke', OLIVE).attr('stroke-width', 1).attr('stroke-opacity', 0.5);
+              c.append('animate').attr('attributeName', 'r').attr('from', r).attr('to', r + 8)
+                .attr('dur', '2.6s').attr('begin', (i * 0.3 % 2.6) + 's').attr('repeatCount', 'indefinite');
+              c.append('animate').attr('attributeName', 'stroke-opacity').attr('from', '0.5').attr('to', '0')
+                .attr('dur', '2.6s').attr('begin', (i * 0.3 % 2.6) + 's').attr('repeatCount', 'indefinite');
+            });
+          }
+
+          // Institution dots
+          const dotsG = svg.append('g');
+          instData.forEach(d => {
             const p = projection([d.lon, d.lat]);
             if (!p) return;
-            const r = rScale(d.citations);
-            const c = pulseG.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', r)
-              .attr('fill', 'none').attr('stroke', OLIVE).attr('stroke-width', 1).attr('stroke-opacity', 0.5);
-            c.append('animate').attr('attributeName', 'r').attr('from', r).attr('to', r + 8)
-              .attr('dur', '2.6s').attr('begin', (i * 0.3 % 2.6) + 's').attr('repeatCount', 'indefinite');
-            c.append('animate').attr('attributeName', 'stroke-opacity').attr('from', '0.5').attr('to', '0')
-              .attr('dur', '2.6s').attr('begin', (i * 0.3 % 2.6) + 's').attr('repeatCount', 'indefinite');
+            dotsG.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', rScale(d.citations))
+              .attr('fill', OLIVE).attr('fill-opacity', 0.55)
+              .attr('stroke', OLIVE).attr('stroke-width', 0.8)
+              .style('cursor', 'pointer')
+              .on('mouseenter', (event) => {
+                tooltip.style.opacity = '1';
+                tooltip.textContent = '';
+                const t = document.createElement('div'); t.className = 'tt-title'; t.textContent = (d.name || '').replace(/<[^>]+>/g, '');
+                const f = document.createElement('div'); f.className = 'tt-field';
+                f.textContent = d.citations + ' citing work' + (d.citations === 1 ? '' : 's');
+                tooltip.appendChild(t); tooltip.appendChild(f);
+                const rect = container.getBoundingClientRect();
+                tooltip.style.left = (event.clientX - rect.left + 12) + 'px';
+                tooltip.style.top = (event.clientY - rect.top - 10) + 'px';
+              })
+              .on('mousemove', (event) => {
+                const rect = container.getBoundingClientRect();
+                tooltip.style.left = (event.clientX - rect.left + 12) + 'px';
+                tooltip.style.top = (event.clientY - rect.top - 10) + 'px';
+              })
+              .on('mouseleave', () => { tooltip.style.opacity = '0'; });
           });
         }
-
-        // Institution dots
-        const dotsG = svg.append('g');
-        instData.forEach(d => {
-          const p = projection([d.lon, d.lat]);
-          if (!p) return;
-          dotsG.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', rScale(d.citations))
-            .attr('fill', OLIVE).attr('fill-opacity', 0.55)
-            .attr('stroke', OLIVE).attr('stroke-width', 0.8)
-            .style('cursor', 'pointer')
-            .on('mouseenter', (event) => {
-              tooltip.style.opacity = '1';
-              tooltip.textContent = '';
-              const t = document.createElement('div'); t.className = 'tt-title'; t.textContent = (d.name || '').replace(/<[^>]+>/g, '');
-              const f = document.createElement('div'); f.className = 'tt-field';
-              f.textContent = d.citations + ' citing work' + (d.citations === 1 ? '' : 's');
-              tooltip.appendChild(t); tooltip.appendChild(f);
-              const rect = container.getBoundingClientRect();
-              tooltip.style.left = (event.clientX - rect.left + 12) + 'px';
-              tooltip.style.top = (event.clientY - rect.top - 10) + 'px';
-            })
-            .on('mousemove', (event) => {
-              const rect = container.getBoundingClientRect();
-              tooltip.style.left = (event.clientX - rect.left + 12) + 'px';
-              tooltip.style.top = (event.clientY - rect.top - 10) + 'px';
-            })
-            .on('mouseleave', () => { tooltip.style.opacity = '0'; });
-        });
       })();
 
       // ── Discipline bars ──────────────────────────────

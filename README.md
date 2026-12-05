@@ -30,6 +30,8 @@ scripts/fetch_impact_data.py  ← queries OpenAlex API
 data/impact-data.json       ← generated output consumed by impact.html
 ```
 
+The Global reach figure is a three.js globe (`impact-globe.js`, with three.js r170 vendored in `vendor/three.module.min.js`). It loads only as the figure nears the screen and reads `institutions_geo` from the same data file, so the daily refresh updates it. Where WebGL is missing, the page draws the flat d3 map instead.
+
 ### Refreshing the data
 
 ```bash
