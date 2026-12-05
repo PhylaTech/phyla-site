@@ -683,19 +683,20 @@
             <circle class="phylo-node" cx="210" cy="324" r="4.5" style="--delay: 360ms;" />
 
             <!-- Hidden → leaves: fully connected, like the logo's net. Each edge fades and thins with
-               the vertical distance it spans, so the nearest links read strongest. -->
-            <path class="phylo-branch" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="1" style="--len: 1; --delay: 440ms; opacity: 0.42; stroke-width: 1.4;" />
-            <path class="phylo-branch" d="M 210 96 C 260 96, 290 162, 340 162"   pathLength="1" style="--len: 1; --delay: 460ms; opacity: 0.42; stroke-width: 1.4;" />
-            <path class="phylo-branch" d="M 210 96 C 260 96, 290 256, 340 256"   pathLength="1" style="--len: 1; --delay: 480ms; opacity: 0.26; stroke-width: 1.15;" />
-            <path class="phylo-branch" d="M 210 96 C 260 96, 290 364, 340 364"   pathLength="1" style="--len: 1; --delay: 500ms; opacity: 0.16; stroke-width: 0.95;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 56, 340 56"   pathLength="1" style="--len: 1; --delay: 520ms; opacity: 0.26; stroke-width: 1.15;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 162, 340 162" pathLength="1" style="--len: 1; --delay: 540ms; opacity: 0.42; stroke-width: 1.4;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 560ms; opacity: 0.42; stroke-width: 1.4;" />
-            <path class="phylo-branch" d="M 210 210 C 260 210, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 580ms; opacity: 0.26; stroke-width: 1.15;" />
-            <path class="phylo-branch" d="M 210 324 C 260 324, 290 56, 340 56"   pathLength="1" style="--len: 1; --delay: 600ms; opacity: 0.16; stroke-width: 0.95;" />
-            <path class="phylo-branch" d="M 210 324 C 260 324, 290 162, 340 162" pathLength="1" style="--len: 1; --delay: 620ms; opacity: 0.26; stroke-width: 1.15;" />
-            <path class="phylo-branch" d="M 210 324 C 260 324, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 640ms; opacity: 0.42; stroke-width: 1.4;" />
-            <path class="phylo-branch" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 660ms; opacity: 0.42; stroke-width: 1.4;" />
+               the vertical distance it spans, so the nearest links read strongest. They start drawing
+               at 1480ms, once the hidden nodes have faded in (360ms delay + 700ms + 420ms fade). -->
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 56, 340 56"     pathLength="1" style="--len: 1; --delay: 1480ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 162, 340 162"   pathLength="1" style="--len: 1; --delay: 1500ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 256, 340 256"   pathLength="1" style="--len: 1; --delay: 1520ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 96 C 260 96, 290 364, 340 364"   pathLength="1" style="--len: 1; --delay: 1540ms; opacity: 0.16; stroke-width: 0.95;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 56, 340 56"   pathLength="1" style="--len: 1; --delay: 1560ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 162, 340 162" pathLength="1" style="--len: 1; --delay: 1580ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 1600ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 210 C 260 210, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 1620ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 56, 340 56"   pathLength="1" style="--len: 1; --delay: 1640ms; opacity: 0.16; stroke-width: 0.95;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 162, 340 162" pathLength="1" style="--len: 1; --delay: 1660ms; opacity: 0.26; stroke-width: 1.15;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 256, 340 256" pathLength="1" style="--len: 1; --delay: 1680ms; opacity: 0.42; stroke-width: 1.4;" />
+            <path class="phylo-branch" d="M 210 324 C 260 324, 290 364, 340 364" pathLength="1" style="--len: 1; --delay: 1700ms; opacity: 0.42; stroke-width: 1.4;" />
 
             <!-- Pulses: the staged signal cascade (root pulses fire first, then leaf pulses). -->
             <path class="pulse pulse-r1"  d="M 80 210 C 130 210, 165 96, 210 96"   pathLength="100" />
@@ -716,20 +717,20 @@
 
             <!-- Leaf nodes (clickable links) -->
             <a href="#capabilities" class="phylo-leaf-link" aria-label="MLOps and Pipelines">
-              <circle class="phylo-node leaf is-olive" cx="340" cy="56" r="6.5" style="--delay: 1100ms;" />
-              <text class="phylo-label" x="358" y="60" text-anchor="start" style="--delay: 1100ms;">MLOps &amp; Pipelines</text>
+              <circle class="phylo-node leaf is-olive" cx="340" cy="56" r="6.5" style="--delay: 2140ms;" />
+              <text class="phylo-label" x="358" y="60" text-anchor="start" style="--delay: 2140ms;">MLOps &amp; Pipelines</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Bio and Cheminformatics">
-              <circle class="phylo-node leaf" cx="340" cy="162" r="6.5" style="--delay: 1180ms;" />
-              <text class="phylo-label" x="358" y="166" text-anchor="start" style="--delay: 1180ms;">Bio &amp; Cheminformatics</text>
+              <circle class="phylo-node leaf" cx="340" cy="162" r="6.5" style="--delay: 2220ms;" />
+              <text class="phylo-label" x="358" y="166" text-anchor="start" style="--delay: 2220ms;">Bio &amp; Cheminformatics</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Dashboards and Analytics">
-              <circle class="phylo-node leaf" cx="340" cy="256" r="6.5" style="--delay: 1260ms;" />
-              <text class="phylo-label" x="358" y="260" text-anchor="start" style="--delay: 1260ms;">Dashboards &amp; Analytics</text>
+              <circle class="phylo-node leaf" cx="340" cy="256" r="6.5" style="--delay: 2300ms;" />
+              <text class="phylo-label" x="358" y="260" text-anchor="start" style="--delay: 2300ms;">Dashboards &amp; Analytics</text>
             </a>
             <a href="#capabilities" class="phylo-leaf-link" aria-label="Bespoke Software">
-              <circle class="phylo-node leaf" cx="340" cy="364" r="6.5" style="--delay: 1340ms;" />
-              <text class="phylo-label" x="358" y="368" text-anchor="start" style="--delay: 1340ms;">Bespoke Software</text>
+              <circle class="phylo-node leaf" cx="340" cy="364" r="6.5" style="--delay: 2380ms;" />
+              <text class="phylo-label" x="358" y="368" text-anchor="start" style="--delay: 2380ms;">Bespoke Software</text>
             </a>
           </svg>
         </div>
